@@ -35,8 +35,8 @@ export function ProductPurchase({ product }: { product: Product }) {
       <AddToCartButton product={product} quantity={quantity} />
       <p className="flex items-start gap-2 rounded-xl bg-cream/70 px-3.5 py-3 text-[0.72rem] leading-relaxed text-ink-soft">
         <Info className="mt-0.5 size-3.5 shrink-0 text-brand-700" />
-        Commande minimum {formatPrice(MIN_ORDER_TOTAL)}. Frais de livraison selon la destination,
-        offerts dès {formatPrice(FREE_DELIVERY_THRESHOLD)}. Paiement sécurisé par carte, PayPal ou
+        Ordine minimo {formatPrice(MIN_ORDER_TOTAL)}. Spese di consegna selon la destination,
+        offerts da {formatPrice(FREE_DELIVERY_THRESHOLD)}. Pagamento sicuro par carte, PayPal ou
         virement.
       </p>
     </div>

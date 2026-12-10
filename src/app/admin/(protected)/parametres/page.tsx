@@ -20,7 +20,7 @@ import { formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Paramètres",
+  title: "Impostazioni",
 };
 
 export default async function SettingsPage() {
@@ -33,7 +33,7 @@ export default async function SettingsPage() {
     <div className="space-y-5">
       <div>
         <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-700">Configuration</p>
-        <h2 className="mt-1 font-display text-[1.9rem] leading-tight text-ink">Paramètres de la maison</h2>
+        <h2 className="mt-1 font-display text-[1.9rem] leading-tight text-ink">Impostazioni de la maison</h2>
         <p className="mt-1 max-w-2xl text-[0.78rem] leading-relaxed text-ink-soft">
           Vue d’ensemble de la boutique et de ses intégrations. Les réglages sensibles se modifient
           dans le fichier <code className="rounded bg-ivory px-1.5 py-0.5 text-[0.7rem]">.env.local</code>{" "}
@@ -45,14 +45,14 @@ export default async function SettingsPage() {
         <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
           <div className="flex items-center gap-2">
             <Store className="size-4 text-brand-600" />
-            <h3 className="text-[0.85rem] font-bold text-ink">Boutique</h3>
+            <h3 className="text-[0.85rem] font-bold text-ink">Negozio</h3>
           </div>
           <dl className="mt-4 space-y-2.5 text-[0.76rem]">
             {[
               { label: "Nom", value: SITE.name },
               { label: "Slogan", value: SITE.tagline },
               { label: "Adresse", value: SITE.address },
-              { label: "Téléphone", value: SITE.phone },
+              { label: "Telefono", value: SITE.phone },
               { label: "E-mail", value: SITE.email },
               { label: "Horaires", value: SITE.hours },
             ].map((item) => (
@@ -129,10 +129,10 @@ export default async function SettingsPage() {
         <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
           <div className="flex items-center gap-2">
             <Truck className="size-4 text-brand-600" />
-            <h3 className="text-[0.85rem] font-bold text-ink">Livraison</h3>
+            <h3 className="text-[0.85rem] font-bold text-ink">Consegna</h3>
           </div>
           <p className="mt-2 text-[0.7rem] text-ink-muted">
-            Offerte dès <span className="font-bold text-ink">{formatPrice(FREE_DELIVERY_THRESHOLD)}</span> d’achat.
+            Offerte da <span className="font-bold text-ink">{formatPrice(FREE_DELIVERY_THRESHOLD)}</span> d’achat.
           </p>
           <ul className="mt-3 divide-y divide-sand/60 text-[0.72rem]">
             {DELIVERY_CITIES.map((city) => (
@@ -197,7 +197,7 @@ export default async function SettingsPage() {
             </dl>
             <div className="mt-3 flex items-center gap-2 rounded-lg bg-forest-50 px-3 py-2 text-[0.65rem] font-semibold text-forest-700">
               <Phone className="size-3.5" />
-              Service client : {SITE.phone}
+              Assistenza clienti : {SITE.phone}
             </div>
           </section>
         </div>

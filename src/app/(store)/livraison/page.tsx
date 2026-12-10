@@ -20,9 +20,9 @@ import { DELIVERY_CITIES, FREE_DELIVERY_THRESHOLD, SITE } from "@/lib/constants"
 import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Livraison & retours",
+  title: "Consegna & retours",
   description:
-    "Tarifs et délais de livraison du bois de chauffage en Europe. Paris, Belgique, Suisse et pays voisins, avec livraison offerte dès 490 €.",
+    "Tarifs et délais de livraison du bois de chauffage en Europe. Paris, Belgique, Suisse et pays voisins, avec livraison offerte da 490 €.",
 };
 
 export default function DeliveryPage() {
@@ -31,10 +31,10 @@ export default function DeliveryPage() {
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
-          <span className="text-ink">Livraison & retours</span>
+          <span className="text-ink">Consegna & retours</span>
         </div>
       </div>
 
@@ -45,7 +45,7 @@ export default function DeliveryPage() {
           <div className="max-w-3xl">
             <p className="eyebrow">Du stock à votre flambée</p>
             <h1 className="mt-3 text-balance font-display text-[2.6rem] leading-[0.98] tracking-[-0.045em] sm:text-[3.5rem]">
-              Livraison
+              Consegna
               <span className="italic text-brand-600"> & retours.</span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
@@ -58,7 +58,7 @@ export default function DeliveryPage() {
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: Truck, title: "Paris 24 – 48 h", text: "Commande avant 15 h, livraison le lendemain." },
-              { icon: Wallet, title: "Offerte dès", text: formatPrice(FREE_DELIVERY_THRESHOLD) + " d’achat." },
+              { icon: Wallet, title: "Offerte da", text: formatPrice(FREE_DELIVERY_THRESHOLD) + " d’achat." },
               { icon: ShieldCheck, title: "Transport soigné", text: "Bois couvert, arrimé et livré propre." },
               { icon: Phone, title: "Appel avant départ", text: "Nous calons le créneau avec vous." },
             ].map((item) => (
@@ -84,7 +84,7 @@ export default function DeliveryPage() {
             <p className="mt-2 max-w-xl text-[0.8rem] leading-relaxed text-ink-soft">
               Les tarifs ci-dessous s’appliquent par commande, quel que soit le nombre de palettes,
               hors zones très éloignées nécessitant un transport dédié. La livraison offerte
-              s’applique dès {formatPrice(FREE_DELIVERY_THRESHOLD)} d’achat.
+              s’applique da {formatPrice(FREE_DELIVERY_THRESHOLD)} d’achat.
             </p>
 
             <div className="mt-5 overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
@@ -109,14 +109,14 @@ export default function DeliveryPage() {
                     </span>
                     <span className="text-right">
                       <span className="block text-[0.78rem] font-bold text-ink">{formatPrice(city.fee)}</span>
-                      <span className="block text-[0.56rem] text-ink-muted">offert dès {formatPrice(FREE_DELIVERY_THRESHOLD)}</span>
+                      <span className="block text-[0.56rem] text-ink-muted">offert da {formatPrice(FREE_DELIVERY_THRESHOLD)}</span>
                     </span>
                   </li>
                 ))}
               </ul>
               <div className="border-t border-sand bg-forest-50 px-5 py-3 text-[0.68rem] font-semibold text-forest-700">
                 <Check className="mr-1.5 inline size-3.5" />
-                Livraison offerte automatiquement au-delà de {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+                Consegna offerte automatiquement au-delà de {formatPrice(FREE_DELIVERY_THRESHOLD)}.
               </div>
             </div>
 
@@ -134,10 +134,10 @@ export default function DeliveryPage() {
               </div>
               <ol className="mt-4 space-y-3.5">
                 {[
-                  { title: "Commande confirmée", text: "Vous recevez votre référence et le récapitulatif." },
+                  { title: "Ordine confermato", text: "Vous recevez votre référence et le récapitulatif." },
                   { title: "Préparation & contrôle", text: "Le bois est pesé, contrôlé et emballé." },
                   { title: "Appel de créneau", text: "Nous vous appelons pour convenir du passage." },
-                  { title: "Livraison & réception", text: "Vous vérifiez les colis avec le livreur." },
+                  { title: "Consegna & réception", text: "Vous vérifiez les colis avec le livreur." },
                 ].map((step, index) => (
                   <li key={step.title} className="flex gap-3">
                     <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-[0.6rem] font-extrabold text-brand-700">
@@ -172,7 +172,7 @@ export default function DeliveryPage() {
                   Un besoin particulier ?
                 </p>
                 <p className="mt-2 font-display text-[1.4rem] leading-tight">
-                  Livraison planifiée ou gros volume.
+                  Consegna planifiée ou gros volume.
                 </p>
                 <p className="mt-1.5 text-[0.7rem] leading-relaxed text-stone-400">
                   Pour les restaurants, hôtels et résidences, nous organisons des tournées
@@ -199,12 +199,12 @@ export default function DeliveryPage() {
             <div>
               <p className="eyebrow">Après la livraison</p>
               <h2 className="mt-2 text-balance font-display text-[1.9rem] leading-[1.03] tracking-[-0.03em] sm:text-[2.5rem]">
-                Retours, échanges
+                Indietros, échanges
                 <span className="block italic text-brand-600">& réclamations.</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                 Nous voulons que chaque commande soit juste. Si quelque chose ne va pas, dites-le
-                nous rapidement : nous cherchons toujours une solution simple.
+                nous rapidement : nous cherchons tougiorni une solution simple.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <a href={`tel:${SITE.phoneHref}`} className="btn-primary !px-4 !py-2.5 text-xs">
@@ -233,7 +233,7 @@ export default function DeliveryPage() {
                 {
                   icon: Wallet,
                   title: "Remboursement",
-                  text: "Par le même moyen de paiement : carte bancaire ou virement, ou espèces à l’atelier. Sous 3 à 7 jours ouvrés.",
+                  text: "Par le même moyen de paiement : carte bancaire ou virement, ou espèces à l’atelier. Sous 3 à 7 giorni lavorativi.",
                 },
                 {
                   icon: ShieldCheck,
@@ -261,13 +261,13 @@ export default function DeliveryPage() {
                 Votre bois vous attend.
               </h2>
               <p className="mt-1.5 max-w-lg text-[0.8rem] leading-relaxed text-ink-soft">
-                Livraison offerte dès {formatPrice(FREE_DELIVERY_THRESHOLD)}. Paiement sécurisé en
+                Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)}. Pagamento sicuro en
                 ligne.
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
               <Link href="/boutique" className="btn-primary !px-5 !py-3">
-                Voir la boutique
+                Vedi il negozio
                 <ArrowRight className="size-4" />
               </Link>
               <Link href="/suivi" className="btn-secondary !px-5 !py-3">

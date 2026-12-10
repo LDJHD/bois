@@ -83,19 +83,19 @@ export default async function ConfirmationPage({
   const messagingHref = `/commande/confirmation/${order.reference}/messagerie`;
 
   const title = cancelled
-    ? "Votre commande a été annulée."
+    ? "Il tuo ordine a été annulée."
     : justPaid || paid
-      ? `Merci ${firstName}, c’est confirmé.`
+      ? `Grazie ${firstName}, c’est confirmé.`
       : awaitingPayment
-        ? `Merci ${firstName}, il reste une étape.`
-        : `Merci ${firstName}, c’est enregistré.`;
+        ? `Grazie ${firstName}, il reste une étape.`
+        : `Grazie ${firstName}, c’est enregistré.`;
 
   const subtitle = cancelled
     ? "Aucun montant ne sera prélevé pour cette commande. Notre équipe reste disponible si vous souhaitez la repasser."
     : justPaid || paid
       ? "Votre paiement est bien reçu. Nous préparons votre commande avec soin et vous tiendrons informé jusqu’à la livraison."
       : awaitingPayment
-        ? "Votre commande est réservée dans notre stock. Finalisez le paiement pour lancer la préparation et la livraison."
+        ? "Il tuo ordine est réservée dans notre stock. Finalisez le paiement pour lancer la préparation et la livraison."
         : "Nous avons bien reçu votre commande. Un conseiller vous appelle pour confirmer la livraison et le paiement à la réception.";
 
   const whatsappHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
@@ -107,7 +107,7 @@ export default async function ConfirmationPage({
       <div className="border-b border-sand bg-cream/35 print:hidden">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
           <Link href="/suivi" className="transition hover:text-brand-700">
@@ -161,7 +161,7 @@ export default async function ConfirmationPage({
             </div>
             <div className="shrink-0 rounded-2xl border border-sand bg-ivory/70 px-4 py-3 text-left sm:text-right">
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">
-                Total de la commande
+                Totale de la commande
               </p>
               <p className="mt-1 font-display text-[1.65rem] leading-none text-ink">
                 {formatPrice(order.total)}
@@ -184,7 +184,7 @@ export default async function ConfirmationPage({
             <div className="relative mt-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-[0.75rem] text-amber-900">
               <AlertCircle className="mt-0.5 size-4 shrink-0" />
               <p>
-                <strong>Commande enregistrée.</strong>{" "}
+                <strong>Ordine registrato.</strong>{" "}
                 {awaitingPayment
                   ? "Finalisez le paiement ci-dessous pour que nous préparions votre livraison."
                   : "Nous vous appelons rapidement pour confirmer le créneau de livraison."}
@@ -201,10 +201,10 @@ export default async function ConfirmationPage({
                   </span>
                   <div>
                     <p className="text-[0.8rem] font-bold text-amber-900">
-                      Paiement en attente de finalisation
+                      Pagamento in attesa de finalisation
                     </p>
                     <p className="mt-1 max-w-xl text-[0.7rem] leading-relaxed text-amber-900/90">
-                      Votre commande est bien enregistrée et réservée. Le serveur de paiement n’a pas
+                      Il tuo ordine est bien enregistrée et réservée. Le serveur de paiement n’a pas
                       répondu : notre équipe a été prévenue et vous explique la suite dans la messagerie
                       sécurisée. Aucun double débit ne sera effectué.
                     </p>
@@ -249,7 +249,7 @@ export default async function ConfirmationPage({
                       Finalisez votre paiement
                     </h2>
                     <p className="mt-1 text-[0.76rem] leading-relaxed text-ink-soft">
-                      Votre commande est réservée. Réglez {formatPrice(order.total)} par carte,
+                      Il tuo ordine est réservée. Réglez {formatPrice(order.total)} par carte,
                       PayPal ou virement pour lancer la préparation. Aucun autre frais ne sera ajouté.
                     </p>
                     <div className="mt-4 max-w-xs">
@@ -274,7 +274,7 @@ export default async function ConfirmationPage({
                 <div>
                   <p className="eyebrow">Détail</p>
                   <h2 className="mt-1 font-display text-[1.45rem] leading-tight text-ink">
-                    Votre commande
+                    Il tuo ordine
                   </h2>
                 </div>
                 <span className="rounded-full bg-ivory px-2.5 py-1 text-[0.62rem] font-bold text-ink-soft">
@@ -311,17 +311,17 @@ export default async function ConfirmationPage({
 
               <dl className="space-y-2 border-t border-sand bg-ivory/45 px-5 py-4 text-[0.8rem] sm:px-6">
                 <div className="flex justify-between gap-3">
-                  <dt className="text-ink-soft">Sous-total</dt>
+                  <dt className="text-ink-soft">Subtotale</dt>
                   <dd className="font-semibold text-ink">{formatPrice(order.subtotal)}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="text-ink-soft">Livraison · {order.city}</dt>
+                  <dt className="text-ink-soft">Consegna · {order.city}</dt>
                   <dd className={order.delivery_fee === 0 ? "font-semibold text-forest-700" : "font-semibold text-ink"}>
                     {order.delivery_fee === 0 ? "Offerte" : formatPrice(order.delivery_fee)}
                   </dd>
                 </div>
                 <div className="flex items-end justify-between gap-3 border-t border-sand pt-2.5">
-                  <dt className="font-bold text-ink">Total</dt>
+                  <dt className="font-bold text-ink">Totale</dt>
                   <dd className="font-display text-[1.5rem] leading-none text-ink">
                     {formatPrice(order.total)}
                   </dd>
@@ -333,7 +333,7 @@ export default async function ConfirmationPage({
               <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
                 <div className="flex items-center gap-2">
                   <Truck className="size-4 text-brand-600" />
-                  <h2 className="text-[0.82rem] font-bold text-ink">Livraison</h2>
+                  <h2 className="text-[0.82rem] font-bold text-ink">Consegna</h2>
                 </div>
                 <div className="mt-3 space-y-1 text-[0.75rem] leading-relaxed text-ink-soft">
                   <p className="font-bold text-ink">{order.customer_name}</p>
@@ -411,7 +411,7 @@ export default async function ConfirmationPage({
                         ? "À régler en espèces à la réception"
                         : awaitingPayment
                           ? "En attente de votre paiement"
-                          : "Paiement en attente"}
+                          : "Pagamento in attesa"}
                   </p>
                 </div>
               </div>
@@ -444,7 +444,7 @@ export default async function ConfirmationPage({
                   href={`/suivi?ref=${encodeURIComponent(order.reference)}`}
                   className="flex items-center justify-between rounded-xl border border-sand bg-white px-3.5 py-2.5 text-[0.75rem] font-bold text-ink transition hover:border-brand-300 hover:text-brand-700"
                 >
-                  Suivre ma commande
+                  Traccia il mio ordine
                   <ArrowRight className="size-3.5" />
                 </Link>
                 <Link
@@ -453,7 +453,7 @@ export default async function ConfirmationPage({
                 >
                   <span className="flex items-center gap-1.5">
                     <MessageSquareText className="size-3.5" />
-                    Messagerie sécurisée
+                    Messaggi sécurisée
                   </span>
                   <ArrowRight className="size-3.5" />
                 </Link>
@@ -461,14 +461,14 @@ export default async function ConfirmationPage({
                   href="/boutique"
                   className="flex items-center justify-between rounded-xl border border-sand bg-white px-3.5 py-2.5 text-[0.75rem] font-bold text-ink transition hover:border-brand-300 hover:text-brand-700"
                 >
-                  Continuer mes achats
+                  Continua lo shopping
                   <ArrowRight className="size-3.5" />
                 </Link>
               </div>
 
               <div className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-forest-50 px-3 py-2.5 text-[0.6rem] font-semibold text-forest-700">
                 <ShieldCheck className="size-3.5" />
-                Paiement sécurisé et vérifié
+                Pagamento sicuro et vérifié
               </div>
             </section>
 

@@ -5,7 +5,7 @@ import { dbQuery } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 const schema = z.object({
-  email: z.string().trim().email("Adresse e-mail invalide.").max(190),
+  email: z.string().trim().email("Indirizzo e-mail invalide.").max(190),
 });
 
 export async function POST(request: Request) {
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       parsed.data.email.toLowerCase(),
     ]);
     return NextResponse.json({
-      message: "Merci ! Vous recevrez nos prochaines offres saisonnières.",
+      message: "Grazie ! Vous recevrez nos prochaines offres saisonnières.",
     });
   } catch (error) {
     console.error("[api/newsletter]", error);

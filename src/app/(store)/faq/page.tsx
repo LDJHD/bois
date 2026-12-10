@@ -16,7 +16,7 @@ import {
 import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Questions fréquentes",
+  title: "Domande frequenti",
   description:
     "Toutes les réponses sur la commande, le paiement en ligne, la livraison, le séchage du bois et les retours chez Bois & Flamme en Europe.",
 };
@@ -33,11 +33,11 @@ const groups = [
       },
       {
         q: "Comment suivre ma commande ?",
-        a: "Rendez-vous sur la page « Suivre ma commande » et saisissez la référence commençant par BF- reçue à la confirmation. Vous verrez le statut, le paiement et les articles. Vous pouvez aussi nous écrire sur WhatsApp avec votre numéro de téléphone.",
+        a: "Rendez-vous sur la page « Traccia il mio ordine » et saisissez la référence commençant par BF- reçue à la confirmation. Vous verrez le statut, le paiement et les articles. Vous pouvez aussi nous écrire sur WhatsApp avec votre numéro de téléphone.",
       },
       {
         q: "Puis-je modifier ou annuler ma commande ?",
-        a: "Oui, tant que la commande n’est pas en cours de livraison. Contactez-nous au plus vite par téléphone ou WhatsApp en indiquant votre référence. Si la commande est déjà payée, nous procédons à un remboursement ou à un avoir selon votre choix.",
+        a: "Oui, tant que la commande n’est pas en cours de livraison. Contattoez-nous au plus vite par téléphone ou WhatsApp en indiquant votre référence. Si la commande est déjà payée, nous procédons à un remboursement ou à un avoir selon votre choix.",
       },
       {
         q: "Puis-je commander sans être dans une grande ville ?",
@@ -60,7 +60,7 @@ const groups = [
       },
       {
         q: "Que se passe-t-il si le paiement échoue ?",
-        a: "Votre commande reste enregistrée en attente, sans débit. Vous pouvez réessayer depuis la page de confirmation ou la page de suivi. Le stock est réservé le temps de finaliser le paiement ; passé un délai raisonnable, nous pouvons libérer la réservation.",
+        a: "Il tuo ordine reste enregistrée en attente, sans débit. Vous pouvez réessayer depuis la page de confirmation ou la page de suivi. Le stock est réservé le temps de finaliser le paiement ; passé un délai raisonnable, nous pouvons libérer la réservation.",
       },
       {
         q: "Le site est-il en mode démonstration ?",
@@ -68,22 +68,22 @@ const groups = [
       },
       {
         q: "Quand ma commande est-elle confirmée ?",
-        a: "Votre commande est confirmée dès que le paiement en ligne est validé. Vous recevez une référence de commande et pouvez suivre son avancement depuis la page de suivi.",
+        a: "Il tuo ordine est confirmée da que le paiement en ligne est validé. Vous recevez une référence de commande et pouvez suivre son avancement depuis la page de suivi.",
       },
     ],
   },
   {
     id: "livraison",
     icon: Truck,
-    title: "Livraison",
+    title: "Consegna",
     items: [
       {
         q: "Quels sont les délais de livraison ?",
-        a: "Paris est livré sous 24 – 48 h ouvrées. Lyon, Marseille, Bordeaux et Lille sous 48 – 72 h. Bruxelles sous 2 – 4 jours, Genève sous 3 – 5 jours selon le réseau de transport. Pour toute autre ville européenne, comptez 3 à 5 jours ouvrés selon le transport.",
+        a: "Paris est livré sous 24 – 48 h ouvrées. Lyon, Marseille, Bordeaux et Lille sous 48 – 72 h. Bruxelles sous 2 – 4 giorni, Genève sous 3 – 5 giorni selon le réseau de transport. Pour toute autre ville européenne, comptez 3 à 5 giorni lavorativi selon le transport.",
       },
       {
         q: "La livraison est-elle offerte ?",
-        a: "Oui, dès 490 € d’achat, la livraison est offerte dans les villes desservies. En dessous, le tarif dépend de la ville et s’affiche clairement avant le paiement, sans frais caché.",
+        a: "Oui, da 490 € d’achat, la livraison est offerte dans les villes desservies. En dessous, le tarif dépend de la ville et s’affiche clairement avant le paiement, sans frais caché.",
       },
       {
         q: "Qui livre et comment se passe la réception ?",
@@ -98,7 +98,7 @@ const groups = [
   {
     id: "produits",
     icon: Flame,
-    title: "Produits & bois",
+    title: "Prodotti & bois",
     items: [
       {
         q: "Pourquoi l’humidité du bois est-elle si importante ?",
@@ -129,7 +129,7 @@ const groups = [
     items: [
       {
         q: "Que faire si un produit ne correspond pas ?",
-        a: "Contactez-nous dans les 48 h après réception avec des photos et votre référence. Si l’erreur vient de nous, nous organisons un échange ou un remboursement sans frais. Le bois ne peut pas être retourné s’il a été stocké dehors ou partiellement utilisé.",
+        a: "Contattoez-nous dans les 48 h après réception avec des photos et votre référence. Si l’erreur vient de nous, nous organisons un échange ou un remboursement sans frais. Le bois ne peut pas être retourné s’il a été stocké dehors ou partiellement utilisé.",
       },
       {
         q: "Proposez-vous des devis pour les professionnels ?",
@@ -167,10 +167,10 @@ export default function FaqPage() {
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
-          <span className="text-ink">Questions fréquentes</span>
+          <span className="text-ink">Domande frequenti</span>
         </div>
       </div>
 
@@ -193,8 +193,8 @@ export default function FaqPage() {
             {[
               { href: "#commande", label: "Commander" },
               { href: "#paiement", label: "Paiement" },
-              { href: "#livraison", label: "Livraison" },
-              { href: "#produits", label: "Produits & bois" },
+              { href: "#livraison", label: "Consegna" },
+              { href: "#produits", label: "Prodotti & bois" },
               { href: "#apres-vente", label: "Après-vente" },
             ].map((link) => (
               <a
@@ -278,7 +278,7 @@ export default function FaqPage() {
               <h2 className="text-[0.8rem] font-bold text-ink">Liens utiles</h2>
               <div className="mt-3 flex flex-col gap-1">
                 {[
-                  { href: "/suivi", label: "Suivre ma commande" },
+                  { href: "/suivi", label: "Traccia il mio ordine" },
                   { href: "/livraison", label: "Zones & délais de livraison" },
                   { href: "/contact", label: "Nous contacter" },
                   { href: "/a-propos", label: "Notre maison" },

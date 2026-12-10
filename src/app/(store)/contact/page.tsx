@@ -17,7 +17,7 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Nous contacter",
   description:
-    "Contactez l’équipe Bois & Flamme à Paris : conseil bois, suivi de commande, livraison et devis professionnels. Téléphone, WhatsApp et e-mail.",
+    "Contattoez l’équipe Bois & Flamme à Paris : conseil bois, suivi de commande, livraison et devis professionnels. Telefono, WhatsApp et e-mail.",
 };
 
 const channels = [
@@ -31,7 +31,7 @@ const channels = [
   },
   {
     icon: Phone,
-    title: "Téléphone",
+    title: "Telefono",
     text: "Un humain répond pendant les heures d’ouverture.",
     action: SITE.phone,
     href: `tel:${SITE.phoneHref}`,
@@ -45,16 +45,16 @@ const channels = [
   },
 ];
 
-export default function ContactPage() {
+export default function ContattoPage() {
   return (
     <>
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
-          <span className="text-ink">Contact</span>
+          <span className="text-ink">Contatto</span>
         </div>
       </div>
 
@@ -63,7 +63,7 @@ export default function ContactPage() {
         <div className="pointer-events-none absolute -left-32 top-10 size-80 rounded-full bg-brand-100/60 blur-3xl" />
         <div className="container-page relative py-9 lg:py-14">
           <div className="max-w-3xl">
-            <p className="eyebrow">Service client · Paris</p>
+            <p className="eyebrow">Assistenza clienti · Paris</p>
             <h1 className="mt-3 text-balance font-display text-[2.6rem] leading-[0.98] tracking-[-0.045em] sm:text-[3.5rem]">
               Une question ?
               <span className="italic text-brand-600"> Parlons feu.</span>

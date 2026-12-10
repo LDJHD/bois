@@ -79,11 +79,11 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
           <Link href="/boutique" className="transition hover:text-brand-700">
-            Boutique
+            Negozio
           </Link>
           <ChevronRight className="size-3" />
           <Link href={`/boutique?categorie=${product.category_slug}`} className="transition hover:text-brand-700">
@@ -122,7 +122,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <span className="h-4 w-px bg-sand-dark" />
               <span className={`inline-flex items-center gap-1.5 text-[0.72rem] font-semibold ${outOfStock ? "text-rose-600" : "text-forest-700"}`}>
                 <span className={`size-1.5 rounded-full ${outOfStock ? "bg-rose-500" : "bg-forest-500"}`} />
-                {outOfStock ? "Momentanément épuisé" : `En stock · expédié sous 24 h`}
+                {outOfStock ? "Momentanément épuisé" : `Disponibile · expédié sous 24 h`}
               </span>
             </div>
 
@@ -151,7 +151,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <div className="flex gap-3 rounded-xl border border-sand bg-white p-3.5">
                 <Truck className="mt-0.5 size-4.5 shrink-0 text-brand-600" />
                 <div>
-                  <p className="text-[0.75rem] font-bold text-ink">Livraison suivie</p>
+                  <p className="text-[0.75rem] font-bold text-ink">Consegna tracciata</p>
                   <p className="text-[0.66rem] leading-relaxed text-ink-muted">Paris 24 – 48 h · reste de l’Europe 3 – 5 j.</p>
                 </div>
               </div>
@@ -199,7 +199,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <section className="border-y border-sand bg-white">
         <div className="container-page grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-16">
           <div>
-            <p className="eyebrow">À propos du produit</p>
+            <p className="eyebrow">Chi siamo du produit</p>
             <h2 className="mt-2 font-display text-[1.8rem] leading-tight tracking-[-0.02em] sm:text-[2.2rem]">
               Le détail qui fait la différence.
             </h2>
@@ -244,7 +244,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             </dl>
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-forest-50 p-3.5 text-[0.7rem] text-forest-700">
               <CreditCard className="size-4 shrink-0" />
-              Prix affiché en euros, TVA incluse. Paiement sécurisé.
+              Prezzo affiché en euros, TVA incluse. Pagamento sicuro.
             </div>
           </div>
         </div>

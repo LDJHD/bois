@@ -6,7 +6,7 @@ import { getAdminProductById, getCategories } from "@/lib/queries";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Modifier un produit",
+  title: "Modifica un produit",
 };
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {

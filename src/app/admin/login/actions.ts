@@ -9,7 +9,7 @@ export type LoginState = {
 };
 
 const schema = z.object({
-  email: z.string().trim().email("Adresse e-mail invalide."),
+  email: z.string().trim().email("Indirizzo e-mail invalide."),
   password: z.string().min(1, "Mot de passe requis."),
 });
 
@@ -28,7 +28,7 @@ export async function loginAction(_prevState: LoginState, formData: FormData): P
     user = await loginAdmin(parsed.data.email, parsed.data.password);
   } catch (error) {
     console.error("[admin/login]", error);
-    return { error: "Connexion impossible pour le moment. Vérifiez la base de données." };
+    return { error: "Accesso impossible pour le moment. Vérifiez la base de données." };
   }
 
   if (!user) {

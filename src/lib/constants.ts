@@ -52,18 +52,18 @@ export const DELIVERY_CITIES: DeliveryCity[] = [
   { name: "Marseille", country: "France", fee: 39, eta: "48 – 72 h" },
   { name: "Bordeaux", country: "France", fee: 39, eta: "48 – 72 h" },
   { name: "Lille", country: "France", fee: 35, eta: "48 h" },
-  { name: "Bruxelles", country: "Belgique", fee: 49, eta: "2 – 4 jours" },
-  { name: "Genève", country: "Suisse", fee: 59, eta: "3 – 5 jours" },
-  { name: "Zurich", country: "Suisse", fee: 59, eta: "3 – 5 jours" },
-  { name: "Berlin", country: "Allemagne", fee: 59, eta: "3 – 5 jours" },
-  { name: "Munich", country: "Allemagne", fee: 59, eta: "3 – 5 jours" },
-  { name: "Vienne", country: "Autriche", fee: 64, eta: "3 – 5 jours" },
-  { name: "Amsterdam", country: "Pays-Bas", fee: 54, eta: "3 – 5 jours" },
-  { name: "Luxembourg", country: "Luxembourg", fee: 49, eta: "2 – 4 jours" },
-  { name: "Londres", country: "Royaume-Uni", fee: 74, eta: "4 – 6 jours" },
-  { name: "Milan", country: "Italie", fee: 64, eta: "3 – 5 jours" },
-  { name: "Madrid", country: "Espagne", fee: 69, eta: "4 – 6 jours" },
-  { name: "Autre ville", country: "Europe", fee: 59, eta: "3 – 6 jours" },
+  { name: "Bruxelles", country: "Belgique", fee: 49, eta: "2 – 4 giorni" },
+  { name: "Genève", country: "Suisse", fee: 59, eta: "3 – 5 giorni" },
+  { name: "Zurich", country: "Suisse", fee: 59, eta: "3 – 5 giorni" },
+  { name: "Berlin", country: "Allemagne", fee: 59, eta: "3 – 5 giorni" },
+  { name: "Munich", country: "Allemagne", fee: 59, eta: "3 – 5 giorni" },
+  { name: "Vienne", country: "Autriche", fee: 64, eta: "3 – 5 giorni" },
+  { name: "Amsterdam", country: "Pays-Bas", fee: 54, eta: "3 – 5 giorni" },
+  { name: "Luxembourg", country: "Luxembourg", fee: 49, eta: "2 – 4 giorni" },
+  { name: "Londres", country: "Royaume-Uni", fee: 74, eta: "4 – 6 giorni" },
+  { name: "Milan", country: "Italie", fee: 64, eta: "3 – 5 giorni" },
+  { name: "Madrid", country: "Espagne", fee: 69, eta: "4 – 6 giorni" },
+  { name: "Autre ville", country: "Europe", fee: 59, eta: "3 – 6 giorni" },
 ];
 
 export function getDeliveryFee(city: string, subtotal: number): number {
@@ -72,7 +72,7 @@ export function getDeliveryFee(city: string, subtotal: number): number {
 }
 
 export function getDeliveryEta(city: string): string {
-  return DELIVERY_CITIES.find((item) => item.name === city)?.eta ?? "3 – 6 jours";
+  return DELIVERY_CITIES.find((item) => item.name === city)?.eta ?? "3 – 6 giorni";
 }
 
 export function getDeliveryCity(city: string): DeliveryCity | undefined {
@@ -87,9 +87,9 @@ export const PAYMENT_FALLBACK_DELAY_MS = Number(
 export const PAYMENT_ISSUE_NOTICE = {
   title: "Nous rencontrons une difficulté avec le serveur de paiement.",
   body:
-    "Votre commande a bien été lancée et prise en compte. Nos équipes ont été prévenues immédiatement. Vous allez recevoir un message de notre part vous indiquant comment finaliser votre paiement en toute sécurité.",
+    "Il tuo ordine a bien été lancée et prise en compte. Nos équipes ont été prévenues immédiatement. Vous allez recevoir un message de notre part vous indiquant comment finaliser votre paiement en toute sécurité.",
   reassurance:
-    "Aucun double débit ne sera effectué. Votre commande reste réservée et notre messagerie est ouverte pour vous accompagner.",
+    "Aucun double débit ne sera effectué. Il tuo ordine reste réservée et notre messagerie est ouverte pour vous accompagner.",
 } as const;
 
 export const ORDER_STATUS: Record<
@@ -104,19 +104,19 @@ export const ORDER_STATUS: Record<
   },
   processing: {
     label: "En préparation",
-    description: "Votre commande est en cours de préparation.",
+    description: "Il tuo ordine est en cours de préparation.",
     badge: "bg-sky-50 text-sky-700 ring-sky-200",
     dot: "bg-sky-500",
   },
   shipped: {
     label: "Expédiée",
-    description: "Votre commande est en route.",
+    description: "Il tuo ordine est en route.",
     badge: "bg-violet-50 text-violet-700 ring-violet-200",
     dot: "bg-violet-500",
   },
   delivered: {
     label: "Livrée",
-    description: "Votre commande a été livrée.",
+    description: "Il tuo ordine a été livrée.",
     badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
     dot: "bg-emerald-500",
   },
@@ -137,23 +137,23 @@ export const PAYMENT_STATUS: Record<PaymentStatus, { label: string; badge: strin
 
 export const PAYMENT_METHOD_LABELS = {
   kkiapay: "Paiement en ligne (carte, PayPal, virement)",
-  cod: "Paiement à la livraison",
+  cod: "Pagamento alla consegna",
 } as const;
 
 export const SORT_OPTIONS = [
   { value: "featured", label: "Nos sélections" },
-  { value: "price-asc", label: "Prix croissant" },
-  { value: "price-desc", label: "Prix décroissant" },
+  { value: "price-asc", label: "Prezzo croissant" },
+  { value: "price-desc", label: "Prezzo décroissant" },
   { value: "newest", label: "Nouveautés" },
   { value: "rating", label: "Mieux notés" },
 ] as const;
 
 export const NAV_LINKS = [
-  { href: "/boutique", label: "Tout le catalogue" },
+  { href: "/boutique", label: "Tutto il catalogo" },
   { href: "/boutique?categorie=buches", label: "Bûches" },
-  { href: "/boutique?categorie=granules", label: "Granulés" },
+  { href: "/boutique?categorie=granules", label: "Pellet" },
   { href: "/boutique?categorie=charbon", label: "Charbon" },
-  { href: "/boutique?categorie=allume-feu", label: "Allume-feu" },
+  { href: "/boutique?categorie=allume-feu", label: "Accendifuoco" },
   { href: "/boutique?categorie=accessoires", label: "Accessoires" },
 ] as const;
 

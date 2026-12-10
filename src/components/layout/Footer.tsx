@@ -15,17 +15,17 @@ import { MIN_ORDER_TOTAL, SITE } from "@/lib/constants";
 
 const shopLinks = [
   { href: "/boutique", label: "Tutto il catalogo" },
-  { href: "/boutique?categorie=buches", label: "Bûches de bois" },
-  { href: "/boutique?categorie=granules", label: "Granulés & pellets" },
+  { href: "/boutique?categorie=buches", label: "Legna da ardere" },
+  { href: "/boutique?categorie=granules", label: "Pellet" },
   { href: "/boutique?categorie=charbon", label: "Carbone di legna" },
   { href: "/boutique?categorie=allume-feu", label: "Accendifuoco" },
-  { href: "/boutique?categorie=accessoires", label: "Poêles & accessoires" },
+  { href: "/boutique?categorie=accessoires", label: "Stufe e accessori" },
 ];
 
 const houseLinks = [
   { href: "/a-propos", label: "Notre maison" },
   { href: "/livraison", label: "Consegna e resi" },
-  { href: "/faq", label: "Questions fréquentes" },
+  { href: "/faq", label: "Domande frequenti" },
   { href: "/contact", label: "Nous contacter" },
   { href: "/suivi", label: "Suivre une commande" },
   { href: "/admin/login", label: "Espace administrateur" },
@@ -78,7 +78,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">Boutique</h3>
+            <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">Negozio</h3>
             <ul className="mt-5 space-y-3">
               {shopLinks.map((link) => (
                 <li key={link.href}>
@@ -146,8 +146,8 @@ export function Footer() {
               ))}
             </div>
             <p className="mt-3 text-[0.62rem] leading-relaxed text-stone-500">
-              Commande minimum {MIN_ORDER_TOTAL} € · frais de livraison selon la destination ·
-              livraison offerte dès 490 €.
+              Ordine minimo {MIN_ORDER_TOTAL} € · frais de livraison selon la destination ·
+              livraison offerte da 490 €.
             </p>
           </div>
         </div>
@@ -173,7 +173,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="size-3.5 text-forest-500" />
-              Paiement sécurisé
+              Pagamento sicuro
             </span>
             <LanguageSwitcher tone="dark" />
             <Link href="/faq" className="transition hover:text-stone-300">

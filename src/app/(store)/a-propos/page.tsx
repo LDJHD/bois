@@ -58,7 +58,7 @@ const timeline = [
   },
   {
     year: "2023",
-    title: "Granulés & poêles",
+    title: "Pellet & poêles",
     text: "La maison élargit sa sélection aux granulés certifiés et aux équipements de chauffage choisis avec des installateurs.",
   },
   {
@@ -74,7 +74,7 @@ export default function AboutPage() {
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
           <span className="text-ink">Notre maison</span>
@@ -100,7 +100,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/boutique" className="btn-primary !px-5 !py-3">
-                Découvrir nos sélections
+                Scopri nos sélections
                 <ArrowRight className="size-4" />
               </Link>
               <a href={`tel:${SITE.phoneHref}`} className="btn-secondary !px-5 !py-3">
@@ -189,7 +189,7 @@ export default function AboutPage() {
       <section className="container-page py-12 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <p className="eyebrow">Notre histoire</p>
+            <p className="eyebrow">La nostra storia</p>
             <h2 className="mt-2 text-balance font-display text-[2rem] leading-[1.03] tracking-[-0.03em] sm:text-[2.7rem]">
               Une maison,<br />
               <span className="italic text-brand-600">des saisons.</span>
@@ -241,7 +241,7 @@ export default function AboutPage() {
                 { icon: BadgeCheck, title: "Sélection", text: "Essence, calibre et provenance vérifiés à l’achat." },
                 { icon: Leaf, title: "Séchage", text: "Au moins 12 mois à l’air libre, sous abri ventilé." },
                 { icon: ShieldCheck, title: "Contrôle", text: "Humidité et propreté mesurées avant chaque lot." },
-                { icon: Sparkles, title: "Livraison", text: "Conditionnement propre et appel avant départ." },
+                { icon: Sparkles, title: "Consegna", text: "Conditionnement propre et appel avant départ." },
               ].map((item) => (
                 <div key={item.title} className="flex gap-3 rounded-xl border border-sand bg-white p-3.5">
                   <item.icon className="mt-0.5 size-4 shrink-0 text-brand-600" />
@@ -257,7 +257,7 @@ export default function AboutPage() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.8rem] border border-sand shadow-soft">
             <Image
               src="/images/detail-buches.jpg"
-              alt="Bûches de bois empilées, prêtes à être livrées"
+              alt="Legna da ardere empilées, prêtes à être livrées"
               fill
               sizes="(max-width: 1024px) 100vw, 48vw"
               className="object-cover"

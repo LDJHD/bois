@@ -26,15 +26,15 @@ const LANG_LABEL: Record<TestimonialLanguage, string> = {
 
 const QUOTES: Record<TestimonialLanguage, string[]> = {
   fr: [
-    "Un bois impeccable, sec et généreux. La flambée prend en quelques minutes et chauffe toute la maison. Livraison ponctuelle, équipe adorable.",
+    "Un bois impeccable, sec et généreux. La flambée prend en quelques minutes et chauffe toute la maison. Consegna ponctuelle, équipe adorable.",
     "Commande reçue plus vite que prévu, palette propre et parfaitement rangée. Le chêne brûle lentement, exactement ce que je cherchais.",
     "Enfin un fournisseur sérieux : bois sec, prix juste et un service client qui répond vraiment. Je recommande les yeux fermés.",
     "La qualité est au rendez-vous depuis trois hivers. Aucune fumée inutile, une chaleur franche et un vrai confort au quotidien.",
-    "Livraison soignée, livreur sympathique et un bois d’une propreté remarquable. Toute la famille profite de belles soirées.",
-    "Les granulés sont réguliers et brûlent sans résidu. Mon poêle n’a jamais aussi bien fonctionné. Merci pour le conseil personnalisé.",
+    "Consegna soignée, livreur sympathique et un bois d’une propreté remarquable. Toute la famille profite de belles soirées.",
+    "Les granulés sont réguliers et brûlent sans résidu. Mon poêle n’a jamais aussi bien fonctionné. Grazie pour le conseil personnalisé.",
     "Service exceptionnel du début à la fin. On m’a aidée à choisir la bonne quantité, et tout est arrivé à la date promise.",
     "Un grand coup de cœur pour cette maison. Le bois sent bon la forêt et la flambée est magnifique. Déjà prête à recommander.",
-    "Prix honnête, qualité premium et zéro mauvaise surprise. C’est rare, et ça mérite d’être souligné.",
+    "Prezzo honnête, qualité premium et zéro mauvaise surprise. C’est rare, et ça mérite d’être souligné.",
     "La commande a été simple, le paiement rassurant et la livraison rapide. Résultat : des soirées chaudes et une maison qui sent bon.",
     "Bois parfaitement sec, allumage facile, braises durables. Je n’achète plus ailleurs depuis ma première commande.",
     "Équipe à l’écoute, livraison impeccable et produits haut de gamme. Une adresse que je garde précieusement.",
@@ -125,7 +125,7 @@ const GROUPS: Group[] = [
       ["Isabelle Roux", "Toulouse"],
       ["Thomas Girard", "Strasbourg"],
       ["Nathalie Fournier", "Rennes"],
-      ["Pierre Mercier", "Nice"],
+      ["Pierre Grazieer", "Nice"],
       ["Claire Fontaine", "Montpellier"],
       ["Hugo Marchand", "Dijon"],
       ["Manon Chevalier", "Reims"],

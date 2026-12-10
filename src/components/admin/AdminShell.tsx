@@ -21,19 +21,19 @@ import { logoutAction } from "@/app/admin/actions";
 import { cn, getInitials } from "@/lib/utils";
 
 const navItems = [
-  { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
-  { href: "/admin/commandes", label: "Commandes", icon: ShoppingBag },
-  { href: "/admin/messages", label: "Messagerie", icon: MessageSquareText },
-  { href: "/admin/produits", label: "Produits", icon: Package },
-  { href: "/admin/parametres", label: "Paramètres", icon: Settings },
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { href: "/admin/commandes", label: "Ordini", icon: ShoppingBag },
+  { href: "/admin/messages", label: "Messaggi", icon: MessageSquareText },
+  { href: "/admin/produits", label: "Prodotti", icon: Package },
+  { href: "/admin/parametres", label: "Impostazioni", icon: Settings },
 ];
 
 const titles: Record<string, string> = {
-  "/admin": "Tableau de bord",
-  "/admin/commandes": "Commandes",
-  "/admin/messages": "Messagerie client",
-  "/admin/produits": "Produits",
-  "/admin/parametres": "Paramètres",
+  "/admin": "Dashboard",
+  "/admin/commandes": "Ordini",
+  "/admin/messages": "Messaggi client",
+  "/admin/produits": "Prodotti",
+  "/admin/parametres": "Impostazioni",
 };
 
 function isActive(pathname: string, href: string, exact = false) {
@@ -44,8 +44,8 @@ function isActive(pathname: string, href: string, exact = false) {
 function currentTitle(pathname: string) {
   if (pathname.startsWith("/admin/commandes/")) return "Détail de la commande";
   if (pathname.startsWith("/admin/messages/")) return "Conversation client";
-  if (pathname.startsWith("/admin/produits/nouveau")) return "Nouveau produit";
-  if (pathname.startsWith("/admin/produits/")) return "Modifier le produit";
+  if (pathname.startsWith("/admin/produits/nouveau")) return "Nuovo prodotto";
+  if (pathname.startsWith("/admin/produits/")) return "Modifica le produit";
   return titles[pathname] || "Administration";
 }
 
@@ -69,7 +69,7 @@ export function AdminShell({
           type="button"
           onClick={() => setOpen(false)}
           className="grid size-8 place-items-center rounded-full border border-white/10 text-stone-300 lg:hidden"
-          aria-label="Fermer le menu"
+          aria-label="Chiudi le menu"
         >
           <X className="size-4" />
         </button>
@@ -115,7 +115,7 @@ export function AdminShell({
           );
         })}
 
-        <p className="px-2 pb-2 pt-5 text-[0.56rem] font-bold uppercase tracking-[0.18em] text-stone-500">Boutique</p>
+        <p className="px-2 pb-2 pt-5 text-[0.56rem] font-bold uppercase tracking-[0.18em] text-stone-500">Negozio</p>
         <Link
           href="/"
           target="_blank"
@@ -123,7 +123,7 @@ export function AdminShell({
           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8rem] font-semibold text-stone-400 transition hover:bg-white/5 hover:text-white"
         >
           <Store className="size-4 text-stone-500" />
-          Voir la boutique
+          Vedi il negozio
           <ArrowUpRight className="ml-auto size-3.5" />
         </Link>
         <Link
@@ -132,7 +132,7 @@ export function AdminShell({
           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8rem] font-semibold text-stone-400 transition hover:bg-white/5 hover:text-white"
         >
           <Package className="size-4 text-stone-500" />
-          Ajouter un produit
+          Aggiungi un produit
           <span className="ml-auto rounded-full bg-brand-600 px-1.5 text-[0.55rem] font-bold text-white">+</span>
         </Link>
       </nav>
@@ -174,7 +174,7 @@ export function AdminShell({
             type="button"
             onClick={() => setOpen(false)}
             className="absolute inset-0 animate-fade-in bg-ink/60 backdrop-blur-sm"
-            aria-label="Fermer le menu"
+            aria-label="Chiudi le menu"
           />
           <div className="animate-slide-in-left absolute inset-y-0 left-0 w-[85%] max-w-[17rem]">{sidebar}</div>
         </div>
@@ -202,7 +202,7 @@ export function AdminShell({
                 className="hidden items-center gap-1.5 rounded-full border border-sand bg-white px-3 py-2 text-[0.7rem] font-semibold text-ink-soft transition hover:border-brand-300 hover:text-brand-700 sm:inline-flex"
               >
                 <Store className="size-3.5" />
-                Boutique
+                Negozio
                 <ArrowUpRight className="size-3" />
               </Link>
               <span className="grid size-9 place-items-center rounded-full bg-ink text-[0.62rem] font-extrabold text-white">

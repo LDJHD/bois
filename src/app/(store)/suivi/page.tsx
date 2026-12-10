@@ -34,7 +34,7 @@ import { formatDateTime, formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Suivre ma commande",
+  title: "Traccia il mio ordine",
   description:
     "Retrouvez l’avancement de votre commande de bois de chauffage avec votre référence Bois & Flamme.",
 };
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 type SearchParams = { ref?: string | string[] };
 
 const DEMO_REFERENCES = [
-  { reference: "BF-2026-DEMO3", label: "Paiement en attente" },
+  { reference: "BF-2026-DEMO3", label: "Pagamento in attesa" },
   { reference: "BF-2026-DEMO4", label: "En livraison" },
   { reference: "BF-2026-DEMO1", label: "Livrée" },
 ];
@@ -78,15 +78,15 @@ export default async function TrackingPage({
         <div className="container-page relative py-8 sm:py-10 lg:py-14">
           <nav className="flex items-center gap-1.5 text-[0.68rem] font-medium text-ink-muted">
             <Link href="/" className="transition hover:text-brand-700">
-              Accueil
+              Home
             </Link>
             <ChevronRight className="size-3" />
-            <span className="text-ink">Suivi de commande</span>
+            <span className="text-ink">Tracciamento ordine</span>
           </nav>
 
           <div className="mt-5 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-14">
             <div>
-              <p className="eyebrow">Service client</p>
+              <p className="eyebrow">Assistenza clienti</p>
               <h1 className="mt-2 text-balance font-display text-[2.5rem] leading-[0.98] tracking-[-0.04em] sm:text-[3.4rem]">
                 Suivre ma
                 <span className="italic text-brand-600"> commande.</span>
@@ -155,10 +155,10 @@ export default async function TrackingPage({
                 className="btn-primary !px-4 !py-2.5 text-xs"
               >
                 <MessageCircle className="size-3.5" />
-                Contacter le service client
+                Contattoer le service client
               </a>
               <Link href="/suivi" className="btn-secondary !px-4 !py-2.5 text-xs">
-                Réessayer
+                Riprova
               </Link>
             </div>
           </div>
@@ -205,10 +205,10 @@ export default async function TrackingPage({
                       </span>
                       <div>
                         <h2 className="font-display text-[1.25rem] leading-tight text-ink">
-                          Paiement en attente de finalisation
+                          Pagamento in attesa de finalisation
                         </h2>
                         <p className="mt-1 max-w-md text-[0.72rem] leading-relaxed text-ink-soft">
-                          Votre commande est bien enregistrée. Notre équipe a été prévenue et vous
+                          Il tuo ordine est bien enregistrée. Notre équipe a été prévenue et vous
                           explique la suite dans la messagerie sécurisée. Aucun double débit.
                         </p>
                       </div>
@@ -230,10 +230,10 @@ export default async function TrackingPage({
                       </span>
                       <div>
                         <h2 className="font-display text-[1.25rem] leading-tight text-ink">
-                          Paiement en attente
+                          Pagamento in attesa
                         </h2>
                         <p className="mt-1 max-w-md text-[0.72rem] leading-relaxed text-ink-soft">
-                          Votre commande est bien réservée. Réglez {formatPrice(order.total)} pour
+                          Il tuo ordine est bien réservée. Réglez {formatPrice(order.total)} pour
                           que nous puissions préparer la livraison.
                         </p>
                       </div>
@@ -257,7 +257,7 @@ export default async function TrackingPage({
 
               <section className="overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
                 <div className="flex items-center justify-between gap-3 border-b border-sand px-5 py-4">
-                  <h2 className="font-display text-[1.4rem] leading-tight text-ink">Articles commandés</h2>
+                  <h2 className="font-display text-[1.4rem] leading-tight text-ink">Articoli commandés</h2>
                   <Link
                     href={`/commande/confirmation/${order.reference}`}
                     className="text-[0.7rem] font-bold text-brand-700 transition hover:text-brand-800"
@@ -283,17 +283,17 @@ export default async function TrackingPage({
                 </ul>
                 <dl className="space-y-1.5 border-t border-sand bg-ivory/45 px-5 py-3.5 text-[0.75rem]">
                   <div className="flex justify-between gap-3">
-                    <dt className="text-ink-soft">Sous-total</dt>
+                    <dt className="text-ink-soft">Subtotale</dt>
                     <dd className="font-semibold text-ink">{formatPrice(order.subtotal)}</dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt className="text-ink-soft">Livraison · {order.city}</dt>
+                    <dt className="text-ink-soft">Consegna · {order.city}</dt>
                     <dd className="font-semibold text-ink">
                       {order.delivery_fee === 0 ? "Offerte" : formatPrice(order.delivery_fee)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-3 border-t border-sand pt-2 text-[0.82rem]">
-                    <dt className="font-bold text-ink">Total</dt>
+                    <dt className="font-bold text-ink">Totale</dt>
                     <dd className="font-display text-lg text-ink">{formatPrice(order.total)}</dd>
                   </div>
                 </dl>
@@ -327,7 +327,7 @@ export default async function TrackingPage({
                   <div className="mt-3 grid gap-2">
                     <Link href={messagingHref} className="inline-flex items-center gap-2 text-[0.74rem] font-bold text-brand-700 transition hover:text-brand-800">
                       <MessageSquareText className="size-3.5" />
-                      Messagerie sécurisée
+                      Messaggi sécurisée
                     </Link>
                     <a href={`tel:${SITE.phoneHref}`} className="inline-flex items-center gap-2 text-[0.74rem] font-bold text-ink transition hover:text-brand-700">
                       <Phone className="size-3.5 text-brand-600" />
@@ -351,7 +351,7 @@ export default async function TrackingPage({
 
             <aside className="space-y-4 lg:sticky lg:top-[9.5rem]">
               <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-                <h2 className="font-display text-[1.3rem] leading-tight text-ink">Récapitulatif</h2>
+                <h2 className="font-display text-[1.3rem] leading-tight text-ink">Riepilogo</h2>
                 <div className="mt-3 space-y-2 text-[0.75rem]">
                   <p className="flex justify-between gap-3">
                     <span className="text-ink-soft">Référence</span>
@@ -376,8 +376,8 @@ export default async function TrackingPage({
                       {order.payment_status === "paid"
                         ? "Paiement confirmé"
                         : order.payment_method === "cod"
-                          ? "Paiement à la livraison"
-                          : "Paiement en attente"}
+                          ? "Pagamento alla consegna"
+                          : "Pagamento in attesa"}
                     </p>
                     <p className="mt-0.5 text-[0.62rem] leading-relaxed text-ink-muted">
                       {order.payment_status === "paid"
@@ -390,7 +390,7 @@ export default async function TrackingPage({
                 </div>
 
                 <div className="mt-4 flex items-end justify-between border-t border-sand pt-3.5">
-                  <span className="text-[0.76rem] font-bold text-ink">Total</span>
+                  <span className="text-[0.76rem] font-bold text-ink">Totale</span>
                   <span className="font-display text-[1.6rem] leading-none text-ink">{formatPrice(order.total)}</span>
                 </div>
 
@@ -405,14 +405,14 @@ export default async function TrackingPage({
                   href="/boutique"
                   className="mt-2 flex w-full items-center justify-center rounded-full px-3 py-2.5 text-[0.75rem] font-bold text-ink-soft transition hover:bg-ivory hover:text-brand-700"
                 >
-                  Continuer mes achats
+                  Continua lo shopping
                 </Link>
               </section>
 
               <div className="rounded-2xl border border-sand bg-cream/45 p-5">
                 <div className="flex items-center gap-2">
                   <PackageCheck className="size-4 text-brand-700" />
-                  <h2 className="text-[0.76rem] font-bold text-ink">Livraison suivie</h2>
+                  <h2 className="text-[0.76rem] font-bold text-ink">Consegna tracciata</h2>
                 </div>
                 <p className="mt-2 text-[0.68rem] leading-relaxed text-ink-soft">
                   Nous vous appelons systématiquement avant le départ de la commande. Gardez votre

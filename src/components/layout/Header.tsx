@@ -22,7 +22,7 @@ import { cn, formatPrice } from "@/lib/utils";
 const searchCategories = [
   { value: "", label: "Tutto il catalogo" },
   { value: "buches", label: "Bûches" },
-  { value: "granules", label: "Granulés" },
+  { value: "granules", label: "Pellet" },
   { value: "charbon", label: "Charbon" },
   { value: "allume-feu", label: "Accendifuoco" },
   { value: "accessoires", label: "Accessori" },
@@ -88,7 +88,7 @@ export function Header() {
           <p className="flex items-center gap-2 truncate">
             <Truck className="size-3.5 shrink-0 text-brand-400" />
             <span className="truncate">
-              Consegna in Europa · spese in base alla destinazione · commande dès {formatPrice(MIN_ORDER_TOTAL)}
+              Consegna in Europa · spese in base alla destinazione · commande da {formatPrice(MIN_ORDER_TOTAL)}
             </span>
           </p>
           <div className="hidden items-center gap-4 sm:flex">
@@ -191,7 +191,7 @@ export function Header() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-forest-500 opacity-60" />
                 <span className="relative inline-flex size-2 rounded-full bg-forest-500" />
               </span>
-Livraison Europe · frais selon destination
+Consegna Europe · frais selon destination
             </div>
           </div>
         </div>

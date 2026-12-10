@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "La boutique — bûches, granulés, charbon & poêles",
   description:
-    "Parcourez tous nos bois de chauffage, granulés, charbons, allume-feu et accessoires. Prix en euros, livraison en Europe, paiement sécurisé en ligne.",
+    "Parcourez tous nos bois de chauffage, granulés, charbons, allume-feu et accessoires. Prezzo en euros, livraison en Europe, paiement sécurisé en ligne.",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -80,7 +80,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     return query ? `/boutique?${query}` : "/boutique";
   }
 
-  const title = activeCategory ? activeCategory.name : q ? `Résultats pour « ${q} »` : "Tout le catalogue";
+  const title = activeCategory ? activeCategory.name : q ? `Résultats pour « ${q} »` : "Tutto il catalogo";
   const activeFilters = [
     activeCategory
       ? { label: activeCategory.name, href: buildHref({ categorie: undefined, page: undefined }) }
@@ -88,17 +88,17 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     q ? { label: `« ${q} »`, href: buildHref({ q: undefined, page: undefined }) } : null,
     min || max
       ? {
-          label: `${min ? `dès ${formatPrice(min)}` : ""}${min && max ? " · " : ""}${max ? `jusqu’à ${formatPrice(max)}` : ""}`,
+          label: `${min ? `da ${formatPrice(min)}` : ""}${min && max ? " · " : ""}${max ? `jusqu’à ${formatPrice(max)}` : ""}`,
           href: buildHref({ min: undefined, max: undefined, page: undefined }),
         }
       : null,
-    inStock ? { label: "En stock", href: buildHref({ stock: undefined, page: undefined }) } : null,
+    inStock ? { label: "Disponibile", href: buildHref({ stock: undefined, page: undefined }) } : null,
   ].filter(Boolean) as Array<{ label: string; href: string }>;
 
   const filterPanel = (
     <div className="space-y-6">
       <div>
-        <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-muted">Catégories</p>
+        <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-muted">Categorie</p>
         <nav className="mt-2.5 flex flex-col">
           <Link
             href={buildHref({ categorie: undefined, page: undefined })}
@@ -163,7 +163,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
             step={1}
             defaultValue={min}
             placeholder="Min"
-            aria-label="Prix minimum"
+            aria-label="Prezzo minimum"
             className="h-9 w-full min-w-0 rounded-lg border border-sand-dark bg-white px-2.5 text-[0.75rem] outline-none focus:border-brand-400"
           />
           <span className="text-ink-muted">—</span>
@@ -174,7 +174,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
             step={1}
             defaultValue={max}
             placeholder="Max"
-            aria-label="Prix maximum"
+            aria-label="Prezzo maximum"
             className="h-9 w-full min-w-0 rounded-lg border border-sand-dark bg-white px-2.5 text-[0.75rem] outline-none focus:border-brand-400"
           />
           <button type="submit" className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-white transition hover:bg-brand-600" aria-label="Appliquer le budget">
@@ -189,7 +189,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
           href={buildHref({ stock: inStock ? undefined : "1", page: undefined })}
           className="mt-2.5 flex items-center justify-between rounded-lg px-2.5 py-2 text-[0.8rem] font-semibold text-ink-soft transition hover:bg-ivory hover:text-ink"
         >
-          En stock uniquement
+          Disponibile uniquement
           <span
             className={`relative h-5 w-9 rounded-full transition ${inStock ? "bg-brand-600" : "bg-sand-dark"}`}
             aria-hidden="true"
@@ -222,10 +222,10 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         <div className="container-page relative py-9 sm:py-12">
           <nav className="flex items-center gap-1.5 text-[0.68rem] font-medium text-ink-muted">
             <Link href="/" className="transition hover:text-brand-700">
-              Accueil
+              Home
             </Link>
             <ChevronRight className="size-3" />
-            <span className="text-ink">Boutique</span>
+            <span className="text-ink">Negozio</span>
             {activeCategory ? (
               <>
                 <ChevronRight className="size-3" />
@@ -283,8 +283,8 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                   type="search"
                   name="q"
                   defaultValue={q}
-                  placeholder="Rechercher un produit, une essence…"
-                  aria-label="Rechercher dans la boutique"
+                  placeholder="Cerca un produit, une essence…"
+                  aria-label="Cerca dans la boutique"
                   className="h-10 w-full rounded-full border border-sand-dark bg-white pl-10 pr-20 text-[0.8rem] text-ink outline-none transition placeholder:text-ink-muted focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10"
                 />
                 <button type="submit" className="absolute right-1 top-1 h-8 rounded-full bg-ink px-3 text-[0.7rem] font-bold text-white transition hover:bg-brand-600">

@@ -137,19 +137,19 @@ export function OrderChat({
         tone: "border-amber-200 bg-amber-50 text-amber-900",
         icon: AlertCircle,
         title: "Paiement en cours de finalisation",
-        text: "Votre commande est bien enregistrée. Un conseiller suit votre dossier et vous répond ici avec la procédure sécurisée.",
+        text: "Il tuo ordine est bien enregistrée. Un conseiller suit votre dossier et vous répond ici avec la procédure sécurisée.",
       }
     : order.payment_status === "paid"
       ? {
           tone: "border-forest-500/20 bg-forest-50 text-forest-700",
           icon: ShieldCheck,
           title: "Paiement confirmé",
-          text: "Merci ! Votre commande est en préparation. Cette messagerie reste ouverte pour toute question.",
+          text: "Grazie ! Il tuo ordine est en préparation. Cette messagerie reste ouverte pour toute question.",
         }
       : {
           tone: "border-sky-200 bg-sky-50 text-sky-900",
           icon: MessageSquareText,
-          title: "Commande enregistrée",
+          title: "Ordine registrato",
           text: "Notre équipe peut répondre à vos questions sur la livraison, le paiement ou le contenu de votre commande.",
         };
 
@@ -163,7 +163,7 @@ export function OrderChat({
           <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-white bg-forest-500" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[0.82rem] font-bold text-ink">Messagerie Bois &amp; Flamme</p>
+          <p className="text-[0.82rem] font-bold text-ink">Messaggi Bois &amp; Flamme</p>
           <p className="flex items-center gap-1 text-[0.62rem] text-ink-muted">
             <LockKeyhole className="size-2.5" />
             Échange sécurisé · réponse sous 24 h ouvrées
@@ -278,7 +278,7 @@ export function OrderChat({
 
         <form onSubmit={handleSubmit} className="flex items-end gap-2">
           <label htmlFor="chat-message" className="sr-only">
-            Votre message
+            Il tuo messaggio
           </label>
           <textarea
             id="chat-message"
@@ -299,7 +299,7 @@ export function OrderChat({
             type="submit"
             disabled={sending || !text.trim()}
             className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-40"
-            aria-label="Envoyer le message"
+            aria-label="Invia le message"
           >
             {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
           </button>

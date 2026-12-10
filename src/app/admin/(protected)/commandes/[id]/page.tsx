@@ -59,7 +59,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
         <div>
           <Link href="/admin/commandes" className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-ink-muted transition hover:text-brand-700">
             <ArrowLeft className="size-3.5" />
-            Retour aux commandes
+            Indietro aux commandes
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Commande</p>
@@ -85,7 +85,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-2 text-[0.68rem] font-semibold text-brand-800 transition hover:border-brand-400"
           >
             <MessageSquareText className="size-3.5" />
-            Messagerie
+            Messaggi
           </Link>
           <Link
             href={`/suivi?ref=${order.reference}`}
@@ -134,7 +134,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <div className="flex items-center justify-between gap-3 border-b border-sand px-4 py-3.5 sm:px-5">
               <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
                 <ReceiptText className="size-4 text-brand-600" />
-                Articles commandés
+                Articoli commandés
               </h3>
               <span className="text-[0.62rem] text-ink-muted">{formatPrice(order.total)}</span>
             </div>
@@ -156,17 +156,17 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             </div>
             <dl className="space-y-2 border-t border-sand bg-ivory/50 px-4 py-4 text-[0.75rem] sm:px-5">
               <div className="flex justify-between gap-3">
-                <dt className="text-ink-soft">Sous-total</dt>
+                <dt className="text-ink-soft">Subtotale</dt>
                 <dd className="font-semibold text-ink">{formatPrice(order.subtotal)}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-ink-soft">Livraison · {order.city}</dt>
+                <dt className="text-ink-soft">Consegna · {order.city}</dt>
                 <dd className={order.delivery_fee === 0 ? "font-semibold text-forest-700" : "font-semibold text-ink"}>
                   {order.delivery_fee === 0 ? "Offerte" : formatPrice(order.delivery_fee)}
                 </dd>
               </div>
               <div className="flex justify-between gap-3 border-t border-sand pt-2">
-                <dt className="font-bold text-ink">Total</dt>
+                <dt className="font-bold text-ink">Totale</dt>
                 <dd className="font-display text-xl font-semibold text-ink">{formatPrice(order.total)}</dd>
               </div>
             </dl>
@@ -325,7 +325,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
           <section className="rounded-2xl border border-sand bg-cream/60 p-4">
             <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-brand-800">
               <Truck className="size-3" />
-              Livraison
+              Consegna
             </p>
             <p className="mt-1.5 text-[0.72rem] font-bold text-ink">{order.city}</p>
             <p className="mt-0.5 text-[0.66rem] leading-relaxed text-ink-soft">{order.address}</p>

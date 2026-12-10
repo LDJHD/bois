@@ -88,7 +88,7 @@ export function PayPendingOrder({ order, fullWidth = false, label }: Props) {
         <p className="mt-2.5 text-center text-[0.64rem] leading-relaxed text-ink-muted">
           {demo
             ? "Mode démonstration : le paiement sera simulé, sans débit réel."
-            : "Paiement sécurisé · Carte bancaire, PayPal ou virement."}
+            : "Pagamento sicuro · Carte bancaire, PayPal ou virement."}
         </p>
       )}
 

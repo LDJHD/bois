@@ -8,7 +8,7 @@ import { formatDateTime, formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Commandes",
+  title: "Ordini",
 };
 
 type SearchParams = {
@@ -66,7 +66,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         <div>
           <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Ventes</p>
           <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
-            Commandes
+            Ordini
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
             Suivez les paiements, préparez les livraisons et gardez le contact client.
@@ -83,7 +83,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           { label: "Toutes les commandes", value: allOrders.length, tone: "text-ink" },
           { label: "En attente", value: pendingCount, tone: "text-amber-700" },
           { label: "Payées", value: allOrders.filter((order) => order.payment_status === "paid").length, tone: "text-forest-700" },
-          { label: "Panier moyen", value: formatPrice(averageBasket), tone: "text-brand-700" },
+          { label: "Carrello moyen", value: formatPrice(averageBasket), tone: "text-brand-700" },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl border border-sand bg-white px-4 py-3 shadow-card">
             <p className={`font-display leading-none ${typeof stat.value === "number" ? "text-2xl" : "text-[1.15rem]"} ${stat.tone}`}>
@@ -128,7 +128,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                 defaultValue={params.q || ""}
                 placeholder="Référence, client, téléphone…"
                 className="h-9 w-full rounded-full border border-sand-dark bg-white pl-8.5 pr-3 text-[0.72rem] outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10"
-                aria-label="Rechercher une commande"
+                aria-label="Cerca une commande"
               />
             </form>
           </div>
@@ -166,7 +166,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                 <th className="px-4 py-2.5 font-bold sm:px-5">Référence</th>
                 <th className="px-3 py-2.5 font-bold">Client</th>
                 <th className="px-3 py-2.5 font-bold">Date</th>
-                <th className="px-3 py-2.5 font-bold">Total</th>
+                <th className="px-3 py-2.5 font-bold">Totale</th>
                 <th className="px-3 py-2.5 font-bold">Paiement</th>
                 <th className="px-3 py-2.5 font-bold">Statut</th>
                 <th className="px-4 py-2.5 text-right font-bold sm:px-5" />
@@ -180,7 +180,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                       {order.reference}
                     </Link>
                     <p className="mt-0.5 text-[0.58rem] text-ink-muted">
-                      {order.payment_method === "kkiapay" ? "Paiement en ligne" : "Paiement à la livraison"}
+                      {order.payment_method === "kkiapay" ? "Paiement en ligne" : "Pagamento alla consegna"}
                     </p>
                   </td>
                   <td className="px-3 py-3">

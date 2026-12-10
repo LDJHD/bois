@@ -64,7 +64,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
             className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-ink-muted transition hover:text-brand-700"
           >
             <ArrowLeft className="size-3.5" />
-            Retour à la messagerie
+            Indietro à la messagerie
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Conversation</p>
@@ -234,21 +234,21 @@ export default async function AdminConversationPage({ params }: { params: Promis
                 <span className="font-bold text-ink">{order.reference}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-ink-muted">Articles</span>
+                <span className="text-ink-muted">Articoli</span>
                 <span className="font-semibold text-ink">{order.items.length} ligne{order.items.length > 1 ? "s" : ""}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-ink-muted">Sous-total</span>
+                <span className="text-ink-muted">Subtotale</span>
                 <span className="font-semibold text-ink">{formatPrice(order.subtotal)}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-ink-muted">Livraison</span>
+                <span className="text-ink-muted">Consegna</span>
                 <span className="font-semibold text-ink">
                   {order.delivery_fee === 0 ? "Offerte" : formatPrice(order.delivery_fee)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-sand pt-2">
-                <span className="font-bold text-ink">Total</span>
+                <span className="font-bold text-ink">Totale</span>
                 <span className="font-display text-lg text-ink">{formatPrice(order.total)}</span>
               </div>
             </div>

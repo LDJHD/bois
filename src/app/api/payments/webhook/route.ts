@@ -29,7 +29,7 @@ function extractMetadata(data: UnknownRecord): UnknownRecord {
 }
 
 /**
- * Webhook Kkiapay. Kkiapay n'envoie pas toujours la référence de commande :
+ * Webhook Kkiapay. Kkiapay n'envoie pas tougiorni la référence de commande :
  * on la retrouve dans les métadonnées du widget (`data`) ou dans le payload.
  * Le paiement est systématiquement revérifié côté serveur avant d'être validé.
  */

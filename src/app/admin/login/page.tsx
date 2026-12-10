@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Espace administrateur",
-  description: "Connexion sécurisée à l’espace de gestion Bois & Flamme.",
+  description: "Accesso sécurisée à l’espace de gestion Bois & Flamme.",
   robots: { index: false, follow: false },
 };
 
@@ -46,7 +46,7 @@ export default async function AdminLoginPage() {
             pensée pour aller vite, sans perdre le fil.
           </p>
           <ul className="mt-6 space-y-2.5 text-[0.78rem] text-stone-200">
-            {["Commandes et paiements centralisés", "Stocks et fiches produits en temps réel", "Accès réservé, session chiffrée"].map((item) => (
+            {["Ordini et paiements centralisés", "Stocks et fiches produits en temps réel", "Accès réservé, session chiffrée"].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
                 <span className="grid size-5 place-items-center rounded-full bg-brand-600 text-white">
                   <Check className="size-3" strokeWidth={3} />
@@ -58,7 +58,7 @@ export default async function AdminLoginPage() {
         </div>
         <div className="relative flex items-center gap-2 text-[0.65rem] text-stone-400">
           <ShieldCheck className="size-3.5 text-forest-500" />
-          Connexion protégée · Bois & Flamme © {new Date().getFullYear()}
+          Accesso protégée · Bois & Flamme © {new Date().getFullYear()}
         </div>
       </div>
 

@@ -35,7 +35,7 @@ export default async function AdminDashboardPage() {
     getTopProducts(5),
   ]);
 
-  const weekTotal = sales.reduce((sum, point) => sum + point.total, 0);
+  const weekTotale = sales.reduce((sum, point) => sum + point.total, 0);
   const maxSale = Math.max(1, ...sales.map((point) => point.total));
   const firstName = session.name.split(" ")[0] || session.name;
   const paidOrders = recentOrders.filter((order) => order.payment_status === "paid").length;
@@ -49,21 +49,21 @@ export default async function AdminDashboardPage() {
       tone: "bg-brand-50 text-brand-700",
     },
     {
-      label: "Commandes en attente",
+      label: "Ordini en attente",
       value: formatNumber(stats.pendingCount),
       hint: "À confirmer ou préparer",
       icon: Clock,
       tone: "bg-amber-50 text-amber-700",
     },
     {
-      label: "Panier moyen",
+      label: "Carrello moyen",
       value: formatPrice(Math.round(stats.averageBasket)),
       hint: `${formatNumber(stats.customerCount)} clients distincts`,
       icon: TrendingUp,
       tone: "bg-forest-50 text-forest-700",
     },
     {
-      label: "Produits actifs",
+      label: "Prodotti actifs",
       value: formatNumber(stats.productCount),
       hint: `${stats.lowStockCount} stock${stats.lowStockCount > 1 ? "s" : ""} faible${stats.lowStockCount > 1 ? "s" : ""}`,
       icon: Package,
@@ -88,7 +88,7 @@ export default async function AdminDashboardPage() {
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/produits/nouveau" className="btn-primary !px-4 !py-2.5 text-xs">
             <Plus className="size-3.5" />
-            Nouveau produit
+            Nuovo prodotto
           </Link>
           <Link href="/admin/commandes" className="btn-secondary !px-4 !py-2.5 text-xs">
             <ShoppingBag className="size-3.5" />
@@ -119,11 +119,11 @@ export default async function AdminDashboardPage() {
         <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">7 derniers jours</p>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">7 derniers giorni</p>
               <h3 className="mt-1 font-display text-xl text-ink">Ventes encaissées</h3>
             </div>
             <div className="text-right">
-              <p className="font-display text-xl text-ink">{formatPrice(weekTotal)}</p>
+              <p className="font-display text-xl text-ink">{formatPrice(weekTotale)}</p>
               <p className="text-[0.62rem] text-ink-muted">{paidOrders} commande{paidOrders > 1 ? "s" : ""} payée{paidOrders > 1 ? "s" : ""} récemment</p>
             </div>
           </div>
@@ -197,7 +197,7 @@ export default async function AdminDashboardPage() {
           <div className="flex items-center justify-between gap-3 border-b border-sand px-4 py-3.5 sm:px-5">
             <div>
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Activité</p>
-              <h3 className="mt-0.5 font-display text-xl text-ink">Commandes récentes</h3>
+              <h3 className="mt-0.5 font-display text-xl text-ink">Ordini récentes</h3>
             </div>
             <Link href="/admin/commandes" className="inline-flex items-center gap-1 text-[0.65rem] font-bold text-brand-700 hover:text-brand-800">
               Tout voir
@@ -213,7 +213,7 @@ export default async function AdminDashboardPage() {
                   <th className="px-3 py-2.5 font-bold">Date</th>
                   <th className="px-3 py-2.5 font-bold">Paiement</th>
                   <th className="px-3 py-2.5 font-bold">Statut</th>
-                  <th className="px-4 py-2.5 text-right font-bold sm:px-5">Total</th>
+                  <th className="px-4 py-2.5 text-right font-bold sm:px-5">Totale</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-sand/70">

@@ -8,8 +8,8 @@ const initialState: AdminReplyState = { status: "idle" };
 
 const TEMPLATES = [
   "Bonjour, merci pour votre message. Je vérifie votre dossier et reviens vers vous rapidement.",
-  "Votre commande est bien enregistrée. Voici la procédure sécurisée pour finaliser le paiement :",
-  "Votre commande est en préparation. Nous vous confirmons le créneau de livraison dès que possible.",
+  "Il tuo ordine est bien enregistrée. Voici la procédure sécurisée pour finaliser le paiement :",
+  "Il tuo ordine est en préparation. Nous vous confirmons le créneau de livraison da que possible.",
 ];
 
 export function AdminReplyForm({ orderId, customerName }: { orderId: number; customerName: string }) {
@@ -80,7 +80,7 @@ export function AdminReplyForm({ orderId, customerName }: { orderId: number; cus
         </p>
         <button type="submit" disabled={pending} className="btn-primary !px-4 !py-2.5 text-xs">
           {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
-          {pending ? "Envoi…" : "Envoyer la réponse"}
+          {pending ? "Envoi…" : "Invia la réponse"}
         </button>
       </div>
     </form>

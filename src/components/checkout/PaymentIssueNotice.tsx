@@ -45,7 +45,7 @@ export function PaymentIssueNotice({
 
           <div className="mt-5 space-y-3 text-[0.82rem] leading-relaxed text-ink-soft">
             <p>
-              <strong className="text-ink">Votre commande a bien été lancée et prise en compte.</strong>{" "}
+              <strong className="text-ink">Il tuo ordine a bien été lancée et prise en compte.</strong>{" "}
               {PAYMENT_ISSUE_NOTICE.body}
             </p>
             <p className="rounded-xl border border-forest-500/15 bg-forest-50 px-4 py-3 text-[0.76rem] text-forest-700">
@@ -90,7 +90,7 @@ export function PaymentIssueNotice({
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.64rem] text-ink-muted">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="size-3.5 text-forest-500" />
-              Commande enregistrée et stock réservé
+              Ordine registrato et stock réservé
             </span>
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="size-3.5 text-forest-500" />

@@ -2,7 +2,7 @@ import { Logo } from "@/components/ui/Logo";
 import { NotFoundContent } from "@/components/layout/NotFoundContent";
 
 export const metadata = {
-  title: "Page introuvable",
+  title: "Pagina non trovata",
 };
 
 export default function RootNotFound() {

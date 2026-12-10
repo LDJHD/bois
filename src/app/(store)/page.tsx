@@ -29,13 +29,13 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Bois de chauffage premium livré en Europe",
   description:
-    "Bûches séchées, granulés DINplus, charbon de bois et poêles sélectionnés avec soin. Livraison 24 – 48 h à Paris et dans toute l’Europe. Paiement sécurisé en ligne.",
+    "Bûches séchées, granulés DINplus, charbon de bois et poêles sélectionnés avec soin. Consegna 24 – 48 h à Paris et dans toute l’Europe. Pagamento sicuro en ligne.",
 };
 
 const trustItems = [
-  { icon: Truck, title: "Livraison Europe", text: "Frais selon la destination" },
-  { icon: Leaf, title: "Bois sec contrôlé", text: "Moins de 18 % d’humidité" },
-  { icon: ShieldCheck, title: "Paiement sécurisé", text: "Carte · PayPal · virement" },
+  { icon: Truck, title: "Consegna Europe", text: "Frais selon la destination" },
+  { icon: Leaf, title: "Legna secca contrôlé", text: "Moins de 18 % d’humidité" },
+  { icon: ShieldCheck, title: "Pagamento sicuro", text: "Carte · PayPal · virement" },
   { icon: Phone, title: "Conseil humain", text: "Lun – Sam · 8h à 19h" },
 ];
 
@@ -53,7 +53,7 @@ const steps = [
   {
     number: "03",
     title: "Recevez et allumez",
-    text: "Nous livrons à Paris sous 24 – 48 h et en Europe en 3 à 5 jours. Il ne reste qu’à craquer l’allumette.",
+    text: "Nous livrons à Paris sous 24 – 48 h et en Europe en 3 à 5 giorni. Il ne reste qu’à craquer l’allumette.",
   },
 ];
 
@@ -101,18 +101,18 @@ export default async function HomePage() {
             </h1>
             <p className="mt-6 max-w-lg text-[0.97rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">
               Des bûches séchées lentement, des granulés certifiés et des équipements choisis pour
-              durer. Livrés à Paris et dans toute l’Europe, dès {formatPrice(MIN_ORDER_TOTAL)} de
+              durer. Livrés à Paris et dans toute l’Europe, da {formatPrice(MIN_ORDER_TOTAL)} de
               commande. Les frais de livraison sont calculés selon votre destination.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href="/boutique" className="btn-primary group !px-6 !py-3.5">
-                Découvrir la boutique
+                Scopri la boutique
                 <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
               </Link>
               <Link href="/suivi" className="btn-secondary !px-6 !py-3.5">
                 <PackageCheck className="size-4 text-brand-600" />
-                Suivre ma commande
+                Traccia il mio ordine
               </Link>
             </div>
 
@@ -167,7 +167,7 @@ export default async function HomePage() {
                 </span>
                 <span className="flex items-center gap-1.5 rounded-full bg-forest-500 px-3 py-1.5 text-[0.62rem] font-bold text-white shadow-sm">
                   <span className="size-1.5 rounded-full bg-white/90" />
-                  En stock
+                  Disponibile
                 </span>
               </div>
 
@@ -210,14 +210,14 @@ export default async function HomePage() {
                 <Truck className="size-4" />
               </span>
               <p className="mt-2 text-[0.66rem] font-bold uppercase tracking-wide text-ink-muted">
-                Livraison Paris
+                Consegna Paris
               </p>
               <p className="font-display text-lg leading-tight text-ink">Sous 24 – 48 h</p>
               <p className="mt-0.5 text-[0.62rem] text-ink-muted">Dès {formatPrice(parisFee)}</p>
             </div>
 
             <div className="absolute -right-2 bottom-[22%] hidden rounded-2xl border border-sand bg-white/95 px-4 py-3 shadow-xl backdrop-blur md:block lg:-right-6">
-              <p className="text-[0.62rem] font-bold uppercase tracking-wide text-ink-muted">Offerte dès</p>
+              <p className="text-[0.62rem] font-bold uppercase tracking-wide text-ink-muted">Offerte da</p>
               <p className="font-display text-lg text-ink">{formatPrice(FREE_DELIVERY_THRESHOLD)}</p>
             </div>
           </div>
@@ -251,7 +251,7 @@ export default async function HomePage() {
           title="Choisissez votre feu."
           description="Cinq familles de produits, une même exigence : un combustible propre, sec et régulier."
           href="/boutique"
-          hrefLabel="Tout le catalogue"
+          hrefLabel="Tutto il catalogo"
         />
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -285,7 +285,7 @@ export default async function HomePage() {
                       {category.description}
                     </p>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-[0.72rem] font-bold text-white">
-                      Découvrir
+                      Scopri
                       <span className="grid size-6 place-items-center rounded-full border border-white/25 transition group-hover:translate-x-0.5 group-hover:border-brand-400 group-hover:bg-brand-600">
                         <ArrowRight className="size-3" />
                       </span>
@@ -351,7 +351,7 @@ export default async function HomePage() {
                 <span className="italic text-brand-300"> on s’occupe du reste.</span>
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-stone-300">
-                Livraison offerte dès {formatPrice(FREE_DELIVERY_THRESHOLD)} d’achat, partout en
+                Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)} d’achat, partout en
                 Europe. Un stock d’avance, c’est l’assurance de soirées sans mauvaise surprise.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -376,7 +376,7 @@ export default async function HomePage() {
               {[
                 { icon: Leaf, title: "Un bois vraiment sec", text: "Contrôlé à moins de 18 % d’humidité avant chaque départ." },
                 { icon: CreditCard, title: "Payez en toute sécurité", text: "Carte bancaire, PayPal ou virement, avec confirmation immédiate." },
-                { icon: BadgeCheck, title: "Le prix juste, sans surprise", text: "Livraison calculée à la commande. Aucun frais caché." },
+                { icon: BadgeCheck, title: "Le prix juste, sans surprise", text: "Consegna calculée à la commande. Aucun frais caché." },
               ].map((item) => (
                 <div key={item.title} className="flex gap-3.5 rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-600/90 text-white">
@@ -444,7 +444,7 @@ export default async function HomePage() {
             </ul>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/a-propos" className="btn-secondary !px-5 !py-3">
-                Notre histoire
+                La nostra storia
                 <ArrowRight className="size-4" />
               </Link>
               <a href={`tel:${SITE.phoneHref}`} className="inline-flex items-center gap-2 px-2 py-3 text-sm font-bold text-ink transition hover:text-brand-700">
@@ -492,7 +492,7 @@ export default async function HomePage() {
 
       <section className="container-page py-16 lg:py-20">
         <SectionHeading
-          eyebrow="Plus de 100 avis vérifiés"
+          eyebrow="Plus de 100 recensioni verificate"
           title="Des foyers, des histoires."
           description="Clients de France, d’Allemagne, d’Autriche, de Suisse, du Royaume-Uni, du Canada et de Chine : plus de 100 témoignages, dans leur langue d’origine."
           align="center"
@@ -531,13 +531,13 @@ export default async function HomePage() {
       <section className="container-page pb-16 lg:pb-24">
         <div className="grid gap-7 rounded-[1.8rem] border border-sand bg-white p-5 shadow-card sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12">
           <div>
-            <p className="eyebrow">Livraison</p>
+            <p className="eyebrow">Consegna</p>
             <h2 className="mt-2 font-display text-[1.9rem] leading-tight tracking-[-0.02em] sm:text-[2.35rem]">
               Nous livrons près de chez vous.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               Paris, Lyon, Marseille, Bordeaux, Bruxelles, Genève… et partout en Europe sur
-              rendez-vous. Livraison offerte dès {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+              rendez-vous. Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
             </p>
             <Link href="/livraison" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-700 transition hover:text-brand-800">
               Voir tous les tarifs et délais

@@ -25,7 +25,7 @@ type Params = { reference: string };
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { reference } = await params;
   return {
-    title: `Messagerie · Commande ${reference}`,
+    title: `Messaggi · Commande ${reference}`,
     description: "Échangez avec l’équipe Bois & Flamme au sujet de votre commande.",
     robots: { index: false, follow: false },
   };
@@ -44,21 +44,21 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
           <Link href={`/commande/confirmation/${order.reference}`} className="transition hover:text-brand-700">
             Commande {order.reference}
           </Link>
           <ChevronRight className="size-3" />
-          <span className="text-ink">Messagerie</span>
+          <span className="text-ink">Messaggi</span>
         </div>
       </div>
 
       <section className="container-page py-8 lg:py-12">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow">Service client</p>
+            <p className="eyebrow">Assistenza clienti</p>
             <h1 className="mt-2 text-balance font-display text-[2.2rem] leading-[1.02] tracking-[-0.035em] sm:text-[3rem]">
               Parlons de votre
               <span className="italic text-brand-600"> commande.</span>
@@ -114,7 +114,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
                 <div className="flex items-start justify-between gap-3">
                   <dt className="flex items-center gap-1.5 text-ink-muted">
                     <MapPin className="size-3.5" />
-                    Livraison
+                    Consegna
                   </dt>
                   <dd className="text-right font-semibold text-ink">{order.city}</dd>
                 </div>
@@ -128,7 +128,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
               </dl>
 
               <div className="mt-4 flex items-end justify-between border-t border-sand pt-3.5">
-                <span className="text-[0.72rem] font-bold text-ink">Total</span>
+                <span className="text-[0.72rem] font-bold text-ink">Totale</span>
                 <span className="font-display text-[1.5rem] leading-none text-ink">{formatPrice(order.total)}</span>
               </div>
 
@@ -136,7 +136,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
                 href={`/suivi?ref=${encodeURIComponent(order.reference)}`}
                 className="mt-4 flex items-center justify-between rounded-xl border border-sand bg-white px-3.5 py-2.5 text-[0.72rem] font-bold text-ink transition hover:border-brand-300 hover:text-brand-700"
               >
-                Suivre ma commande
+                Traccia il mio ordine
                 <ArrowRight className="size-3.5" />
               </Link>
             </section>

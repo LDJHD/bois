@@ -21,11 +21,11 @@ export function NewsletterForm() {
       const data = (await response.json()) as { message?: string };
       if (!response.ok) throw new Error(data.message || "Inscription impossible.");
       setState("success");
-      setMessage(data.message || "Merci ! Vous êtes bien inscrit·e.");
+      setMessage(data.message || "Grazie ! Vous êtes bien inscrit·e.");
       setEmail("");
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "Une erreur est survenue.");
+      setMessage(error instanceof Error ? error.message : "Si è verificato un errore.");
     }
   }
 

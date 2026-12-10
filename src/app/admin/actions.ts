@@ -31,7 +31,7 @@ const productSchema = z.object({
   category_id: z.coerce.number().int().positive("Choisissez une catégorie."),
   short_description: z.string().trim().min(10, "La description courte est trop courte.").max(500),
   description: z.string().trim().min(30, "La description complète est trop courte."),
-  price: z.coerce.number().int("Le prix doit être un entier.").min(1, "Prix invalide.").max(100_000_000),
+  price: z.coerce.number().int("Le prix doit être un entier.").min(1, "Prezzo invalide.").max(100_000_000),
   compare_price: z.coerce.number().int().min(0).max(100_000_000).optional(),
   image: z.string().trim().min(1, "Ajoutez une image principale."),
   gallery: z.array(z.string()).default([]),
@@ -252,7 +252,7 @@ export async function updateOrderStatusAction(
     const order = rows[0];
     if (!order) {
       await connection.rollback();
-      return { status: "error", message: "Commande introuvable." };
+      return { status: "error", message: "Ordine non trovato." };
     }
 
     if (nextStatus === "cancelled" && order.status !== "cancelled") {
@@ -342,7 +342,7 @@ export async function replyOrderMessageAction(
 
   const order = await getOrderById(orderId);
   if (!order) {
-    return { status: "error", message: "Commande introuvable." };
+    return { status: "error", message: "Ordine non trovato." };
   }
 
   await appendOrderMessage({

@@ -90,13 +90,13 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         <div>
           <Link href="/admin/produits" className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-ink-muted transition hover:text-brand-700">
             <ArrowLeft className="size-3.5" />
-            Retour aux produits
+            Indietro aux produits
           </Link>
           <p className="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">
-            {product ? "Fiche produit" : "Nouveau produit"}
+            {product ? "Fiche produit" : "Nuovo prodotto"}
           </p>
           <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
-            {product ? product.name : "Ajouter au catalogue"}
+            {product ? product.name : "Aggiungi au catalogue"}
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
             {product ? "Mettez à jour les informations visibles sur la boutique." : "Renseignez les informations essentielles, vous pourrez les modifier à tout moment."}
@@ -104,11 +104,11 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         </div>
         <div className="flex gap-2">
           <Link href="/admin/produits" className="btn-secondary !px-4 !py-2.5 text-xs">
-            Annuler
+            Annulla
           </Link>
           <button type="submit" disabled={pending} className="btn-primary !px-4 !py-2.5 text-xs">
             {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-            {pending ? "Enregistrement…" : product ? "Enregistrer" : "Créer le produit"}
+            {pending ? "Enregistrement…" : product ? "Salva" : "Créer le produit"}
           </button>
         </div>
       </div>
@@ -194,7 +194,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
               <div className="sm:col-span-2">
                 <label htmlFor="short_description" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Description courte <span className="text-brand-600">*</span>
+                  Descrizione courte <span className="text-brand-600">*</span>
                 </label>
                 <textarea
                   id="short_description"
@@ -209,7 +209,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
               <div className="sm:col-span-2">
                 <label htmlFor="description" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Description complète <span className="text-brand-600">*</span>
+                  Descrizione complète <span className="text-brand-600">*</span>
                 </label>
                 <textarea
                   id="description"
@@ -225,11 +225,11 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           </section>
 
           <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-            <h3 className="text-sm font-bold text-ink">Prix & stock</h3>
+            <h3 className="text-sm font-bold text-ink">Prezzo & stock</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="price" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Prix de vente (EUR) <span className="text-brand-600">*</span>
+                  Prezzo de vente (EUR) <span className="text-brand-600">*</span>
                 </label>
                 <input
                   id="price"
@@ -245,7 +245,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
               </div>
               <div>
                 <label htmlFor="compare_price" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Prix barré <span className="font-normal text-ink-muted">(facultatif)</span>
+                  Prezzo barré <span className="font-normal text-ink-muted">(facultatif)</span>
                 </label>
                 <input
                   id="compare_price"
@@ -292,7 +292,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-ink">Caractéristiques</h3>
+                <h3 className="text-sm font-bold text-ink">Caratteristiche</h3>
                 <p className="mt-0.5 text-[0.65rem] text-ink-muted">Les lignes affichées dans la fiche technique.</p>
               </div>
               <button
@@ -301,7 +301,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                 className="inline-flex items-center gap-1 rounded-full border border-sand bg-white px-2.5 py-1.5 text-[0.65rem] font-bold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
               >
                 <Plus className="size-3" />
-                Ajouter
+                Aggiungi
               </button>
             </div>
             <div className="mt-3 space-y-2">
@@ -325,7 +325,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                     type="button"
                     onClick={() => setSpecs((current) => current.filter((_, i) => i !== index))}
                     className="grid size-9 shrink-0 place-items-center rounded-lg border border-sand text-ink-muted transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-                    aria-label="Supprimer cette caractéristique"
+                    aria-label="Elimina cette caractéristique"
                   >
                     <Trash2 className="size-3.5" />
                   </button>
@@ -502,7 +502,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
             <button type="submit" disabled={pending} className="btn-primary mt-4 w-full !py-3 text-xs">
               {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-              {pending ? "Enregistrement…" : product ? "Enregistrer les modifications" : "Créer le produit"}
+              {pending ? "Enregistrement…" : product ? "Salva les modifications" : "Créer le produit"}
             </button>
           </section>
 
@@ -540,11 +540,11 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
       <div className="flex justify-end gap-2 rounded-2xl border border-sand bg-white p-3.5 shadow-card xl:hidden">
         <Link href="/admin/produits" className="btn-secondary !px-4 !py-2.5 text-xs">
-          Annuler
+          Annulla
         </Link>
         <button type="submit" disabled={pending} className="btn-primary !px-4 !py-2.5 text-xs">
           {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-          {product ? "Enregistrer" : "Créer"}
+          {product ? "Salva" : "Créer"}
         </button>
       </div>
     </form>

@@ -208,7 +208,7 @@ export function CheckoutForm() {
     setServerError(null);
     if (!hydrated) return;
     if (items.length === 0) {
-      setServerError("Votre panier est vide. Ajoutez au moins un produit avant de commander.");
+      setServerError("Il tuo carrello est vide. Ajoutez au moins un produit avant de commander.");
       return;
     }
     if (!validate()) return;
@@ -223,7 +223,7 @@ export function CheckoutForm() {
       startedAtRef.current = Date.now();
       clearCart();
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : "Une erreur est survenue. Réessayez.");
+      setServerError(error instanceof Error ? error.message : "Si è verificato un errore. Réessayez.");
     } finally {
       setSubmitting(false);
     }
@@ -244,12 +244,12 @@ export function CheckoutForm() {
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-cream text-brand-700">
           <PackageCheck className="size-7" />
         </span>
-        <h2 className="mt-4 font-display text-2xl text-ink">Votre panier est vide</h2>
+        <h2 className="mt-4 font-display text-2xl text-ink">Il tuo carrello est vide</h2>
         <p className="mt-2 text-sm text-ink-soft">
-          Ajoutez des produits avant de passer commande. Votre panier vous suivra jusqu’au paiement.
+          Ajoutez des produits avant de passer commande. Il tuo carrello vous suivra jusqu’au paiement.
         </p>
         <Link href="/boutique" className="btn-primary mt-5 !px-5 !py-3 text-sm">
-          Retour à la boutique
+          Torna al negozio
         </Link>
       </div>
     );
@@ -266,7 +266,7 @@ export function CheckoutForm() {
         />
         <div className="mx-auto max-w-lg rounded-2xl border border-sand bg-white p-8 text-center shadow-card">
           <Loader2 className="mx-auto size-8 animate-spin text-brand-600" />
-          <h2 className="mt-4 font-display text-2xl text-ink">Connexion sécurisée en cours…</h2>
+          <h2 className="mt-4 font-display text-2xl text-ink">Accesso sécurisée en cours…</h2>
           <p className="mt-2 text-sm text-ink-soft">
             Nous établissons la session de paiement pour la commande {order.reference}.
           </p>
@@ -310,7 +310,7 @@ export function CheckoutForm() {
             <span className="grid size-5 place-items-center rounded-full bg-forest-500 text-white">
               <Check className="size-3" />
             </span>
-            Panier
+            Carrello
           </li>
           <ChevronRight className="size-3" />
           <li className="flex items-center gap-1.5 text-brand-700">
@@ -328,7 +328,7 @@ export function CheckoutForm() {
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-[0.75rem] text-amber-900">
             <p className="flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
-              Commande minimum : {formatPrice(MIN_ORDER_TOTAL)}. Il manque {formatPrice(missingForMinimum)}.
+              Ordine minimo : {formatPrice(MIN_ORDER_TOTAL)}. Il manque {formatPrice(missingForMinimum)}.
             </p>
             <Link href="/boutique" className="font-bold underline">
               Compléter mon panier
@@ -342,15 +342,15 @@ export function CheckoutForm() {
               <span className="text-[0.7rem] font-extrabold">1</span>
             </span>
             <div>
-              <h2 className="text-base font-bold text-ink">Vos coordonnées</h2>
-              <p className="text-[0.68rem] text-ink-muted">Pour vous joindre et vous envoyer le suivi.</p>
+              <h2 className="text-base font-bold text-ink">I tuoi dati</h2>
+              <p className="text-[0.68rem] text-ink-muted">Per contattarti e inviarti il tracciamento.</p>
             </div>
           </div>
 
           <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                Nom complet <span className="text-brand-600">*</span>
+                Nome completo <span className="text-brand-600">*</span>
               </label>
               <input
                 id="name"
@@ -365,7 +365,7 @@ export function CheckoutForm() {
             </div>
             <div>
               <label htmlFor="phone" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                Téléphone / WhatsApp <span className="text-brand-600">*</span>
+                Telefono / WhatsApp <span className="text-brand-600">*</span>
               </label>
               <input
                 id="phone"
@@ -405,7 +405,7 @@ export function CheckoutForm() {
               <Truck className="size-4" />
             </span>
             <div>
-              <h2 className="text-base font-bold text-ink">Livraison</h2>
+              <h2 className="text-base font-bold text-ink">Consegna</h2>
               <p className="text-[0.68rem] text-ink-muted">
                 Nous livrons en France, Allemagne, Autriche, Suisse, Belgique et dans toute l’Europe.
               </p>
@@ -439,7 +439,7 @@ export function CheckoutForm() {
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="address" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                Adresse complète <span className="text-brand-600">*</span>
+                Indirizzo completo <span className="text-brand-600">*</span>
               </label>
               <input
                 id="address"
@@ -469,7 +469,7 @@ export function CheckoutForm() {
           </div>
           <p className="mt-3 rounded-xl bg-cream/60 px-3.5 py-2.5 text-[0.66rem] leading-relaxed text-ink-soft">
             Les frais de livraison sont calculés automatiquement selon la destination choisie et
-            ajoutés au total avant paiement. Livraison offerte dès {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+            ajoutés au total avant paiement. Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
           </p>
         </section>
 
@@ -479,7 +479,7 @@ export function CheckoutForm() {
               <Wallet className="size-4" />
             </span>
             <div>
-              <h2 className="text-base font-bold text-ink">Paiement sécurisé</h2>
+              <h2 className="text-base font-bold text-ink">Pagamento sicuro</h2>
               <p className="text-[0.68rem] text-ink-muted">Carte bancaire, PayPal ou virement instantané.</p>
             </div>
           </div>
@@ -502,7 +502,7 @@ export function CheckoutForm() {
                   ) : null}
                 </div>
                 <p className="mt-0.5 text-[0.68rem] leading-relaxed text-ink-muted">
-                  Votre commande est préparée dès confirmation du paiement. La connexion est chiffrée
+                  Il tuo ordine est préparée da confirmation du paiement. La connexion est chiffrée
                   et vérifiée côté serveur.
                 </p>
               </div>
@@ -552,18 +552,18 @@ export function CheckoutForm() {
 
         <button type="submit" disabled={submitting || belowMinimum} className="btn-primary w-full !py-3.5 lg:hidden">
           {submitting ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}
-          {submitting ? "Enregistrement…" : belowMinimum ? `Minimum ${formatPrice(MIN_ORDER_TOTAL)}` : "Commander et payer"}
+          {submitting ? "Enregistrement…" : belowMinimum ? `Minimum ${formatPrice(MIN_ORDER_TOTAL)}` : "Ordina e paga"}
         </button>
 
         <Link href="/panier" className="inline-flex items-center gap-1.5 text-[0.72rem] font-bold text-ink-soft transition hover:text-brand-700">
           <ArrowLeft className="size-3.5" />
-          Retour au panier
+          Indietro au panier
         </Link>
       </form>
 
       <aside className="lg:sticky lg:top-[9.5rem]">
         <div className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-          <h2 className="font-display text-[1.45rem] text-ink">Votre commande</h2>
+          <h2 className="font-display text-[1.45rem] text-ink">Il tuo ordine</h2>
           <p className="mt-0.5 text-[0.68rem] text-ink-muted">
             {count} article{count > 1 ? "s" : ""} · {form.city}
           </p>
@@ -594,11 +594,11 @@ export function CheckoutForm() {
 
           <dl className="mt-4 space-y-2 border-t border-sand pt-4 text-[0.78rem]">
             <div className="flex justify-between gap-3">
-              <dt className="text-ink-soft">Sous-total</dt>
+              <dt className="text-ink-soft">Subtotale</dt>
               <dd className="font-semibold text-ink">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-ink-soft">Livraison · {form.city}</dt>
+              <dt className="text-ink-soft">Consegna · {form.city}</dt>
               <dd className={delivery === 0 ? "font-semibold text-forest-700" : "font-semibold text-ink"}>
                 {delivery === 0 ? "Offerte" : formatPrice(delivery)}
               </dd>
@@ -606,19 +606,19 @@ export function CheckoutForm() {
             {promotion !== null ? (
               <p className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-[0.62rem] font-semibold text-brand-800">
                 {promotion === 0
-                  ? "Livraison offerte débloquée."
+                  ? "Consegna offerte débloquée."
                   : `Plus que ${formatPrice(promotion)} pour la livraison offerte.`}
               </p>
             ) : null}
             {belowMinimum ? (
               <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[0.62rem] font-semibold text-amber-900">
-                Commande minimum : {formatPrice(MIN_ORDER_TOTAL)} · il manque {formatPrice(missingForMinimum)}.
+                Ordine minimo : {formatPrice(MIN_ORDER_TOTAL)} · il manque {formatPrice(missingForMinimum)}.
               </p>
             ) : null}
           </dl>
 
           <div className="mt-3 flex items-end justify-between border-t border-sand pt-3.5">
-            <span className="text-[0.78rem] font-bold text-ink">Total</span>
+            <span className="text-[0.78rem] font-bold text-ink">Totale</span>
             <span className="font-display text-[1.7rem] leading-none text-ink">{formatPrice(total)}</span>
           </div>
 
@@ -629,7 +629,7 @@ export function CheckoutForm() {
             className="btn-primary mt-4 hidden w-full !py-3.5 lg:inline-flex"
           >
             {submitting ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}
-            {submitting ? "Enregistrement…" : belowMinimum ? `Minimum ${formatPrice(MIN_ORDER_TOTAL)}` : "Commander et payer"}
+            {submitting ? "Enregistrement…" : belowMinimum ? `Minimum ${formatPrice(MIN_ORDER_TOTAL)}` : "Ordina e paga"}
           </button>
           {belowMinimum ? (
             <Link href="/boutique" className="mt-2 flex items-center justify-center gap-1.5 text-[0.68rem] font-bold text-brand-700 hover:text-brand-800">
@@ -640,7 +640,7 @@ export function CheckoutForm() {
 
           <div className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-ivory px-3 py-2.5 text-[0.62rem] font-semibold text-ink-muted">
             <ShieldCheck className="size-3.5 text-forest-500" />
-            Paiement sécurisé
+            Pagamento sicuro
             <span className="mx-1 h-3 w-px bg-sand-dark" />
             <CreditCard className="size-3.5" />
             Carte · PayPal
@@ -649,7 +649,7 @@ export function CheckoutForm() {
           <ul className="mt-4 space-y-2 text-[0.68rem] text-ink-soft">
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Livraison estimée : {eta}
+              Consegna estimée : {eta}
             </li>
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
@@ -661,7 +661,7 @@ export function CheckoutForm() {
             </li>
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Messagerie sécurisée après commande
+              Messaggi sécurisée après commande
             </li>
           </ul>
         </div>

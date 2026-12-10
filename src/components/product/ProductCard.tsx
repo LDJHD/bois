@@ -64,7 +64,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         {product.stock > 10 ? (
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/88 px-2.5 py-1 text-[0.62rem] font-semibold text-forest-700 shadow-sm backdrop-blur">
             <PackageCheck className="size-3" />
-            En stock
+            Disponibile
           </span>
         ) : null}
       </div>
@@ -93,7 +93,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               {product.compare_price ? (
                 <span className="mr-1.5 line-through">{formatPrice(product.compare_price)}</span>
               ) : null}
-              {minimum > 1 ? `dès ${minimum} unités · ` : ""}
+              {minimum > 1 ? `da ${minimum} unités · ` : ""}
               {product.unit}
             </p>
           </div>

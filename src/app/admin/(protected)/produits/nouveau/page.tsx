@@ -5,7 +5,7 @@ import { getCategories } from "@/lib/queries";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Nouveau produit",
+  title: "Nuovo prodotto",
 };
 
 export default async function NewProductPage() {

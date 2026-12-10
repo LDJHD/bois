@@ -7,9 +7,9 @@ import { SITE } from "@/lib/constants";
 const SUBJECTS = [
   "Conseil pour choisir mon bois",
   "Question sur une commande",
-  "Livraison & délais",
+  "Consegna & délais",
   "Devis professionnel / gros volume",
-  "Retour ou échange",
+  "Indietro ou échange",
   "Autre demande",
 ];
 
@@ -50,7 +50,7 @@ export function ContactForm() {
       form.message.trim(),
       "",
       `— ${form.name.trim()}`,
-      form.contact.trim() ? `Contact : ${form.contact.trim()}` : "",
+      form.contact.trim() ? `Contatto : ${form.contact.trim()}` : "",
     ]
       .filter((line) => line !== null)
       .join("\n");
@@ -111,7 +111,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="contact-detail" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-            Téléphone ou e-mail <span className="text-brand-600">*</span>
+            Telefono ou e-mail <span className="text-brand-600">*</span>
           </label>
           <input
             id="contact-detail"
@@ -125,7 +125,7 @@ export function ContactForm() {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="contact-subject" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-            Sujet
+            Oggetto
           </label>
           <select
             id="contact-subject"
@@ -142,7 +142,7 @@ export function ContactForm() {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="contact-message" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-            Votre message <span className="text-brand-600">*</span>
+            Il tuo messaggio <span className="text-brand-600">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -159,7 +159,7 @@ export function ContactForm() {
       {sent ? (
         <p className="mt-4 flex items-start gap-2 rounded-xl border border-forest-500/20 bg-forest-50 p-3.5 text-[0.72rem] text-forest-700">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-          Votre message est prêt. Si WhatsApp ne s’est pas ouvert, utilisez le bouton e-mail
+          Il tuo messaggio est prêt. Si WhatsApp ne s’est pas ouvert, utilisez le bouton e-mail
           ci-dessous.
         </p>
       ) : null}
@@ -167,11 +167,11 @@ export function ContactForm() {
       <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
         <button type="submit" className="btn-primary flex-1 !py-3">
           <MessageCircle className="size-4" />
-          Envoyer sur WhatsApp
+          Invia sur WhatsApp
         </button>
         <a href={mailtoHref} className="btn-secondary flex-1 !py-3">
           <Mail className="size-4 text-brand-600" />
-          Envoyer par e-mail
+          Invia par e-mail
         </a>
       </div>
 

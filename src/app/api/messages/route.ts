@@ -34,7 +34,7 @@ export async function GET(request: Request) {
 
   const order = await getOrderByReference(parsed.data);
   if (!order) {
-    return NextResponse.json({ message: "Commande introuvable." }, { status: 404 });
+    return NextResponse.json({ message: "Ordine non trovato." }, { status: 404 });
   }
 
   const messages = await getOrderMessagesByReference(order.reference);
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
 
   const order = await getOrderByReference(parsed.data.reference);
   if (!order) {
-    return NextResponse.json({ message: "Commande introuvable." }, { status: 404 });
+    return NextResponse.json({ message: "Ordine non trovato." }, { status: 404 });
   }
 
   const id = await appendOrderMessage({

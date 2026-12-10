@@ -27,9 +27,9 @@ export function PaymentProcessingOverlay({
             </span>
             <div>
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-brand-700">
-                Paiement sécurisé
+                Pagamento sicuro
               </p>
-              <p className="font-display text-xl leading-tight text-ink">Connexion au serveur…</p>
+              <p className="font-display text-xl leading-tight text-ink">Accesso au serveur…</p>
             </div>
           </div>
 
@@ -64,7 +64,7 @@ export function PaymentProcessingOverlay({
                 />
               </div>
               <p className="mt-2 flex items-center justify-between text-[0.62rem] text-ink-muted">
-                <span>Merci de ne pas fermer cette page.</span>
+                <span>Grazie de ne pas fermer cette page.</span>
                 <span className="tabular-nums">
                   {secondsLeft > 0 ? `${secondsLeft} s restantes` : "Dernières vérifications…"}
                 </span>
@@ -74,10 +74,10 @@ export function PaymentProcessingOverlay({
 
           <ol className="mt-6 space-y-3">
             {[
-              { icon: Check, label: "Commande enregistrée", text: "Votre panier est réservé.", done: true },
+              { icon: Check, label: "Ordine registrato", text: "Il tuo carrello est réservé.", done: true },
               {
                 icon: CreditCard,
-                label: "Connexion au serveur de paiement",
+                label: "Accesso au serveur de paiement",
                 text: "Établissement d’une session chiffrée.",
                 done: false,
                 active: true,

@@ -19,13 +19,13 @@ const STEPS = [
   {
     key: "shipped",
     label: "Expédiée",
-    text: "Votre commande est en route vers vous.",
+    text: "Il tuo ordine est en route vers vous.",
     icon: Truck,
   },
   {
     key: "delivered",
     label: "Livrée",
-    text: "Votre commande est arrivée. Bonne flambée !",
+    text: "Il tuo ordine est arrivée. Bonne flambée !",
     icon: BadgeCheck,
   },
 ] as const;

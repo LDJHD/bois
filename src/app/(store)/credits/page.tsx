@@ -17,12 +17,12 @@ const pexels = [
   { id: "9952631", label: "Détail de bûches", file: "/images/detail-buches.jpg" },
   { id: "5551173", label: "Feu vif", file: "/images/detail-feu.jpg" },
   { id: "8914490", label: "Cendres et braises", file: "/images/detail-cendre.jpg" },
-  { id: "11483251", label: "Granulés de bois", file: "/images/detail-pellets.jpg" },
+  { id: "11483251", label: "Pellet de bois", file: "/images/detail-pellets.jpg" },
   { id: "5803416", label: "Bûches de hêtre", file: "/images/product-buches-hetre.jpg" },
-  { id: "19757403", label: "Granulés premium", file: "/images/product-granules.jpg" },
-  { id: "266455", label: "Charbon de bois", file: "/images/product-charbon-25.jpg" },
+  { id: "19757403", label: "Pellet premium", file: "/images/product-granules.jpg" },
+  { id: "266455", label: "Carbone di legna", file: "/images/product-charbon-25.jpg" },
   { id: "8021316", label: "Charbon en sac", file: "/images/product-charbon.jpg" },
-  { id: "34176198", label: "Allume-feu naturels", file: "/images/product-allume-feu.jpg" },
+  { id: "34176198", label: "Accendifuoco naturels", file: "/images/product-allume-feu.jpg" },
   { id: "8721217", label: "Poêle à bois", file: "/images/product-poele.jpg" },
   { id: "4148362", label: "Bûches de chêne", file: "/images/product-buches-chene.jpg" },
   { id: "10004391", label: "Bois de teck", file: "/images/product-buches-teck.jpg" },
@@ -38,7 +38,7 @@ export default function CreditsPage() {
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
           <Link href="/" className="transition hover:text-brand-700">
-            Accueil
+            Home
           </Link>
           <ChevronRight className="size-3" />
           <span className="text-ink">Crédits</span>
@@ -53,7 +53,7 @@ export default function CreditsPage() {
             <span className="italic text-brand-600"> remerciements.</span>
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-            Les photographies de la boutique proviennent de banques d’images libres. Merci aux
+            Les photographies de la boutique proviennent de banques d’images libres. Grazie aux
             photographes et aux projets qui les rendent disponibles. Les images sont recadrées pour
             l’affichage, sans altérer leur sens.
           </p>

@@ -161,14 +161,14 @@ function paymentIssueCopy(locale?: string) {
       reassurance: PAYMENT_ISSUE_NOTICE.reassurance,
       subject: "Commande {ref} bien enregistrée — suite du paiement",
       hello: (name) => `Bonjour ${name || ""},`,
-      order: "Votre commande",
+      order: "Il tuo ordine",
       amount: "Montant à régler",
       address: "Adresse de livraison",
       reply: "Pour nous répondre directement, ouvrez votre messagerie sécurisée :",
       also: `Vous pouvez aussi répondre à cet e-mail ou nous joindre au ${SITE.phone}.`,
       team: `L’équipe ${SITE.name}`,
-      system: (ref, email) => `${PAYMENT_ISSUE_NOTICE.body}\n\nVotre commande ${ref} est enregistrée. Notre équipe vous contacte à l’adresse ${email} avec la procédure à suivre. Vous pouvez aussi nous écrire depuis la messagerie sécurisée du site.`,
-      notFound: "Commande introuvable.",
+      system: (ref, email) => `${PAYMENT_ISSUE_NOTICE.body}\n\nIl tuo ordine ${ref} est enregistrée. Notre équipe vous contacte à l’adresse ${email} avec la procédure à suivre. Vous pouvez aussi nous écrire depuis la messagerie sécurisée du site.`,
+      notFound: "Ordine non trovato.",
       notifyFail: "La commande est enregistrée, mais la notification n’a pas pu être envoyée.",
     },
     en: {
@@ -334,10 +334,10 @@ ${SITE.email}`;
 Référence : ${order.reference}
 Client : ${order.customer_name}
 E-mail : ${order.email || "non renseigné"}
-Téléphone : ${order.phone}
-Livraison : ${order.address}, ${order.city}
-Total : ${order.total} € (dont livraison ${order.delivery_fee} €)
-Articles : ${order.items.map((item) => `${item.product_name} × ${item.quantity}`).join(", ")}
+Telefono : ${order.phone}
+Consegna : ${order.address}, ${order.city}
+Totale : ${order.total} € (dont livraison ${order.delivery_fee} €)
+Articoli : ${order.items.map((item) => `${item.product_name} × ${item.quantity}`).join(", ")}
 
 Le serveur de paiement n'a pas répondu. Le client a été informé et invité à utiliser la messagerie du site.
 Répondre au client : ${adminLink}

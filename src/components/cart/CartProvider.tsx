@@ -201,7 +201,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setToast(null)}
               className="rounded-full p-1 text-ink-muted transition hover:bg-stone-100 hover:text-ink"
-              aria-label="Fermer la notification"
+              aria-label="Chiudi la notification"
             >
               <X className="size-3.5" />
             </button>

@@ -60,7 +60,7 @@ type ProductRow = RowDataPacket & {
 
 export async function createPendingOrder(input: CreateOrderInput): Promise<CreatedOrder> {
   const items = input.items.filter((item) => Number.isFinite(item.productId) && Number.isFinite(item.quantity));
-  if (items.length === 0) throw new OrderError("Votre panier est vide.");
+  if (items.length === 0) throw new OrderError("Il tuo carrello est vide.");
   if (items.length > 30) throw new OrderError("Trop de produits différents dans une même commande.");
   if (!DELIVERY_CITIES.some((city) => city.name === input.customer.city)) {
     throw new OrderError("Cette ville de livraison n’est pas desservie.");
@@ -71,7 +71,7 @@ export async function createPendingOrder(input: CreateOrderInput): Promise<Creat
     const productId = Math.floor(item.productId);
     const quantity = Math.floor(item.quantity);
     if (productId <= 0 || quantity <= 0 || quantity > 99) {
-      throw new OrderError("Quantité invalide dans le panier.");
+      throw new OrderError("Quantità invalide dans le panier.");
     }
     merged.set(productId, (merged.get(productId) || 0) + quantity);
   }

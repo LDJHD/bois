@@ -22,7 +22,7 @@ export function LoginForm() {
 
       <div>
         <label htmlFor="email" className="mb-1.5 block text-[0.72rem] font-semibold text-ink-soft">
-          Adresse e-mail
+          Indirizzo e-mail
         </label>
         <div className="relative">
           <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
@@ -72,7 +72,7 @@ export function LoginForm() {
 
       <button type="submit" disabled={pending} className="btn-primary w-full !py-3.5">
         {pending ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
-        {pending ? "Connexion…" : "Accéder au tableau de bord"}
+        {pending ? "Accesso…" : "Accéder au tableau de bord"}
       </button>
 
       <div className="rounded-xl border border-sand bg-ivory p-3 text-[0.66rem] leading-relaxed text-ink-muted">
@@ -85,7 +85,7 @@ export function LoginForm() {
       </div>
 
       <Link href="/" className="flex items-center justify-center gap-1 text-[0.7rem] font-semibold text-ink-muted transition hover:text-brand-700">
-        ← Retour à la boutique
+        ← Torna al negozio
       </Link>
     </form>
   );

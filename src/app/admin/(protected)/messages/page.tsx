@@ -15,7 +15,7 @@ import { formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Messagerie client",
+  title: "Messaggi client",
 };
 
 function whenLabel(value: string | null): string {
@@ -42,9 +42,9 @@ export default async function AdminMessagesPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Service client</p>
+        <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Assistenza clienti</p>
         <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
-          Messagerie client
+          Messaggi client
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
           Toutes les conversations liées aux commandes, y compris les dossiers de paiement à finaliser.
@@ -87,7 +87,7 @@ export default async function AdminMessagesPage() {
           </span>
           <h3 className="mt-3 font-display text-xl text-ink">Aucune conversation pour le moment.</h3>
           <p className="mx-auto mt-1.5 max-w-md text-[0.78rem] leading-relaxed text-ink-soft">
-            Les échanges apparaissent ici dès qu’un client écrit depuis sa messagerie ou qu’un paiement
+            Les échanges apparaissent ici da qu’un client écrit depuis sa messagerie ou qu’un paiement
             nécessite une intervention de l’équipe.
           </p>
         </div>

@@ -52,7 +52,7 @@ export function DemoPaymentDialog({
             </span>
             <div>
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand-700">
-                Paiement sécurisé
+                Pagamento sicuro
               </p>
               <p className="font-display text-lg leading-tight text-ink">Carte & portefeuilles</p>
             </div>
@@ -62,7 +62,7 @@ export function DemoPaymentDialog({
             onClick={onCancel}
             disabled={pending}
             className="grid size-8 place-items-center rounded-full text-ink-muted transition hover:bg-ivory hover:text-ink disabled:opacity-40"
-            aria-label="Fermer"
+            aria-label="Chiudi"
           >
             <X className="size-4" />
           </button>

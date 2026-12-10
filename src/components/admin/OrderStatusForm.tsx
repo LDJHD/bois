@@ -44,7 +44,7 @@ export function OrderStatusForm({ orderId, current }: { orderId: number; current
       ) : null}
       <p className="text-[0.6rem] leading-relaxed text-ink-muted">
         Passer une commande en « Livrée » encaisse automatiquement un paiement à la livraison.
-        Annuler une commande remet les articles en stock.
+        Annulla une commande remet les articles en stock.
       </p>
     </form>
   );

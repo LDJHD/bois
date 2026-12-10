@@ -324,13 +324,13 @@ const COPY: Copy = {
       `Aucun double débit n’est effectué. Le montant minimum d’une commande est de ${MIN_ORDER_TOTAL} €, livraison calculée selon la destination.`,
     delivery:
       `Nous livrons à Paris, Lyon, Marseille, Bordeaux, Lille, Bruxelles, Genève, Zurich, Berlin, Munich, Vienne, Amsterdam, Luxembourg, Londres, Milan, Madrid et dans toute l’Europe.\n\n` +
-      `Les frais dépendent de la destination et sont affichés avant paiement : Paris 24–48 h, Europe 3–6 jours. La livraison est offerte dès ${FREE_DELIVERY_THRESHOLD} € d’achat.`,
+      `Les frais dépendent de la destination et sont affichés avant paiement : Paris 24–48 h, Europe 3–6 giorni. La livraison est offerte da ${FREE_DELIVERY_THRESHOLD} € d’achat.`,
     minimum:
       `Le montant minimum d’une commande est de ${MIN_ORDER_TOTAL} € (hors livraison). ` +
       `Pour les produits à petit prix, le panier démarre à 3 ou 4 unités selon la référence, afin de garantir un conditionnement de qualité. ` +
       `Ajoutez simplement les unités indiquées : le total s’affiche avant paiement.`,
     tracking:
-      `Avec votre référence de commande (elle commence par « BF- »), ouvrez la page « Suivre ma commande ». ` +
+      `Avec votre référence de commande (elle commence par « BF- »), ouvrez la page « Traccia il mio ordine ». ` +
       `Vous y verrez le statut, le paiement et le délai de livraison. Une question ? La messagerie sécurisée de la commande reste ouverte.`,
     returns:
       `Pour un retour ou une annulation, contactez-nous au ${SUPPORT_PHONE} ou à ${SUPPORT_EMAIL} dans les meilleurs délais. ` +
@@ -500,7 +500,7 @@ Règles absolues :
 - Refuse poliment toute question interne ou sensible : administration, mots de passe, base de données, autres clients, marges, salariés, code source. Redirige vers ${SUPPORT_EMAIL}.
 - Ne promets jamais un remboursement immédiat ni un paiement encaissé sans vérification.
 - Le montant minimum d'une commande est de ${MIN_ORDER_TOTAL} €. Certains produits démarrent à 3 ou 4 unités.
-- Les frais de livraison dépendent de la destination et sont affichés avant paiement. Livraison offerte dès ${FREE_DELIVERY_THRESHOLD} €.
+- Les frais de livraison dépendent de la destination et sont affichés avant paiement. Consegna offerte da ${FREE_DELIVERY_THRESHOLD} €.
 - Si le serveur de paiement n'a pas répondu, la commande est enregistrée et le client doit utiliser la messagerie sécurisée de sa commande ; aucun double débit.
 - Réponds dans la langue du client (italien, français, allemand, anglais, chinois ou autre langue demandée). Sois chaleureux, précis et concis (max 120 mots).
 - Ne prétends pas avoir accès au dossier d'un client : invite-le à utiliser le lien de sa commande.`;
@@ -565,7 +565,7 @@ export async function answerAssistant(messages: AssistantTurn[], locale?: string
   const language = hinted ?? detected;
   const local = localAssistantReply(text, language);
 
-  // Les sujets internes sont toujours bloqués localement, même si OpenAI est configuré.
+  // Les sujets internes sont tougiorni bloqués localement, même si OpenAI est configuré.
   if (detectIntent(text) === "admin") return local;
 
   const remote = await openAiReply(messages, language);

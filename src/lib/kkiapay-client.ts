@@ -72,7 +72,7 @@ export async function startKkiapayPayment(payment: KkiapayClientPayment): Promis
     }
 
     function onClosed() {
-      settle(() => reject(new Error("Le paiement a été interrompu. Votre commande reste enregistrée en attente.")));
+      settle(() => reject(new Error("Le paiement a été interrompu. Il tuo ordine reste enregistrée en attente.")));
     }
 
     window.addKkiapayListener?.("success", onSuccess);

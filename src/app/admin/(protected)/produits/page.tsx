@@ -20,7 +20,7 @@ import { formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Produits",
+  title: "Prodotti",
 };
 
 type SearchParams = { q?: string; message?: string };
@@ -56,7 +56,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
         </div>
         <Link href="/admin/produits/nouveau" className="btn-primary !px-4 !py-3 text-xs">
           <Plus className="size-4" />
-          Ajouter un produit
+          Aggiungi un produit
         </Link>
       </div>
 
@@ -69,7 +69,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: "Produits au total", value: allProducts.length, tone: "text-ink" },
+          { label: "Prodotti au total", value: allProducts.length, tone: "text-ink" },
           { label: "Publiés", value: activeCount, tone: "text-forest-700" },
           { label: "Sélection maison", value: featuredCount, tone: "text-brand-700" },
           { label: "Stocks faibles", value: lowStockCount, tone: "text-amber-700" },
@@ -89,9 +89,9 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
               type="search"
               name="q"
               defaultValue={params.q || ""}
-              placeholder="Rechercher un produit…"
+              placeholder="Cerca un produit…"
               className="h-9 w-full rounded-full border border-sand-dark bg-white pl-8.5 pr-3 text-[0.72rem] outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10"
-              aria-label="Rechercher un produit"
+              aria-label="Cerca un produit"
             />
           </form>
           <p className="text-[0.65rem] text-ink-muted">
@@ -105,7 +105,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
               <tr>
                 <th className="px-4 py-2.5 font-bold sm:px-5">Produit</th>
                 <th className="px-3 py-2.5 font-bold">Catégorie</th>
-                <th className="px-3 py-2.5 font-bold">Prix</th>
+                <th className="px-3 py-2.5 font-bold">Prezzo</th>
                 <th className="px-3 py-2.5 font-bold">Stock</th>
                 <th className="px-3 py-2.5 font-bold">État</th>
                 <th className="px-4 py-2.5 text-right font-bold sm:px-5">Actions</th>
@@ -176,8 +176,8 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                       <Link
                         href={`/admin/produits/${product.id}`}
                         className="grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-ivory hover:text-brand-700"
-                        title="Modifier"
-                        aria-label="Modifier"
+                        title="Modifica"
+                        aria-label="Modifica"
                       >
                         <Pencil className="size-3.5" />
                       </Link>
@@ -196,10 +196,10 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                       <form action={deleteProductAction}>
                         <input type="hidden" name="id" value={product.id} />
                         <ConfirmSubmit
-                          message={`Supprimer définitivement « ${product.name} » ? Cette action est irréversible.`}
+                          message={`Elimina définitivement « ${product.name} » ? Cette action est irréversible.`}
                           className="grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-rose-50 hover:text-rose-600"
-                          title="Supprimer"
-                          ariaLabel="Supprimer"
+                          title="Elimina"
+                          ariaLabel="Elimina"
                         >
                           <Trash2 className="size-3.5" />
                         </ConfirmSubmit>

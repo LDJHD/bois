@@ -29,7 +29,7 @@ export function NotFoundContent({ standalone = false }: { standalone?: boolean }
 
           <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
             <Link href="/" className="btn-primary !px-5 !py-3">
-              Retour à l’accueil
+              Indietro à l’accueil
               <ArrowRight className="size-4" />
             </Link>
             <Link href="/boutique" className="btn-secondary !px-5 !py-3">
@@ -42,7 +42,7 @@ export function NotFoundContent({ standalone = false }: { standalone?: boolean }
             {[
               { href: "/boutique", label: "Catalogue", text: "14 références" },
               { href: "/suivi", label: "Suivi", text: "Ma commande" },
-              { href: "/contact", label: "Contact", text: "Parler à un humain" },
+              { href: "/contact", label: "Contatto", text: "Parler à un humain" },
             ].map((link) => (
               <Link
                 key={link.href}

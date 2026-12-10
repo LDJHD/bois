@@ -10,7 +10,7 @@ const customerSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("Adresse e-mail invalide.")
+    .email("Indirizzo e-mail invalide.")
     .max(190)
     .optional()
     .nullable()
@@ -22,7 +22,7 @@ const customerSchema = z.object({
     .max(40)
     .regex(/^[+0-9 ().-]+$/, "Numéro de téléphone invalide."),
   city: z.string().trim().refine((value) => DELIVERY_CITIES.some((city) => city.name === value), {
-    message: "Ville de livraison non desservie.",
+    message: "Città di consegna non desservie.",
   }),
   address: z.string().trim().min(6, "Adresse trop courte.").max(400),
   notes: z.string().trim().max(500).optional().nullable(),

@@ -23,7 +23,7 @@ export async function confirmKkiapayPayment(
 
   const order = await getOrderByReference(trimmedReference);
   if (!order) {
-    return { ok: false, status: 404, message: "Commande introuvable." };
+    return { ok: false, status: 404, message: "Ordine non trovato." };
   }
   if (order.payment_method !== "kkiapay") {
     return { ok: false, status: 400, message: "Cette commande ne peut pas être payée en ligne." };
