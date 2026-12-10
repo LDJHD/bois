@@ -18,26 +18,26 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: `${SITE.name} — Bois de chauffage premium en Europe`,
+    default: `${SITE.name} — Legna da ardere premium in Europa`,
     template: `%s — ${SITE.name}`,
   },
-  description: SITE.description,
+  description: "Legna da ardere premium, pellet e accessori. Consegna in Italia e in Europa, ordine minimo 100 € e assistenza dedicata.",
   keywords: [
-    "bois de chauffage",
-    "bûches de chêne",
-    "granulés de bois",
-    "charbon de bois",
-    "Paris",
-    "France",
-    "Europe",
-    "poêle à bois",
-    "paiement sécurisé",
+    "legna da ardere",
+    "legna di faggio",
+    "legna di quercia",
+    "pellet",
+    "carbone",
+    "Italia",
+    "Europa",
+    "stufa a legna",
+    "consegna legna",
   ],
   openGraph: {
-    title: `${SITE.name} — Le bois de chauffage, version premium`,
-    description: SITE.description,
+    title: `${SITE.name} — Legna da ardere, versione premium`,
+    description: "Legna da ardere premium, pellet e accessori. Consegna in Italia e in Europa.",
     type: "website",
-    locale: "fr_FR",
+    locale: "it_IT",
     siteName: SITE.name,
     images: [{ url: "/images/hero.jpg", width: 1200, height: 1600, alt: SITE.name }],
   },
@@ -52,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" className={`${manrope.variable} ${fraunces.variable}`}>
+    <html lang="it" data-scroll-behavior="smooth" className={`${manrope.variable} ${fraunces.variable}`}>
       <body>{children}</body>
     </html>
   );
