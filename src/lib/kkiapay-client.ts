@@ -1,0 +1,107 @@
+"use client";
+
+export type KkiapayClientPayment = {
+  amount: number;
+  reference: string;
+  name: string;
+  email?: string | null;
+  phone: string;
+};
+
+let scriptPromise: Promise<void> | null = null;
+
+export function isKkiapayDemo(): boolean {
+  return (process.env.NEXT_PUBLIC_KKIAPAY_MODE || "demo") !== "live";
+}
+
+function loadKkiapayScript(): Promise<void> {
+  if (typeof window === "undefined") return Promise.reject(new Error("Navigateur indisponible."));
+  if (window.openKkiapayWidget) return Promise.resolve();
+  if (scriptPromise) return scriptPromise;
+
+  scriptPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>('script[src="https://cdn.kkiapay.me/k.js"]');
+    if (existing) {
+      existing.addEventListener("load", () => resolve());
+      existing.addEventListener("error", () => reject(new Error("Impossible de charger Kkiapay.")));
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://cdn.kkiapay.me/k.js";
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Impossible de charger le module de paiement Kkiapay."));
+    document.body.appendChild(script);
+  });
+
+  return scriptPromise;
+}
+
+export async function startKkiapayPayment(payment: KkiapayClientPayment): Promise<string> {
+  const publicKey = process.env.NEXT_PUBLIC_KKIAPAY_PUBLIC_KEY;
+  if (!publicKey) throw new Error("La clé publique Kkiapay n’est pas configurée.");
+  await loadKkiapayScript();
+
+  return new Promise<string>((resolve, reject) => {
+    let settled = false;
+
+    const cleanup = () => {
+      window.removeKkiapayListener?.("success", onSuccess);
+      window.removeKkiapayListener?.("failed", onFailed);
+      window.removeKkiapayListener?.("closed", onClosed);
+    };
+
+    const settle = (callback: () => void) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      callback();
+    };
+
+    function onSuccess(response: { transactionId?: string }) {
+      const transactionId = response?.transactionId;
+      if (!transactionId) {
+        settle(() => reject(new Error("Le paiement n’a pas retourné de référence de transaction.")));
+        return;
+      }
+      settle(() => resolve(transactionId));
+    }
+
+    function onFailed() {
+      settle(() => reject(new Error("Le paiement a échoué. Vous pouvez réessayer depuis le suivi de votre commande.")));
+    }
+
+    function onClosed() {
+      settle(() => reject(new Error("Le paiement a été interrompu. Votre commande reste enregistrée en attente.")));
+    }
+
+    window.addKkiapayListener?.("success", onSuccess);
+    window.addKkiapayListener?.("failed", onFailed);
+    window.addKkiapayListener?.("closed", onClosed);
+
+    try {
+      window.openKkiapayWidget?.({
+        amount: payment.amount,
+        key: publicKey,
+        sandbox: process.env.NEXT_PUBLIC_KKIAPAY_SANDBOX === "true",
+        phone: payment.phone,
+        name: payment.name,
+        email: payment.email || undefined,
+        data: JSON.stringify({ reference: payment.reference }),
+        position: "center",
+      });
+    } catch {
+      settle(() => reject(new Error("Impossible d’ouvrir le module de paiement Kkiapay.")));
+    }
+  });
+}
+
+export async function verifyPayment(reference: string, transactionId: string): Promise<void> {
+  const response = await fetch("/api/payments/verify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reference, transactionId }),
+  });
+  const data = (await response.json().catch(() => ({}))) as { message?: string };
+  if (!response.ok) throw new Error(data.message || "La vérification du paiement a échoué.");
+}

@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: bois-flamme-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bois_flamme
+      MYSQL_USER: bois_app
+      MYSQL_PASSWORD: BoisApp!2026
+    ports:
+      - "3306:3306"
+    volumes:
+      - bois_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  bois_mysql_data:
