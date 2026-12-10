@@ -356,22 +356,64 @@ export async function replyOrderMessageAction(
 
   if (order.email) {
     const link = chatUrl(order.reference);
+    const localeRows = await dbQuery<Array<RowDataPacket & { locale: string | null }>>(
+      "SELECT locale FROM orders WHERE id = ? LIMIT 1",
+      [orderId],
+    );
+    const loc = (localeRows[0]?.locale || "it").toLowerCase();
+    const mail =
+      loc.startsWith("fr")
+        ? {
+            subject: `Réponse à votre message — commande ${order.reference}`,
+            hello: `Bonjour ${order.customer_name.split(" ")[0] || ""},`,
+            lead: `L’équipe ${SITE.name} vient de vous répondre dans votre messagerie sécurisée.`,
+            reply: "Répondre et consulter l’échange :",
+            order: "Commande",
+            team: `L’équipe ${SITE.name}`,
+          }
+        : loc.startsWith("en")
+          ? {
+              subject: `Reply to your message — order ${order.reference}`,
+              hello: `Hello ${order.customer_name.split(" ")[0] || ""},`,
+              lead: `The ${SITE.name} team has replied to you in your secure messaging.`,
+              reply: "Reply and view the conversation:",
+              order: "Order",
+              team: `The ${SITE.name} team`,
+            }
+          : loc.startsWith("de")
+            ? {
+                subject: `Antwort auf Ihre Nachricht — Bestellung ${order.reference}`,
+                hello: `Guten Tag ${order.customer_name.split(" ")[0] || ""},`,
+                lead: `Das Team von ${SITE.name} hat Ihnen im sicheren Nachrichtenbereich geantwortet.`,
+                reply: "Antworten und Konversation ansehen:",
+                order: "Bestellung",
+                team: `Ihr ${SITE.name} Team`,
+              }
+            : {
+                subject: `Risposta al tuo messaggio — ordine ${order.reference}`,
+                hello: `Ciao ${order.customer_name.split(" ")[0] || ""},`,
+                lead: `Il team ${SITE.name} ti ha risposto nella messaggistica sicura.`,
+                reply: "Rispondi e consulta la conversazione:",
+                order: "Ordine",
+                team: `Il team ${SITE.name}`,
+              };
+
     await sendEmail({
       to: order.email,
-      subject: `Réponse à votre message — commande ${order.reference}`,
+      subject: mail.subject,
       template: "admin-reply",
       replyTo: SITE.email,
-      text: `Bonjour ${order.customer_name.split(" ")[0] || ""},
+      text: `${mail.hello}
 
-L’équipe ${SITE.name} vient de vous répondre dans votre messagerie sécurisée.
+${mail.lead}
 
 « ${body.slice(0, 900)} »
 
-Répondre et consulter l’échange :
+${mail.reply}
 ${link}
 
-Commande : ${order.reference}
-L’équipe ${SITE.name}
+${mail.order}: ${order.reference}
+${mail.team}
 ${SITE.email} · ${SITE.phone}`,
     });
   }

@@ -172,6 +172,7 @@ export function CheckoutForm() {
   }
 
   async function createOrder(): Promise<PendingOrder> {
+    const locale = typeof document !== "undefined" ? (document.cookie.match(/(?:^|;\s*)bf_locale=([^;]+)/)?.[1] || "it") : "it";
     const response = await fetch("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -186,6 +187,7 @@ export function CheckoutForm() {
         },
         items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
         paymentMethod: form.payment,
+        locale: decodeURIComponent(locale),
       }),
     });
 

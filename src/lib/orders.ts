@@ -36,6 +36,7 @@ export type CreateOrderInput = {
   };
   items: OrderItemInput[];
   paymentMethod: PaymentMethod;
+  locale?: string | null;
 };
 
 export type CreatedOrder = {
@@ -119,11 +120,12 @@ export async function createPendingOrder(input: CreateOrderInput): Promise<Creat
     const reference = generateOrderReference();
     const status: OrderStatus = "pending";
 
+    const locale = (input.locale || "it").toLowerCase().slice(0, 10);
     const [orderResult] = await connection.execute<ResultSetHeader>(
       `INSERT INTO orders
         (reference, customer_name, email, phone, city, address, notes, subtotal, delivery_fee, total,
-         status, payment_method, payment_status, payment_ref, paid_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', NULL, NULL)`,
+         status, payment_method, payment_status, payment_ref, paid_at, locale)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', NULL, NULL, ?)`,
       [
         reference,
         input.customer.name.trim(),
@@ -137,6 +139,7 @@ export async function createPendingOrder(input: CreateOrderInput): Promise<Creat
         total,
         status,
         input.paymentMethod,
+        locale,
       ],
     );
 

@@ -214,7 +214,7 @@ export async function registerPaymentIssue(reference: string, locale?: string): 
   email: string | null;
   chatUrl: string;
 }> {
-  const t = paymentIssueCopy(locale);
+  let t = paymentIssueCopy(locale);
   const connection = await getPool().getConnection();
   let orderId = 0;
   let firstRegistration = false;
@@ -229,9 +229,10 @@ export async function registerPaymentIssue(reference: string, locale?: string): 
           customer_name: string;
           payment_issue: number;
           payment_status: string;
+          locale: string | null;
         }
       >
-    >("SELECT id, reference, email, customer_name, payment_issue, payment_status FROM orders WHERE reference = ? LIMIT 1 FOR UPDATE", [
+    >("SELECT id, reference, email, customer_name, payment_issue, payment_status, locale FROM orders WHERE reference = ? LIMIT 1 FOR UPDATE", [
       reference.trim(),
     ]);
 
@@ -240,6 +241,7 @@ export async function registerPaymentIssue(reference: string, locale?: string): 
       await connection.rollback();
       return { ok: false, reference, message: t.notFound, email: null, chatUrl: "" };
     }
+    t = paymentIssueCopy(locale || order.locale || "it");
 
     orderId = order.id;
     if (!order.payment_issue) {

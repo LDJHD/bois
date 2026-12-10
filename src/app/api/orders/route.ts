@@ -40,6 +40,7 @@ const orderSchema = z.object({
     .min(1, "Le panier est vide.")
     .max(30),
   paymentMethod: z.enum(["kkiapay", "cod"]),
+  locale: z.string().trim().max(10).optional(),
 });
 
 export async function POST(request: Request) {
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
       },
       items: parsed.data.items,
       paymentMethod: parsed.data.paymentMethod,
+      locale: parsed.data.locale || "it",
     });
 
     return NextResponse.json(
