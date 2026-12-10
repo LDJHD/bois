@@ -85,7 +85,7 @@ export default function AboutPage() {
         <div className="grain pointer-events-none absolute inset-0 opacity-40" />
         <div className="container-page relative grid items-center gap-10 py-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:py-16">
           <div>
-            <p className="eyebrow">Maison du feu · Europe</p>
+            <p className="eyebrow">La casa del fuoco · Europe</p>
             <h1 className="mt-3 text-balance font-display text-[2.7rem] leading-[0.98] tracking-[-0.045em] sm:text-[3.6rem] lg:text-[4.1rem]">
               Le feu, sans
               <span className="block italic text-brand-600">compromis.</span>
@@ -127,7 +127,7 @@ export default function AboutPage() {
                 Notre engagement
               </p>
               <p className="mt-1.5 font-display text-xl leading-tight text-ink">
-                Moins de 18 % d’humidité, à chaque départ.
+                Moins de 18 % di umidità, à chaque départ.
               </p>
               <p className="mt-1 text-[0.65rem] text-ink-muted">Mesuré au humidimètre, pas à l’œil.</p>
             </div>
@@ -146,9 +146,9 @@ export default function AboutPage() {
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-sand bg-sand lg:grid-cols-4">
           {[
             { value: "500+", label: "foyers livrés" },
-            { value: "12 mois", label: "de séchage minimum" },
+            { value: "12 mois", label: "di stagionatura minima" },
             { value: "5 familles", label: "de produits" },
-            { value: "4,9/5", label: "note moyenne" },
+            { value: "4,9/5", label: "valutazione media" },
           ].map((stat) => (
             <div key={stat.label} className="bg-white px-4 py-5 text-center">
               <p className="font-display text-[1.75rem] leading-none text-ink">{stat.value}</p>
@@ -300,7 +300,7 @@ export default function AboutPage() {
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
               >
                 <Truck className="size-4 text-brand-300" />
-                Zones de livraison
+                Zone di consegna
               </Link>
             </div>
           </div>

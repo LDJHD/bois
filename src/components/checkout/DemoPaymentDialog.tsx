@@ -71,7 +71,7 @@ export function DemoPaymentDialog({
         <div className="px-5 py-4">
           <div className="flex items-center justify-between rounded-xl bg-ivory px-4 py-3">
             <div>
-              <p className="text-[0.62rem] text-ink-muted">Montant à payer</p>
+              <p className="text-[0.62rem] text-ink-muted">Importo à payer</p>
               <p className="font-display text-2xl text-ink">{formatPrice(order.total)}</p>
             </div>
             <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-wide text-brand-800">

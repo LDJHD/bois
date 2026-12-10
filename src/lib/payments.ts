@@ -18,7 +18,7 @@ export async function confirmKkiapayPayment(
   const trimmedTransaction = transactionId.trim();
 
   if (!trimmedReference || !trimmedTransaction) {
-    return { ok: false, status: 400, message: "Référence ou transaction manquante." };
+    return { ok: false, status: 400, message: "Riferimento ou transaction manquante." };
   }
 
   const order = await getOrderByReference(trimmedReference);

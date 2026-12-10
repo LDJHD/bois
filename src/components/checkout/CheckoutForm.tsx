@@ -296,7 +296,7 @@ export function CheckoutForm() {
             Paiement protégé et vérifié côté serveur
           </span>
           <span className="hidden h-3 w-px bg-sand sm:block" />
-          <span>Référence à conserver : {order.reference}</span>
+          <span>Riferimento à conserver : {order.reference}</span>
         </div>
       </div>
     );
@@ -469,7 +469,7 @@ export function CheckoutForm() {
           </div>
           <p className="mt-3 rounded-xl bg-cream/60 px-3.5 py-2.5 text-[0.66rem] leading-relaxed text-ink-soft">
             Les frais de livraison sont calculés automatiquement selon la destination choisie et
-            ajoutés au total avant paiement. Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+            ajoutés au total avant paiement. Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
           </p>
         </section>
 
@@ -606,7 +606,7 @@ export function CheckoutForm() {
             {promotion !== null ? (
               <p className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-[0.62rem] font-semibold text-brand-800">
                 {promotion === 0
-                  ? "Consegna offerte débloquée."
+                  ? "Consegna gratuita débloquée."
                   : `Plus que ${formatPrice(promotion)} pour la livraison offerte.`}
               </p>
             ) : null}

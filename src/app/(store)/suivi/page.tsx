@@ -103,7 +103,7 @@ export default async function TrackingPage({
               className="rounded-2xl border border-sand bg-white p-4 shadow-card sm:p-5"
             >
               <label htmlFor="ref" className="block text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                Référence de commande
+                Riferimento de commande
               </label>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <div className="relative flex-1">
@@ -303,7 +303,7 @@ export default async function TrackingPage({
                 <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
                   <div className="flex items-center gap-2">
                     <Truck className="size-4 text-brand-600" />
-                    <h2 className="text-[0.8rem] font-bold text-ink">Adresse de livraison</h2>
+                    <h2 className="text-[0.8rem] font-bold text-ink">Indirizzo di consegna</h2>
                   </div>
                   <div className="mt-3 space-y-1 text-[0.73rem] leading-relaxed text-ink-soft">
                     <p className="font-bold text-ink">{order.customer_name}</p>
@@ -354,7 +354,7 @@ export default async function TrackingPage({
                 <h2 className="font-display text-[1.3rem] leading-tight text-ink">Riepilogo</h2>
                 <div className="mt-3 space-y-2 text-[0.75rem]">
                   <p className="flex justify-between gap-3">
-                    <span className="text-ink-soft">Référence</span>
+                    <span className="text-ink-soft">Riferimento</span>
                     <span className="font-bold text-ink">{order.reference}</span>
                   </p>
                   <p className="flex justify-between gap-3">
@@ -434,7 +434,7 @@ export default async function TrackingPage({
                 },
                 {
                   icon: PackageCheck,
-                  title: "Statut en direct",
+                  title: "Stato en direct",
                   text: "Préparation, expédition, livraison : chaque étape est visible.",
                 },
                 {

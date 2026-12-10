@@ -132,7 +132,7 @@ export default async function SettingsPage() {
             <h3 className="text-[0.85rem] font-bold text-ink">Consegna</h3>
           </div>
           <p className="mt-2 text-[0.7rem] text-ink-muted">
-            Offerte da <span className="font-bold text-ink">{formatPrice(FREE_DELIVERY_THRESHOLD)}</span> d’achat.
+            Offerta da <span className="font-bold text-ink">{formatPrice(FREE_DELIVERY_THRESHOLD)}</span> d’achat.
           </p>
           <ul className="mt-3 divide-y divide-sand/60 text-[0.72rem]">
             {DELIVERY_CITIES.map((city) => (

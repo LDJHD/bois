@@ -84,7 +84,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="rounded-2xl border border-sand bg-white p-5 shadow-card sm:p-6">
       <div>
-        <p className="eyebrow">Écrivez-nous</p>
+        <p className="eyebrow">Scrivici</p>
         <h2 className="mt-1.5 font-display text-[1.65rem] leading-tight text-ink">
           Parlons de votre feu.
         </h2>

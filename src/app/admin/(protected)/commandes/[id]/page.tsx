@@ -176,7 +176,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <section className="rounded-2xl border border-sand bg-white p-4 shadow-card">
               <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
                 <UserRound className="size-4 text-brand-600" />
-                Client
+                Cliente
               </h3>
               <p className="mt-3 text-[0.82rem] font-bold text-ink">{order.customer_name}</p>
               <div className="mt-2 space-y-1.5 text-[0.7rem] text-ink-soft">
@@ -226,13 +226,13 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                   <span className="font-semibold text-ink">{PAYMENT_METHOD_LABELS[order.payment_method]}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-ink-muted">Statut</span>
+                  <span className="text-ink-muted">Stato</span>
                   <span className={`rounded-full px-2 py-0.5 text-[0.58rem] font-bold ring-1 ${PAYMENT_STATUS[order.payment_status].badge}`}>
                     {PAYMENT_STATUS[order.payment_status].label}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-ink-muted">Référence</span>
+                  <span className="text-ink-muted">Riferimento</span>
                   <span className="font-mono text-[0.65rem] font-semibold text-ink">{order.payment_ref || "—"}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">

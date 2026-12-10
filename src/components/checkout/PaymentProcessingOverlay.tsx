@@ -43,7 +43,7 @@ export function PaymentProcessingOverlay({
               </div>
               <div className="text-right">
                 <p className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                  Montant
+                  Importo
                 </p>
                 <p className="font-display text-2xl leading-none text-ink">{formatPrice(total)}</p>
               </div>

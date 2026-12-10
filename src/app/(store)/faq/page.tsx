@@ -102,7 +102,7 @@ const groups = [
     items: [
       {
         q: "Pourquoi l’humidité du bois est-elle si importante ?",
-        a: "Un bois humide brûle mal : il chauffe moins, fume davantage et encrasse le conduit. Nos bois sont séchés au moins 12 mois à l’air libre et contrôlés sous 18 % d’humidité avant chaque départ.",
+        a: "Un bois humide brûle mal : il chauffe moins, fume davantage et encrasse le conduit. Nos bois sont séchés au moins 12 mois à l’air libre et contrôlés sous 18 % di umidità avant chaque départ.",
       },
       {
         q: "Quelle quantité de bois prévoir ?",
@@ -133,7 +133,7 @@ const groups = [
       },
       {
         q: "Proposez-vous des devis pour les professionnels ?",
-        a: "Oui : restaurants, hôtels, résidences, collectivités. Nous établissons des devis pour des volumes réguliers, avec livraisons planifiées et facturation. Écrivez-nous via le formulaire en choisissant « Devis professionnel / gros volume ».",
+        a: "Oui : restaurants, hôtels, résidences, collectivités. Nous établissons des devis pour des volumes réguliers, avec livraisons planifiées et facturation. Scrivici via le formulaire en choisissant « Devis professionnel / gros volume ».",
       },
       {
         q: "Comment obtenir une facture ?",
@@ -141,7 +141,7 @@ const groups = [
       },
       {
         q: "Puis-je visiter l’atelier avant d’acheter ?",
-        a: "Oui, sur rendez-vous à Paris ou dans notre atelier. Vous pourrez voir les essences disponibles, vérifier le calibre et poser toutes vos questions. Appelez-nous la veille pour être sûr qu’un conseiller soit disponible.",
+        a: "Oui, sur rendez-vous à Paris ou dans notre atelier. Vous pourrez voir les essences disponibles, vérifier le calibre et poser toutes vos questions. Chiamaci la veille pour être sûr qu’un conseiller soit disponible.",
       },
     ],
   },
@@ -253,7 +253,7 @@ export default function FaqPage() {
                   Votre question n’est pas là ?
                 </h2>
                 <p className="mt-1.5 text-[0.72rem] leading-relaxed text-stone-400">
-                  Écrivez-nous : un conseiller vous répond en général sous une heure pendant les
+                  Scrivici : un conseiller vous répond en général sous une heure pendant les
                   heures d’ouverture.
                 </p>
                 <div className="mt-4 flex flex-col gap-2">

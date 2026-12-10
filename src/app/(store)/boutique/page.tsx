@@ -241,7 +241,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
               </h1>
               <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-ink-soft">
                 {activeCategory?.description ||
-                  "Du bois sec prêt à brûler aux poêles qui transforment votre salon. Tout est sélectionné, contrôlé et livré par nos soins."}
+                  "Du bois sec pronta da ardere aux poêles qui transforment votre salon. Tout est sélectionné, contrôlé et livré par nos soins."}
               </p>
             </div>
             <p className="shrink-0 rounded-full border border-sand bg-white px-3.5 py-1.5 text-[0.7rem] font-semibold text-ink-soft">

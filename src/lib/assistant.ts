@@ -337,7 +337,7 @@ const COPY: Copy = {
       `Les produits non entamés peuvent être repris ; nous vous indiquons la procédure et les frais éventuels au cas par cas.`,
     products:
       `Nous proposons des bûches de chêne et de hêtre séchées, des granulés DINplus, du charbon de bois, des allume-feu et des accessoires. ` +
-      `Pour bien choisir : indiquez-moi votre type de feu (cheminée ou poêle), la surface à chauffer et si le bois doit être prêt à brûler. Je vous oriente.`,
+      `Pour bien choisir : indiquez-moi votre type de feu (cheminée ou poêle), la surface à chauffer et si le bois doit être pronta da ardere. Je vous oriente.`,
     contact:
       `Notre équipe répond du lundi au samedi, de 8 h à 19 h (CET) au ${SUPPORT_PHONE}, ou par e-mail à ${SUPPORT_EMAIL}. ` +
       `Depuis une commande, vous pouvez aussi utiliser la messagerie sécurisée pour garder tout l’historique au même endroit.`,
@@ -351,7 +351,7 @@ const COPY: Copy = {
   },
   de: {
     admin:
-      `Interne Informationen (Verwaltung, Datenbank, andere Kunden, Margen) kann ich nicht weitergeben. ` +
+      `Interne Informationen (Verwaltung, Datanbank, andere Kunden, Margen) kann ich nicht weitergeben. ` +
       `Für geschäftliche Anfragen schreiben Sie bitte an ${SUPPORT_EMAIL}; das Team antwortet Ihnen direkt.`,
     payment:
       `Die Zahlung erfolgt online per Karte, PayPal oder Überweisung auf der Bestätigungsseite Ihrer Bestellung. ` +
@@ -500,7 +500,7 @@ Règles absolues :
 - Refuse poliment toute question interne ou sensible : administration, mots de passe, base de données, autres clients, marges, salariés, code source. Redirige vers ${SUPPORT_EMAIL}.
 - Ne promets jamais un remboursement immédiat ni un paiement encaissé sans vérification.
 - Le montant minimum d'une commande est de ${MIN_ORDER_TOTAL} €. Certains produits démarrent à 3 ou 4 unités.
-- Les frais de livraison dépendent de la destination et sont affichés avant paiement. Consegna offerte da ${FREE_DELIVERY_THRESHOLD} €.
+- Les frais de livraison dépendent de la destination et sont affichés avant paiement. Consegna gratuita da ${FREE_DELIVERY_THRESHOLD} €.
 - Si le serveur de paiement n'a pas répondu, la commande est enregistrée et le client doit utiliser la messagerie sécurisée de sa commande ; aucun double débit.
 - Réponds dans la langue du client (italien, français, allemand, anglais, chinois ou autre langue demandée). Sois chaleureux, précis et concis (max 120 mots).
 - Ne prétends pas avoir accès au dossier d'un client : invite-le à utiliser le lien de sa commande.`;

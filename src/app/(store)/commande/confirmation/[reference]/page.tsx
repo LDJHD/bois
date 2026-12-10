@@ -434,7 +434,7 @@ export default async function ConfirmationPage({
 
               {order.payment_ref ? (
                 <p className="mt-3 break-all rounded-lg bg-ivory px-3 py-2 text-[0.6rem] text-ink-muted">
-                  <span className="font-semibold text-ink-soft">Référence transaction :</span>{" "}
+                  <span className="font-semibold text-ink-soft">Riferimento transaction :</span>{" "}
                   {order.payment_ref}
                 </p>
               ) : null}

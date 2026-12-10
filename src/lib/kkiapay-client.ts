@@ -1,6 +1,6 @@
 "use client";
 
-export type KkiapayClientPayment = {
+export type KkiapayClientePayment = {
   amount: number;
   reference: string;
   name: string;
@@ -37,7 +37,7 @@ function loadKkiapayScript(): Promise<void> {
   return scriptPromise;
 }
 
-export async function startKkiapayPayment(payment: KkiapayClientPayment): Promise<string> {
+export async function startKkiapayPayment(payment: KkiapayClientePayment): Promise<string> {
   const publicKey = process.env.NEXT_PUBLIC_KKIAPAY_PUBLIC_KEY;
   if (!publicKey) throw new Error("La clé publique Kkiapay n’est pas configurée.");
   await loadKkiapayScript();

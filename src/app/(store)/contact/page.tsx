@@ -155,7 +155,7 @@ export default function ContattoPage() {
                   </span>
                   <p className="mt-3 font-display text-xl text-ink">Paris 75011 — France</p>
                   <p className="mt-1 max-w-[14rem] text-[0.66rem] leading-relaxed text-ink-muted">
-                    Repère : au cœur du 11e arrondissement. Appelez-nous, nous vous guidons.
+                    Repère : au cœur du 11e arrondissement. Chiamaci, nous vous guidons.
                   </p>
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Paris France 75011")}`}

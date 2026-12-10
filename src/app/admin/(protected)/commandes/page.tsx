@@ -126,7 +126,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                 type="search"
                 name="q"
                 defaultValue={params.q || ""}
-                placeholder="Référence, client, téléphone…"
+                placeholder="Riferimento, client, téléphone…"
                 className="h-9 w-full rounded-full border border-sand-dark bg-white pl-8.5 pr-3 text-[0.72rem] outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10"
                 aria-label="Cerca une commande"
               />
@@ -163,12 +163,12 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <table className="w-full min-w-[52rem] text-left text-[0.72rem]">
             <thead className="bg-ivory/70 text-[0.58rem] uppercase tracking-[0.12em] text-ink-muted">
               <tr>
-                <th className="px-4 py-2.5 font-bold sm:px-5">Référence</th>
-                <th className="px-3 py-2.5 font-bold">Client</th>
+                <th className="px-4 py-2.5 font-bold sm:px-5">Riferimento</th>
+                <th className="px-3 py-2.5 font-bold">Cliente</th>
                 <th className="px-3 py-2.5 font-bold">Date</th>
                 <th className="px-3 py-2.5 font-bold">Totale</th>
                 <th className="px-3 py-2.5 font-bold">Paiement</th>
-                <th className="px-3 py-2.5 font-bold">Statut</th>
+                <th className="px-3 py-2.5 font-bold">Stato</th>
                 <th className="px-4 py-2.5 text-right font-bold sm:px-5" />
               </tr>
             </thead>

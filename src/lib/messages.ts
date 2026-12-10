@@ -162,8 +162,8 @@ function paymentIssueCopy(locale?: string) {
       subject: "Commande {ref} bien enregistrée — suite du paiement",
       hello: (name) => `Bonjour ${name || ""},`,
       order: "Il tuo ordine",
-      amount: "Montant à régler",
-      address: "Adresse de livraison",
+      amount: "Importo à régler",
+      address: "Indirizzo di consegna",
       reply: "Pour nous répondre directement, ouvrez votre messagerie sécurisée :",
       also: `Vous pouvez aussi répondre à cet e-mail ou nous joindre au ${SITE.phone}.`,
       team: `L’équipe ${SITE.name}`,
@@ -331,8 +331,8 @@ ${SITE.email}`;
     template: "payment-issue-admin",
     text: `Nouvelle commande à finaliser manuellement.
 
-Référence : ${order.reference}
-Client : ${order.customer_name}
+Riferimento : ${order.reference}
+Cliente : ${order.customer_name}
 E-mail : ${order.email || "non renseigné"}
 Telefono : ${order.phone}
 Consegna : ${order.address}, ${order.city}

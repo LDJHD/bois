@@ -230,7 +230,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
             </h3>
             <div className="mt-3 space-y-2 text-[0.68rem]">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-ink-muted">Référence</span>
+                <span className="text-ink-muted">Riferimento</span>
                 <span className="font-bold text-ink">{order.reference}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
@@ -259,7 +259,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
                 {PAYMENT_METHOD_LABELS[order.payment_method]}
                 <br />
                 <span className="text-[0.6rem] text-ink-muted">
-                  Statut : {PAYMENT_STATUS[order.payment_status].label}
+                  Stato : {PAYMENT_STATUS[order.payment_status].label}
                   {order.payment_ref ? ` · ${order.payment_ref}` : ""}
                 </span>
               </span>

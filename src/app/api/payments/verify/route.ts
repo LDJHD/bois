@@ -19,7 +19,7 @@ export async function POST(request: Request) {
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ message: "Référence ou transaction invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Riferimento ou transaction invalide." }, { status: 400 });
   }
 
   try {

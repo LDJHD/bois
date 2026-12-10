@@ -94,10 +94,10 @@ export default async function AdminMessagesPage() {
       ) : (
         <div className="overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
           <div className="hidden grid-cols-[1.2fr_1fr_0.7fr_0.55fr_auto] gap-3 border-b border-sand bg-ivory/60 px-4 py-2.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-ink-muted lg:grid">
-            <span>Client / commande</span>
+            <span>Cliente / commande</span>
             <span>Dernier message</span>
             <span>Paiement</span>
-            <span className="text-right">Montant</span>
+            <span className="text-right">Importo</span>
             <span className="w-16 text-right">Action</span>
           </div>
 

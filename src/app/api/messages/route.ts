@@ -29,7 +29,7 @@ export async function GET(request: Request) {
   const reference = url.searchParams.get("reference") || "";
   const parsed = referenceSchema.safeParse(reference);
   if (!parsed.success) {
-    return NextResponse.json({ message: "Référence invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Riferimento invalide." }, { status: 400 });
   }
 
   const order = await getOrderByReference(parsed.data);

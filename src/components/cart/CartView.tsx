@@ -149,7 +149,7 @@ export function CartView() {
           <div className="flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-[0.75rem] font-bold text-ink">
               <Truck className="size-4 text-brand-600" />
-              {remaining > 0 ? `Encore ${formatPrice(remaining)} pour la livraison offerte` : "Consegna offerte débloquée !"}
+              {remaining > 0 ? `Encore ${formatPrice(remaining)} pour la livraison offerte` : "Consegna gratuita débloquée !"}
             </p>
             <span className="text-[0.65rem] font-bold text-brand-700">{progress}%</span>
           </div>
@@ -179,7 +179,7 @@ export function CartView() {
               </dd>
             </div>
             <div className="flex justify-between gap-3 border-t border-sand pt-2.5 text-[0.72rem]">
-              <dt className="text-ink-muted">Frais définitifs</dt>
+              <dt className="text-ink-muted">Costi définitifs</dt>
               <dd className="text-ink-muted">selon la destination</dd>
             </div>
           </dl>

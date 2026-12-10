@@ -61,7 +61,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[assistant] erreur", error);
     return NextResponse.json(
-      { message: "L’assistant est momentanément indisponible. Écrivez-nous à contact@bois-et-flamme.com." },
+      { message: "L’assistant est momentanément indisponible. Scrivici à contact@bois-et-flamme.com." },
       { status: 500 },
     );
   }

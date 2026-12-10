@@ -26,7 +26,7 @@ export async function POST(
     locale: (body as { locale?: string })?.locale,
   });
   if (!parsed.success) {
-    return NextResponse.json({ message: "Référence de commande invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Riferimento de commande invalide." }, { status: 400 });
   }
 
   try {

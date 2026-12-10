@@ -42,7 +42,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
             light ? "text-stone-400" : "text-ink-muted",
           )}
         >
-          Maison du feu · Europe
+          La casa del fuoco · Europe
         </span>
       </span>
     </Link>

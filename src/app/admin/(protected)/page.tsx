@@ -208,11 +208,11 @@ export default async function AdminDashboardPage() {
             <table className="w-full min-w-[42rem] text-left text-[0.72rem]">
               <thead className="bg-ivory/70 text-[0.58rem] uppercase tracking-[0.12em] text-ink-muted">
                 <tr>
-                  <th className="px-4 py-2.5 font-bold sm:px-5">Référence</th>
-                  <th className="px-3 py-2.5 font-bold">Client</th>
+                  <th className="px-4 py-2.5 font-bold sm:px-5">Riferimento</th>
+                  <th className="px-3 py-2.5 font-bold">Cliente</th>
                   <th className="px-3 py-2.5 font-bold">Date</th>
                   <th className="px-3 py-2.5 font-bold">Paiement</th>
-                  <th className="px-3 py-2.5 font-bold">Statut</th>
+                  <th className="px-3 py-2.5 font-bold">Stato</th>
                   <th className="px-4 py-2.5 text-right font-bold sm:px-5">Totale</th>
                 </tr>
               </thead>
@@ -286,7 +286,7 @@ export default async function AdminDashboardPage() {
           <div className="mt-5 rounded-xl bg-ink p-3.5 text-white">
             <p className="flex items-center gap-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-brand-300">
               <Users className="size-3" />
-              Clients
+              Clientes
             </p>
             <p className="mt-1 font-display text-2xl">{formatNumber(stats.customerCount)}</p>
             <p className="text-[0.62rem] text-stone-400">clients distincts enregistrés</p>

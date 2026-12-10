@@ -107,7 +107,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
                 <div className="flex items-start justify-between gap-3">
                   <dt className="flex items-center gap-1.5 text-ink-muted">
                     <ReceiptText className="size-3.5" />
-                    Référence
+                    Riferimento
                   </dt>
                   <dd className="text-right font-bold text-ink">{order.reference}</dd>
                 </div>

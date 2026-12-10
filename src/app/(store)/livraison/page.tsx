@@ -58,7 +58,7 @@ export default function DeliveryPage() {
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: Truck, title: "Paris 24 – 48 h", text: "Commande avant 15 h, livraison le lendemain." },
-              { icon: Wallet, title: "Offerte da", text: formatPrice(FREE_DELIVERY_THRESHOLD) + " d’achat." },
+              { icon: Wallet, title: "Offerta da", text: formatPrice(FREE_DELIVERY_THRESHOLD) + " d’achat." },
               { icon: ShieldCheck, title: "Transport soigné", text: "Bois couvert, arrimé et livré propre." },
               { icon: Phone, title: "Appel avant départ", text: "Nous calons le créneau avec vous." },
             ].map((item) => (
@@ -89,9 +89,9 @@ export default function DeliveryPage() {
 
             <div className="mt-5 overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
               <div className="hidden grid-cols-[1.2fr_0.8fr_0.8fr] gap-3 border-b border-sand bg-ivory/70 px-5 py-2.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-muted sm:grid">
-                <span>Ville</span>
+                <span>Città</span>
                 <span>Délai</span>
-                <span className="text-right">Frais</span>
+                <span className="text-right">Costi</span>
               </div>
               <ul className="divide-y divide-sand/70">
                 {DELIVERY_CITIES.map((city) => (
@@ -116,7 +116,7 @@ export default function DeliveryPage() {
               </ul>
               <div className="border-t border-sand bg-forest-50 px-5 py-3 text-[0.68rem] font-semibold text-forest-700">
                 <Check className="mr-1.5 inline size-3.5" />
-                Consegna offerte automatiquement au-delà de {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+                Consegna gratuita automatiquement au-delà de {formatPrice(FREE_DELIVERY_THRESHOLD)}.
               </div>
             </div>
 
@@ -261,7 +261,7 @@ export default function DeliveryPage() {
                 Votre bois vous attend.
               </h2>
               <p className="mt-1.5 max-w-lg text-[0.8rem] leading-relaxed text-ink-soft">
-                Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)}. Pagamento sicuro en
+                Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}. Pagamento sicuro en
                 ligne.
               </p>
             </div>

@@ -239,7 +239,7 @@ export async function updateOrderStatusAction(
   const allowed: OrderStatus[] = ["pending", "processing", "shipped", "delivered", "cancelled"];
 
   if (!Number.isInteger(orderId) || orderId <= 0 || !allowed.includes(nextStatus)) {
-    return { status: "error", message: "Statut ou commande invalide." };
+    return { status: "error", message: "Stato ou commande invalide." };
   }
 
   const connection = await getPool().getConnection();
@@ -294,7 +294,7 @@ export async function updateOrderStatusAction(
   revalidatePath("/admin/commandes");
   revalidatePath(`/admin/commandes/${orderId}`);
   revalidatePath("/suivi");
-  return { status: "success", message: "Statut mis à jour." };
+  return { status: "success", message: "Stato mis à jour." };
 }
 
 export async function markOrderPaidAction(formData: FormData): Promise<void> {

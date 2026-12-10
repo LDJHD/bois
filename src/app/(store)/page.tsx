@@ -27,41 +27,41 @@ import { formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Bois de chauffage premium livré en Europe",
+  title: "Legna da ardere premium consegnata in Europa",
   description:
     "Bûches séchées, granulés DINplus, charbon de bois et poêles sélectionnés avec soin. Consegna 24 – 48 h à Paris et dans toute l’Europe. Pagamento sicuro en ligne.",
 };
 
 const trustItems = [
-  { icon: Truck, title: "Consegna Europe", text: "Frais selon la destination" },
-  { icon: Leaf, title: "Legna secca contrôlé", text: "Moins de 18 % d’humidité" },
+  { icon: Truck, title: "Consegna Europe", text: "Costi selon la destination" },
+  { icon: Leaf, title: "Legna secca contrôlé", text: "Moins de 18 % di umidità" },
   { icon: ShieldCheck, title: "Pagamento sicuro", text: "Carte · PayPal · virement" },
-  { icon: Phone, title: "Conseil humain", text: "Lun – Sam · 8h à 19h" },
+  { icon: Phone, title: "Consulenza umana", text: "Lun – Sam · 8h à 19h" },
 ];
 
 const steps = [
   {
     number: "01",
-    title: "Choisissez votre feu",
+    title: "Scegli il tuo fuoco",
     text: "Bûches, granulés, charbon ou poêle : chaque produit est sélectionné pour sa qualité de combustion.",
   },
   {
     number: "02",
-    title: "Commandez en 2 minutes",
+    title: "Ordina in 2 minuti",
     text: "Ajoutez au panier, renseignez votre adresse et réglez en ligne de façon sécurisée.",
   },
   {
     number: "03",
-    title: "Recevez et allumez",
+    title: "Ricevi e accendi",
     text: "Nous livrons à Paris sous 24 – 48 h et en Europe en 3 à 5 giorni. Il ne reste qu’à craquer l’allumette.",
   },
 ];
 
 const stats = [
   { value: "500+", label: "foyers livrés" },
-  { value: "12 mois", label: "de séchage minimum" },
-  { value: "< 18 %", label: "d’humidité" },
-  { value: "4,9/5", label: "note moyenne" },
+  { value: "12 mois", label: "di stagionatura minima" },
+  { value: "< 18 %", label: "di umidità" },
+  { value: "4,9/5", label: "valutazione media" },
 ];
 
 export default async function HomePage() {
@@ -82,13 +82,13 @@ export default async function HomePage() {
           <div className="animate-fade-up">
             <p className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 px-3.5 py-1.5 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-brand-800 shadow-sm backdrop-blur">
               <Flame className="size-3.5 text-brand-600" />
-              Maison du feu · Europe
+              La casa del fuoco · Europe
             </p>
             <h1 className="mt-5 text-balance font-display text-[2.7rem] leading-[0.98] tracking-[-0.045em] text-ink sm:text-[3.6rem] lg:text-[4.35rem]">
-              La chaleur juste,
+              Il calore giusto,
               <br />
               <span className="relative inline-block italic text-brand-600">
-                un bois qui dure.
+                una legna che dura.
                 <svg
                   viewBox="0 0 300 12"
                   className="absolute -bottom-2 left-0 h-2 w-full text-brand-300"
@@ -100,9 +100,9 @@ export default async function HomePage() {
               </span>
             </h1>
             <p className="mt-6 max-w-lg text-[0.97rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">
-              Des bûches séchées lentement, des granulés certifiés et des équipements choisis pour
-              durer. Livrés à Paris et dans toute l’Europe, da {formatPrice(MIN_ORDER_TOTAL)} de
-              commande. Les frais de livraison sont calculés selon votre destination.
+              Legna essiccata lentamente, pellet certificati e attrezzature scelte per
+              durare. Consegnati in Italia e in tutta Europa, da {formatPrice(MIN_ORDER_TOTAL)} de
+              commande. Le spese di consegna sono calcolate in base alla destinazione.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -137,14 +137,14 @@ export default async function HomePage() {
                     ))}
                   </span>
                   <p className="mt-0.5 text-[0.68rem] font-semibold text-ink-soft">
-                    4,9/5 · 500+ foyers satisfaits
+                    4,9/5 · 500+ clienti soddisfatti
                   </p>
                 </div>
               </div>
               <span className="hidden h-8 w-px bg-sand sm:block" />
               <p className="flex items-center gap-2 text-[0.72rem] font-semibold text-ink-soft">
                 <BadgeCheck className="size-4 text-forest-500" />
-                Bois 100 % naturel, sans additif
+                Legna 100% naturale, senza additivi
               </p>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default async function HomePage() {
 
               <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
                 <span className="rounded-full bg-white/90 px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-ink shadow-sm backdrop-blur">
-                  Sélection de saison
+                  Selezione di stagione
                 </span>
                 <span className="flex items-center gap-1.5 rounded-full bg-forest-500 px-3 py-1.5 text-[0.62rem] font-bold text-white shadow-sm">
                   <span className="size-1.5 rounded-full bg-white/90" />
@@ -175,13 +175,13 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-700">
-                      Notre best-seller
+                      Il nostro bestseller
                     </p>
                     <p className="mt-1 font-display text-xl leading-tight text-ink sm:text-[1.4rem]">
                       {heroProduct?.name ?? "Chêne séché 12 mois"}
                     </p>
                     <p className="mt-1 text-[0.7rem] text-ink-muted">
-                      {heroProduct?.unit ?? "1 stère"} · prêt à brûler
+                      {heroProduct?.unit ?? "1 stère"} · pronta da ardere
                     </p>
                   </div>
                   <div className="text-right">
@@ -199,7 +199,7 @@ export default async function HomePage() {
                   href={heroProduct ? `/produit/${heroProduct.slug}` : "/boutique"}
                   className="mt-3.5 flex items-center justify-between rounded-xl bg-ink px-4 py-2.5 text-[0.78rem] font-bold text-white transition hover:bg-brand-600"
                 >
-                  Voir le produit
+                  Vedi il prodotto
                   <ArrowRight className="size-4" />
                 </Link>
               </div>
@@ -212,12 +212,12 @@ export default async function HomePage() {
               <p className="mt-2 text-[0.66rem] font-bold uppercase tracking-wide text-ink-muted">
                 Consegna Paris
               </p>
-              <p className="font-display text-lg leading-tight text-ink">Sous 24 – 48 h</p>
+              <p className="font-display text-lg leading-tight text-ink">In 24–48 h</p>
               <p className="mt-0.5 text-[0.62rem] text-ink-muted">Dès {formatPrice(parisFee)}</p>
             </div>
 
             <div className="absolute -right-2 bottom-[22%] hidden rounded-2xl border border-sand bg-white/95 px-4 py-3 shadow-xl backdrop-blur md:block lg:-right-6">
-              <p className="text-[0.62rem] font-bold uppercase tracking-wide text-ink-muted">Offerte da</p>
+              <p className="text-[0.62rem] font-bold uppercase tracking-wide text-ink-muted">Offerta da</p>
               <p className="font-display text-lg text-ink">{formatPrice(FREE_DELIVERY_THRESHOLD)}</p>
             </div>
           </div>
@@ -248,7 +248,7 @@ export default async function HomePage() {
       <section className="container-page pb-16 lg:pb-20">
         <SectionHeading
           eyebrow="Explorer par usage"
-          title="Choisissez votre feu."
+          title="Scegli il tuo fuoco."
           description="Cinq familles de produits, une même exigence : un combustible propre, sec et régulier."
           href="/boutique"
           hrefLabel="Tutto il catalogo"
@@ -351,7 +351,7 @@ export default async function HomePage() {
                 <span className="italic text-brand-300"> on s’occupe du reste.</span>
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-stone-300">
-                Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)} d’achat, partout en
+                Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)} d’achat, partout en
                 Europe. Un stock d’avance, c’est l’assurance de soirées sans mauvaise surprise.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -374,7 +374,7 @@ export default async function HomePage() {
 
             <div className="grid gap-3">
               {[
-                { icon: Leaf, title: "Un bois vraiment sec", text: "Contrôlé à moins de 18 % d’humidité avant chaque départ." },
+                { icon: Leaf, title: "Un bois vraiment sec", text: "Contrôlé à moins de 18 % di umidità avant chaque départ." },
                 { icon: CreditCard, title: "Payez en toute sécurité", text: "Carte bancaire, PayPal ou virement, avec confirmation immédiate." },
                 { icon: BadgeCheck, title: "Le prix juste, sans surprise", text: "Consegna calculée à la commande. Aucun frais caché." },
               ].map((item) => (
@@ -494,7 +494,7 @@ export default async function HomePage() {
         <SectionHeading
           eyebrow="Plus de 100 recensioni verificate"
           title="Des foyers, des histoires."
-          description="Clients de France, d’Allemagne, d’Autriche, de Suisse, du Royaume-Uni, du Canada et de Chine : plus de 100 témoignages, dans leur langue d’origine."
+          description="Clientes de France, d’Allemagne, d’Autriche, de Suisse, du Royaume-Uni, du Canada et de Chine : plus de 100 témoignages, dans leur langue d’origine."
           align="center"
         />
         <div className="mt-6 flex flex-wrap justify-center gap-1.5">
@@ -537,7 +537,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               Paris, Lyon, Marseille, Bordeaux, Bruxelles, Genève… et partout en Europe sur
-              rendez-vous. Consegna offerte da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+              rendez-vous. Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
             </p>
             <Link href="/livraison" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-700 transition hover:text-brand-800">
               Voir tous les tarifs et délais
