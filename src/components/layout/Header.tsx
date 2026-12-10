@@ -20,12 +20,12 @@ import { MIN_ORDER_TOTAL, NAV_LINKS, SITE } from "@/lib/constants";
 import { cn, formatPrice } from "@/lib/utils";
 
 const searchCategories = [
-  { value: "", label: "Tout le catalogue" },
+  { value: "", label: "Tutto il catalogo" },
   { value: "buches", label: "Bûches" },
   { value: "granules", label: "Granulés" },
   { value: "charbon", label: "Charbon" },
-  { value: "allume-feu", label: "Allume-feu" },
-  { value: "accessoires", label: "Accessoires" },
+  { value: "allume-feu", label: "Accendifuoco" },
+  { value: "accessoires", label: "Accessori" },
 ];
 
 function SearchForm({ mobile = false }: { mobile?: boolean }) {
@@ -59,7 +59,7 @@ function SearchForm({ mobile = false }: { mobile?: boolean }) {
       />
       <button
         type="submit"
-        aria-label="Rechercher"
+        aria-label="Cerca"
         className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white transition hover:bg-brand-600"
       >
         <Search className="size-4" />
@@ -88,14 +88,14 @@ export function Header() {
           <p className="flex items-center gap-2 truncate">
             <Truck className="size-3.5 shrink-0 text-brand-400" />
             <span className="truncate">
-              Livraison en Europe · frais selon la destination · commande dès {formatPrice(MIN_ORDER_TOTAL)}
+              Consegna in Europa · spese in base alla destinazione · commande dès {formatPrice(MIN_ORDER_TOTAL)}
             </span>
           </p>
           <div className="hidden items-center gap-4 sm:flex">
             <LanguageSwitcher tone="dark" />
             <span className="h-4 w-px bg-white/15" />
             <Link href="/suivi" className="transition hover:text-white">
-              Suivre ma commande
+              Traccia il mio ordine
             </Link>
             <a href={`tel:${SITE.phoneHref}`} className="flex items-center gap-1.5 transition hover:text-white" translate="no">
               <Phone className="size-3.5 text-brand-400" />
@@ -155,10 +155,10 @@ export function Header() {
                 </span>
                 <span className="hidden text-left sm:block">
                   <span className="block text-[0.6rem] font-semibold uppercase tracking-wider text-ink-muted">
-                    Mon panier
+                    Il mio carrello
                   </span>
                   <span className="block text-[0.78rem] font-bold text-ink">
-                    {hydrated && count > 0 ? formatPrice(subtotal) : "Vide"}
+                    {hydrated && count > 0 ? formatPrice(subtotal) : "Vuoto"}
                   </span>
                 </span>
               </Link>
@@ -202,7 +202,7 @@ Livraison Europe · frais selon destination
           <button
             type="button"
             className="absolute inset-0 animate-fade-in bg-ink/55 backdrop-blur-sm"
-            aria-label="Fermer le menu"
+            aria-label="Chiudi le menu"
             onClick={() => setOpen(false)}
           />
           <aside className="animate-slide-in-left absolute inset-y-0 left-0 flex w-[89%] max-w-sm flex-col bg-ivory shadow-2xl">
@@ -212,7 +212,7 @@ Livraison Europe · frais selon destination
                 type="button"
                 onClick={() => setOpen(false)}
                 className="grid size-9 place-items-center rounded-full border border-sand bg-white text-ink"
-                aria-label="Fermer"
+                aria-label="Chiudi"
               >
                 <X className="size-4.5" />
               </button>
@@ -253,7 +253,7 @@ Livraison Europe · frais selon destination
                   className="flex items-center gap-3 rounded-xl border border-sand bg-white px-4 py-3 text-sm font-semibold"
                 >
                   <Truck className="size-4 text-brand-600" />
-                  Suivre ma commande
+                  Traccia il mio ordine
                 </Link>
                 <Link
                   href="/admin"

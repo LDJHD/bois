@@ -137,6 +137,10 @@ function detectIntent(raw: string): Intent {
   if (
     hasAny(text, [
       "paiement",
+      "pagamento",
+      "pagare",
+      "carta",
+      "bonifico",
       "payer",
       "carte",
       "virement",
@@ -162,6 +166,10 @@ function detectIntent(raw: string): Intent {
   if (
     hasAny(text, [
       "livraison",
+      "consegna",
+      "spedizione",
+      "consegnare",
+      "tempi di consegna",
       "livrer",
       "délai",
       "delai",
@@ -184,6 +192,9 @@ function detectIntent(raw: string): Intent {
   if (
     hasAny(text, [
       "minimum",
+      "minimo",
+      "ordine minimo",
+      "minimo ordine",
       `${MIN_ORDER_TOTAL}`,
       "commande minimum",
       "montant minimum",
@@ -199,6 +210,11 @@ function detectIntent(raw: string): Intent {
   if (
     hasAny(text, [
       "suivi",
+      "traccia",
+      "tracciare",
+      "riferimento",
+      "seguire",
+      "tracciamento",
       "suivre",
       "référence",
       "reference",
@@ -216,6 +232,10 @@ function detectIntent(raw: string): Intent {
   if (
     hasAny(text, [
       "retour",
+      "reso",
+      "rimborso",
+      "annullare",
+      "restituzione",
       "remboursement",
       "annuler",
       "return",
@@ -258,6 +278,9 @@ function detectIntent(raw: string): Intent {
   if (
     hasAny(text, [
       "contact",
+      "contatto",
+      "telefono",
+      "contattarvi",
       "téléphone",
       "telephone",
       "horaire",
@@ -274,10 +297,15 @@ function detectIntent(raw: string): Intent {
   ) {
     return "contact";
   }
-  if (hasAny(text, ["merci", "thanks", "thank you", "danke", "谢谢", "感谢"])) {
+  if (hasAny(text, ["merci",
+      "grazie",
+      "grazie mille", "thanks", "thank you", "danke", "谢谢", "感谢"])) {
     return "thanks";
   }
-  if (hasAny(text, ["bonjour", "salut", "hello", "hi", "hallo", "guten tag", "你好", "您好"])) {
+  if (hasAny(text, ["bonjour",
+      "ciao",
+      "buongiorno",
+      "salve", "salut", "hello", "hi", "hallo", "guten tag", "你好", "您好"])) {
     return "greeting";
   }
   return "fallback";

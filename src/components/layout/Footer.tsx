@@ -14,17 +14,17 @@ import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { MIN_ORDER_TOTAL, SITE } from "@/lib/constants";
 
 const shopLinks = [
-  { href: "/boutique", label: "Tout le catalogue" },
+  { href: "/boutique", label: "Tutto il catalogo" },
   { href: "/boutique?categorie=buches", label: "Bûches de bois" },
   { href: "/boutique?categorie=granules", label: "Granulés & pellets" },
-  { href: "/boutique?categorie=charbon", label: "Charbon de bois" },
-  { href: "/boutique?categorie=allume-feu", label: "Allume-feu" },
+  { href: "/boutique?categorie=charbon", label: "Carbone di legna" },
+  { href: "/boutique?categorie=allume-feu", label: "Accendifuoco" },
   { href: "/boutique?categorie=accessoires", label: "Poêles & accessoires" },
 ];
 
 const houseLinks = [
   { href: "/a-propos", label: "Notre maison" },
-  { href: "/livraison", label: "Livraison & retours" },
+  { href: "/livraison", label: "Consegna e resi" },
   { href: "/faq", label: "Questions fréquentes" },
   { href: "/contact", label: "Nous contacter" },
   { href: "/suivi", label: "Suivre une commande" },

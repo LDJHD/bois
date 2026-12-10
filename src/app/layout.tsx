@@ -52,8 +52,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" data-scroll-behavior="smooth" className={`${manrope.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+    <html lang="it" data-scroll-behavior="smooth" suppressHydrationWarning className={`${manrope.variable} ${fraunces.variable}`}>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
