@@ -347,8 +347,8 @@ export function CheckoutForm() {
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-            <div>
+          <div className="mt-4 grid min-w-0 gap-3.5 sm:grid-cols-2">
+            <div className="min-w-0">
               <label htmlFor="name" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
                 Nome completo <span className="text-brand-600">*</span>
               </label>
@@ -358,12 +358,12 @@ export function CheckoutForm() {
                 autoComplete="name"
                 value={form.name}
                 onChange={(event) => update("name", event.target.value)}
-                placeholder="Camille Laurent"
+                placeholder="Mario Rossi"
                 className="field"
               />
               {errors.name ? <p className="mt-1 text-[0.65rem] text-rose-600">{errors.name}</p> : null}
             </div>
-            <div>
+            <div className="min-w-0">
               <label htmlFor="phone" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
                 Telefono / WhatsApp <span className="text-brand-600">*</span>
               </label>
@@ -374,12 +374,12 @@ export function CheckoutForm() {
                 autoComplete="tel"
                 value={form.phone}
                 onChange={(event) => update("phone", event.target.value)}
-                placeholder="+33 6 12 34 56 78"
+                placeholder="+39 333 123 4567"
                 className="field"
               />
               {errors.phone ? <p className="mt-1 text-[0.65rem] text-rose-600">{errors.phone}</p> : null}
             </div>
-            <div className="sm:col-span-2">
+            <div className="min-w-0 sm:col-span-2">
               <label htmlFor="email" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
                 E-mail <span className="text-brand-600">*</span>{" "}
                 <span className="font-normal text-ink-muted">(conferma, fattura e procedura di pagamento)</span>

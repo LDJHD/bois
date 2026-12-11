@@ -47,8 +47,8 @@ export function Logo({ light = false, className }: { light?: boolean; className?
       className={cn("group inline-flex items-center gap-2.5", className)}
       aria-label={n.aria}
     >
-      <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-ink shadow-[0_8px_24px_-10px_rgba(234,88,12,0.9)] transition-transform duration-300 group-hover:-rotate-3">
-        <svg viewBox="0 0 40 40" className="size-8" aria-hidden="true">
+      <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-ink shadow-[0_8px_24px_-10px_rgba(234,88,12,0.9)] transition-transform duration-300 group-hover:-rotate-3 sm:size-11 sm:rounded-[14px]">
+        <svg viewBox="0 0 40 40" className="size-7 sm:size-8" aria-hidden="true">
           <defs>
             <linearGradient id="logo-flame-gradient" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#fb923c" />
@@ -68,7 +68,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[1.38rem] font-semibold tracking-[-0.035em]",
+            "font-display text-[1rem] font-semibold tracking-[-0.035em] sm:text-[1.38rem]",
             light ? "text-white" : "text-ink",
           )}
         >
@@ -76,7 +76,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
         </span>
         <span
           className={cn(
-            "mt-1 text-[0.54rem] font-bold uppercase tracking-[0.28em]",
+            "mt-1 hidden text-[0.54rem] font-bold uppercase tracking-[0.28em] sm:block",
             light ? "text-stone-400" : "text-ink-muted",
           )}
         >

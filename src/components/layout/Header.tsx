@@ -109,7 +109,7 @@ export function Header({ contactPhone = SITE.phone, contactPhoneHref = SITE.phon
 
       <div className="sticky top-0 z-50 border-b border-sand/80 bg-ivory/95 backdrop-blur-md">
         <div className="container-page">
-          <div className="flex h-[4.3rem] items-center gap-3 sm:h-20 sm:gap-5">
+          <div className="flex h-[4.3rem] items-center gap-2 sm:h-20 sm:gap-5">
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -125,8 +125,8 @@ export function Header({ contactPhone = SITE.phone, contactPhoneHref = SITE.phon
               <SearchForm />
             </div>
 
-            <div className="ml-auto flex items-center gap-1.5 sm:gap-2.5">
-              <LanguageSwitcher className="sm:hidden" />
+            <div className="ml-auto flex min-w-0 shrink items-center gap-1 sm:gap-2.5">
+              <LanguageSwitcher className="shrink-0 sm:hidden [&>button]:!px-2 [&>button]:!py-1" />
               <Link
                 href="/admin"
                 className="hidden size-10 place-items-center rounded-full text-ink-soft transition hover:bg-white hover:text-ink md:grid"
@@ -144,7 +144,7 @@ export function Header({ contactPhone = SITE.phone, contactPhoneHref = SITE.phon
               </a>
               <Link
                 href="/panier"
-                className="group flex items-center gap-2 rounded-full border border-sand bg-white py-1.5 pl-2 pr-3 transition hover:border-brand-300 hover:shadow-sm"
+                className="group flex shrink-0 items-center gap-2 rounded-full border border-sand bg-white p-1 transition hover:border-brand-300 hover:shadow-sm sm:py-1.5 sm:pl-2 sm:pr-3"
                 aria-label="Vedi il carrello"
               >
                 <span className="relative grid size-8 place-items-center rounded-full bg-ink text-white transition group-hover:bg-brand-600">

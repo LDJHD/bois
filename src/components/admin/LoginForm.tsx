@@ -32,8 +32,7 @@ export function LoginForm() {
             type="email"
             required
             autoComplete="email"
-            defaultValue="admin@bois-et-flamme.com"
-            placeholder="admin@bois-et-flamme.com"
+            placeholder="nome@esempio.com"
             className="field !pl-10"
           />
         </div>
@@ -74,15 +73,6 @@ export function LoginForm() {
         <span className="inline-flex items-center">{pending ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}</span>
         <span>{pending ? "Accesso..." : "Accedi alla dashboard"}</span>
       </button>
-
-      <div className="rounded-xl border border-sand bg-ivory p-3 text-[0.66rem] leading-relaxed text-ink-muted">
-        <p className="font-bold uppercase tracking-[0.1em] text-ink-soft">Account di dimostrazione</p>
-        <p className="mt-1">
-          E-mail: <span className="font-semibold text-ink">admin@bois-et-flamme.com</span>
-          <br />
-          Password: <span className="font-semibold text-ink">Admin@2026!</span>
-        </p>
-      </div>
 
       <Link href="/" className="flex items-center justify-center gap-1 text-[0.7rem] font-semibold text-ink-muted transition hover:text-brand-700">
         ← Torna al negozio

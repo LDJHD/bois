@@ -12,9 +12,9 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   return (
     <CartProvider>
       <SiteTranslator />
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col overflow-x-clip">
         <Header contactPhone={site.phone} contactPhoneHref={site.phoneHref} contactEmail={site.email} />
-        <main className="flex-1">{children}</main>
+        <main className="min-w-0 flex-1 overflow-x-clip">{children}</main>
         <Footer contactPhone={site.phone} contactPhoneHref={site.phoneHref} contactEmail={site.email} whatsapp={site.whatsapp} address={site.address} />
         <a
           href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
