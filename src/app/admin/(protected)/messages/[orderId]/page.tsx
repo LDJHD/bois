@@ -28,13 +28,13 @@ export const dynamic = "force-dynamic";
 type Params = { orderId: string };
 
 export const metadata: Metadata = {
-  title: "Conversation client",
+  title: "Conversazione cliente",
 };
 
 function messageTime(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
     month: "short",
     hour: "2-digit",
@@ -64,10 +64,10 @@ export default async function AdminConversationPage({ params }: { params: Promis
             className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-ink-muted transition hover:text-brand-700"
           >
             <ArrowLeft className="size-3.5" />
-            Indietro à la messagerie
+            Torna alla messaggistica
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Conversation</p>
+            <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Conversazione</p>
             <span className={`inline-flex rounded-full px-2 py-0.5 text-[0.58rem] font-bold ring-1 ${ORDER_STATUS[order.status].badge}`}>
               {ORDER_STATUS[order.status].label}
             </span>
@@ -77,7 +77,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
             {order.payment_issue ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[0.58rem] font-bold text-rose-700 ring-1 ring-rose-200">
                 <AlertCircle className="size-2.5" />
-                Paiement à finaliser
+                Pagamento da completare
               </span>
             ) : null}
           </div>
@@ -85,12 +85,12 @@ export default async function AdminConversationPage({ params }: { params: Promis
             {order.customer_name}
           </h2>
           <p className="mt-1.5 text-sm text-ink-soft">
-            Commande {order.reference} · {order.city} · {formatPrice(order.total)}
+            Ordine {order.reference} · {order.city} · {formatPrice(order.total)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href={`mailto:${order.email || SITE.email}?subject=${encodeURIComponent(`Commande ${order.reference}`)}`}
+            href={`mailto:${order.email || SITE.email}?subject=${encodeURIComponent(`Ordine ${order.reference}`)}`}
             className="inline-flex items-center gap-1.5 rounded-full border border-sand bg-white px-3 py-2 text-[0.68rem] font-semibold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
           >
             <Mail className="size-3.5" />
@@ -101,13 +101,13 @@ export default async function AdminConversationPage({ params }: { params: Promis
             className="inline-flex items-center gap-1.5 rounded-full border border-sand bg-white px-3 py-2 text-[0.68rem] font-semibold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
           >
             <Phone className="size-3.5" />
-            Appeler
+            Chiama
           </a>
           <Link
             href={`/admin/commandes/${order.id}`}
             className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-2 text-[0.68rem] font-semibold text-white transition hover:bg-brand-600"
           >
-            Voir la commande
+            Vedi ordine
             <ArrowRight className="size-3.5" />
           </Link>
         </div>
@@ -122,26 +122,26 @@ export default async function AdminConversationPage({ params }: { params: Promis
                   <MessageSquareText className="size-4" />
                 </span>
                 <div>
-                  <p className="text-[0.8rem] font-bold text-ink">Fil de la conversation</p>
+                  <p className="text-[0.8rem] font-bold text-ink">Conversazione</p>
                   <p className="text-[0.6rem] text-ink-muted">
-                    {messages.length} message{messages.length > 1 ? "s" : ""}
-                    {unread > 0 ? ` · ${unread} non lu${unread > 1 ? "s" : ""} avant ouverture` : " · à jour"}
+                    {messages.length} messaggi{messages.length === 1 ? "o" : ""}
+                    {unread > 0 ? ` · ${unread} non lett${unread === 1 ? "o" : "i"} prima dell'apertura` : " · aggiornato"}
                   </p>
                 </div>
               </div>
               <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[0.56rem] font-bold text-forest-700 ring-1 ring-sand">
                 <ShieldCheck className="size-3" />
-                Sécurisé
+                Sicuro
               </span>
             </div>
 
             <div className="max-h-[32rem] space-y-3 overflow-y-auto p-4 sm:p-5">
               {messages.length === 0 ? (
                 <div className="py-12 text-center">
-                  <p className="text-[0.82rem] font-bold text-ink">Aucun message pour l’instant.</p>
+                  <p className="text-[0.82rem] font-bold text-ink">Nessun messaggio per il momento.</p>
                   <p className="mx-auto mt-1 max-w-sm text-[0.7rem] leading-relaxed text-ink-muted">
-                    Écrivez au client ci-dessous. Votre réponse sera visible dans sa messagerie et envoyée
-                    par e-mail.
+                    Scrivi al cliente qui sotto. La tua risposta sarà visibile nella sua messaggistica e inviata
+                    via e-mail.
                   </p>
                 </div>
               ) : null}
@@ -155,7 +155,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
                     >
                       <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />
                       <div>
-                        <p className="font-bold">{message.author_name || "Système"}</p>
+                        <p className="font-bold">{message.author_name || "Sistema"}</p>
                         <p className="mt-1 whitespace-pre-line">{message.body}</p>
                         <p className="mt-1.5 text-[0.56rem] text-amber-700/80">{messageTime(message.created_at)}</p>
                       </div>
@@ -208,16 +208,16 @@ export default async function AdminConversationPage({ params }: { params: Promis
             <section className="rounded-2xl border border-rose-200 bg-rose-50 p-4">
               <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-rose-800">
                 <AlertCircle className="size-3.5" />
-                Paiement à finaliser
+                Pagamento da completare
               </p>
               <p className="mt-1.5 text-[0.7rem] leading-relaxed text-rose-900">
-                Le serveur de paiement n’a pas répondu pour cette commande. Le client a été informé et
-                invité à utiliser la messagerie. Expliquez-lui la procédure sécurisée, puis marquez la
-                commande comme payée une fois le règlement reçu.
+                Il server di pagamento non ha risposto per questo ordine. Il cliente è stato informato e
+                invitato a usare la messaggistica. Spiegagli la procedura sicura, poi segna l&apos;ordine
+                come pagato una volta ricevuto il pagamento.
               </p>
               {order.payment_issue_at ? (
                 <p className="mt-2 text-[0.6rem] text-rose-700/80">
-                  Signalé le {formatDateTime(order.payment_issue_at)}
+                  Segnalato il {formatDateTime(order.payment_issue_at)}
                 </p>
               ) : null}
             </section>
@@ -226,7 +226,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
           <section className="rounded-2xl border border-sand bg-white p-4 shadow-card">
             <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
               <ReceiptText className="size-4 text-brand-600" />
-              Commande
+              Ordine
             </h3>
             <div className="mt-3 space-y-2 text-[0.68rem]">
               <div className="flex items-center justify-between gap-2">
@@ -235,7 +235,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-ink-muted">Articoli</span>
-                <span className="font-semibold text-ink">{order.items.length} ligne{order.items.length > 1 ? "s" : ""}</span>
+                <span className="font-semibold text-ink">{order.items.length} riga{order.items.length === 1 ? "" : "he"}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-ink-muted">Subtotale</span>
@@ -244,7 +244,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
               <div className="flex items-center justify-between gap-2">
                 <span className="text-ink-muted">Consegna</span>
                 <span className="font-semibold text-ink">
-                  {order.delivery_fee === 0 ? "Offerte" : formatPrice(order.delivery_fee)}
+                  {order.delivery_fee === 0 ? "Offerta" : formatPrice(order.delivery_fee)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-sand pt-2">
@@ -259,7 +259,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
                 {PAYMENT_METHOD_LABELS[order.payment_method]}
                 <br />
                 <span className="text-[0.6rem] text-ink-muted">
-                  Stato : {PAYMENT_STATUS[order.payment_status].label}
+                  Stato: {PAYMENT_STATUS[order.payment_status].label}
                   {order.payment_ref ? ` · ${order.payment_ref}` : ""}
                 </span>
               </span>
@@ -273,7 +273,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-forest-500 px-3 py-2 text-[0.65rem] font-bold text-white transition hover:bg-forest-700"
                 >
                   <Banknote className="size-3.5" />
-                  Marquer comme payée
+                  Segna come pagato
                 </button>
               </form>
             ) : null}
@@ -282,7 +282,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
           <section className="rounded-2xl border border-sand bg-white p-4 shadow-card">
             <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
               <MapPin className="size-4 text-brand-600" />
-              Coordonnées
+              Contatti
             </h3>
             <div className="mt-2.5 space-y-1.5 text-[0.68rem] text-ink-soft">
               <p className="font-bold text-ink">{order.customer_name}</p>
@@ -299,7 +299,7 @@ export default async function AdminConversationPage({ params }: { params: Promis
                 {order.phone}
               </a>
             </div>
-            <p className="mt-2.5 text-[0.6rem] text-ink-muted">Commande passée le {formatDateTime(order.created_at)}</p>
+            <p className="mt-2.5 text-[0.6rem] text-ink-muted">Ordine effettuato il {formatDateTime(order.created_at)}</p>
           </section>
         </aside>
       </div>

@@ -18,57 +18,57 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Domande frequenti",
   description:
-    "Toutes les réponses sur la commande, le paiement en ligne, la livraison, le séchage du bois et les retours chez Bois & Flamme en Europe.",
+    "Tutte le risposte su ordine, pagamento online, consegna, stagionatura della legna e resi da Legna & Fiamma in Europa.",
 };
 
 const groups = [
   {
     id: "commande",
     icon: PackageCheck,
-    title: "Commander",
+    title: "Ordinare",
     items: [
       {
-        q: "Faut-il créer un compte pour commander ?",
-        a: "Non. Choisissez vos produits, renseignez vos coordonnées et validez. Votre référence de commande suffit ensuite pour suivre la livraison depuis la page Suivi. Aucun mot de passe à retenir.",
+        q: "Serve creare un account per ordinare?",
+        a: "No. Scegli i prodotti, inserisci i tuoi dati e conferma. Il riferimento dell'ordine è sufficiente per seguire la consegna dalla pagina Tracciamento. Nessuna password da ricordare.",
       },
       {
-        q: "Comment suivre ma commande ?",
-        a: "Rendez-vous sur la page « Traccia il mio ordine » et saisissez la référence commençant par BF- reçue à la confirmation. Vous verrez le statut, le paiement et les articles. Vous pouvez aussi nous écrire sur WhatsApp avec votre numéro de téléphone.",
+        q: "Come posso seguire il mio ordine?",
+        a: "Vai alla pagina « Traccia il mio ordine » e inserisci il riferimento che inizia con BF-, ricevuto alla conferma. Vedrai lo stato, il pagamento e gli articoli. Puoi anche scriverci su WhatsApp indicando il tuo numero di telefono.",
       },
       {
-        q: "Puis-je modifier ou annuler ma commande ?",
-        a: "Oui, tant que la commande n’est pas en cours de livraison. Contattoez-nous au plus vite par téléphone ou WhatsApp en indiquant votre référence. Si la commande est déjà payée, nous procédons à un remboursement ou à un avoir selon votre choix.",
+        q: "Posso modificare o annullare il mio ordine?",
+        a: "Sì, finché l'ordine non è in consegna. Contattaci al più presto per telefono o WhatsApp indicando il riferimento. Se l'ordine è già pagato, procediamo con un rimborso o un credito secondo la tua scelta.",
       },
       {
-        q: "Puis-je commander sans être dans une grande ville ?",
-        a: "Oui. Nous livrons en France, Belgique, Suisse et dans toute l’Europe. Choisissez votre ville à l’étape livraison : le tarif et le délai s’affichent automatiquement. Pour les zones très éloignées, nous vous appelons pour organiser le transport.",
+        q: "Posso ordinare anche se non vivo in una grande città?",
+        a: "Sì. Consegniamo in Italia, Francia, Belgio, Svizzera e in tutta Europa. Scegli la tua città nella fase di consegna: tariffa e tempi si aggiornano automaticamente. Per zone molto lontane ti chiamiamo per organizzare il trasporto.",
       },
     ],
   },
   {
     id: "paiement",
     icon: CreditCard,
-    title: "Paiement",
+    title: "Pagamento",
     items: [
       {
-        q: "Quels moyens de paiement acceptez-vous ?",
-        a: "Carte bancaire (Visa/Mastercard), PayPal ou virement bancaire. Le paiement en ligne est vérifié côté serveur avant validation de la commande.",
+        q: "Quali metodi di pagamento accettate?",
+        a: "Carta di credito (Visa/Mastercard), PayPal o bonifico bancario. Il pagamento online viene verificato lato server prima della conferma dell'ordine.",
       },
       {
-        q: "Le paiement en ligne est-il sécurisé ?",
-        a: "Oui. Vous passez par un module sécurisé de paiement en ligne : nous ne voyons jamais vos identifiants bancaires. Après le paiement, notre serveur vérifie directement la transaction et compare le montant au total de la commande.",
+        q: "Il pagamento online è sicuro?",
+        a: "Sì. Passi da un modulo di pagamento sicuro: non vediamo mai le tue credenziali bancarie. Dopo il pagamento il nostro server verifica direttamente la transazione e confronta l'importo con il totale dell'ordine.",
       },
       {
-        q: "Que se passe-t-il si le paiement échoue ?",
-        a: "Il tuo ordine reste enregistrée en attente, sans débit. Vous pouvez réessayer depuis la page de confirmation ou la page de suivi. Le stock est réservé le temps de finaliser le paiement ; passé un délai raisonnable, nous pouvons libérer la réservation.",
+        q: "Cosa succede se il pagamento non va a buon fine?",
+        a: "Il tuo ordine resta registrato in attesa, senza addebito. Puoi riprovare dalla pagina di conferma o dal tracciamento. Le scorte restano riservate per il tempo necessario a completare il pagamento; dopo un periodo ragionevole possiamo liberare la prenotazione.",
       },
       {
-        q: "Le site est-il en mode démonstration ?",
-        a: "La version de démonstration utilise un paiement simulé : aucun débit réel n’est effectué. Le passage en production se fait en configurant les clés de la passerelle de paiement et le mode « live » dans les variables d’environnement.",
+        q: "Il sito è in modalità demo?",
+        a: "La versione demo utilizza un pagamento simulato: non viene effettuato alcun addebito reale. Il passaggio in produzione avviene configurando le chiavi del gateway di pagamento e la modalità « live » nelle variabili d'ambiente.",
       },
       {
-        q: "Quand ma commande est-elle confirmée ?",
-        a: "Il tuo ordine est confirmée da que le paiement en ligne est validé. Vous recevez une référence de commande et pouvez suivre son avancement depuis la page de suivi.",
+        q: "Quando viene confermato il mio ordine?",
+        a: "Il tuo ordine è confermato quando il pagamento online viene validato. Ricevi un riferimento e puoi seguirne l'avanzamento dalla pagina di tracciamento.",
       },
     ],
   },
@@ -78,70 +78,70 @@ const groups = [
     title: "Consegna",
     items: [
       {
-        q: "Quels sont les délais de livraison ?",
-        a: "Paris est livré sous 24 – 48 h ouvrées. Lyon, Marseille, Bordeaux et Lille sous 48 – 72 h. Bruxelles sous 2 – 4 giorni, Genève sous 3 – 5 giorni selon le réseau de transport. Pour toute autre ville européenne, comptez 3 à 5 giorni lavorativi selon le transport.",
+        q: "Quali sono i tempi di consegna?",
+        a: "Parigi viene consegnata in 24–48 ore lavorative. Lione, Marsiglia, Bordeaux e Lille in 48–72 ore. Bruxelles in 2–4 giorni, Ginevra in 3–5 giorni secondo la rete di trasporto. Per le altre città europee calcola 3–5 giorni lavorativi.",
       },
       {
-        q: "La livraison est-elle offerte ?",
-        a: "Oui, da 490 € d’achat, la livraison est offerte dans les villes desservies. En dessous, le tarif dépend de la ville et s’affiche clairement avant le paiement, sans frais caché.",
+        q: "La consegna è gratuita?",
+        a: "Sì, a partire da 490 € di acquisto la consegna è gratuita nelle città servite. Sotto questa soglia la tariffa dipende dalla città ed è sempre mostrata chiaramente prima del pagamento, senza costi nascosti.",
       },
       {
-        q: "Qui livre et comment se passe la réception ?",
-        a: "Nos livreurs passent chez vous après un appel de confirmation. Vérifiez l’état des emballages et le nombre de colis avec le livreur. Pour les palettes, prévoyez un accès véhicule et un emplacement de stockage abrité.",
+        q: "Chi consegna e come avviene la ricezione?",
+        a: "I nostri corrieri passano dopo una chiamata di conferma. Verifica lo stato degli imballaggi e il numero dei colli insieme al corriere. Per i pallet prevedi un accesso per il veicolo e uno spazio di stoccaggio al riparo.",
       },
       {
-        q: "Et si je suis absent au moment de la livraison ?",
-        a: "Le livreur vous appelle avant de se présenter. Si vous êtes absent, nous convenons d’un nouveau créneau, généralement le jour ouvré suivant. Des frais de représentation peuvent s’appliquer pour les livraisons hors de notre zone habituelle.",
+        q: "E se sono assente al momento della consegna?",
+        a: "Il corriere ti chiama prima di presentarsi. Se sei assente concordiamo un nuovo appuntamento, di solito il giorno lavorativo successivo. Per consegne fuori dalla nostra zona abituale possono applicarsi costi di secondo passaggio.",
       },
     ],
   },
   {
     id: "produits",
     icon: Flame,
-    title: "Prodotti & bois",
+    title: "Prodotti e legna",
     items: [
       {
-        q: "Pourquoi l’humidité du bois est-elle si importante ?",
-        a: "Un bois humide brûle mal : il chauffe moins, fume davantage et encrasse le conduit. Nos bois sont séchés au moins 12 mois à l’air libre et contrôlés sous 18 % di umidità avant chaque départ.",
+        q: "Perché l'umidità della legna è così importante?",
+        a: "La legna umida brucia male: scalda meno, fuma di più e sporca la canna fumaria. Le nostre legne sono stagionate almeno 12 mesi all'aria aperta e controllate sotto il 18% di umidità prima di ogni partenza.",
       },
       {
-        q: "Quelle quantité de bois prévoir ?",
-        a: "Pour un usage occasionnel (week-end, soirées), comptez 1 à 2 stères par saison. Pour un chauffage régulier au poêle, 3 à 5 stères. Dites-nous la surface et l’usage : nous affinons ensemble.",
+        q: "Quanta legna devo prevedere?",
+        a: "Per un uso occasionale (weekend, serate) calcola 1–2 steri a stagione. Per un riscaldamento regolare a stufa, 3–5 steri. Dicci la superficie e l'uso: affiniamo insieme la quantità.",
       },
       {
-        q: "Quelle différence entre bûches, granulés et charbon ?",
-        a: "Les bûches conviennent aux cheminées et poêles à bois. Les granulés offrent un rendement élevé et une combustion très propre sur poêle dédié. Le charbon reste idéal pour le barbecue et certains usages traditionnels. Chaque fiche produit détaille les usages.",
+        q: "Qual è la differenza tra ceppi, pellet e carbone?",
+        a: "I ceppi sono ideali per caminetti e stufe a legna. Il pellet offre alto rendimento e combustione molto pulita su stufe dedicate. Il carbone resta perfetto per il barbecue e alcuni usi tradizionali. Ogni scheda prodotto dettaglia gli utilizzi.",
       },
       {
-        q: "Le bois est-il traité ou additionné ?",
-        a: "Non. Nos bûches sont 100 % naturelles, sans additif ni liant. Les granulés sont certifiés et fabriqués à partir de sciure non traitée. Nous privilégions des essences issues de scieries et de forêts gérées.",
+        q: "La legna è trattata o additivata?",
+        a: "No. I nostri ceppi sono 100% naturali, senza additivi né leganti. Il pellet è certificato e prodotto con segatura non trattata. Privilegiamo essenze provenienti da segherie e foreste gestite.",
       },
       {
-        q: "Comment stocker mon bois chez moi ?",
-        a: "Gardez-le à l’abri de la pluie mais ventilé, surélevé de quelques centimètres du sol. Ne le stockez pas contre un mur humide. Les palettes sont conçues pour rester stables et propres.",
+        q: "Come conservo la legna a casa?",
+        a: "Tienila al riparo dalla pioggia ma ventilata, sollevata di qualche centimetro da terra. Non appoggiarla a un muro umido. I pallet sono progettati per restare stabili e puliti.",
       },
     ],
   },
   {
     id: "apres-vente",
     icon: ShieldCheck,
-    title: "Après-vente",
+    title: "Assistenza post-vendita",
     items: [
       {
-        q: "Que faire si un produit ne correspond pas ?",
-        a: "Contattoez-nous dans les 48 h après réception avec des photos et votre référence. Si l’erreur vient de nous, nous organisons un échange ou un remboursement sans frais. Le bois ne peut pas être retourné s’il a été stocké dehors ou partiellement utilisé.",
+        q: "Cosa fare se un prodotto non corrisponde?",
+        a: "Contattaci entro 48 ore dalla ricezione con foto e riferimento dell'ordine. Se l'errore è nostro, organizziamo un cambio o un rimborso senza costi. La legna non può essere resa se è stata conservata all'esterno o parzialmente utilizzata.",
       },
       {
-        q: "Proposez-vous des devis pour les professionnels ?",
-        a: "Oui : restaurants, hôtels, résidences, collectivités. Nous établissons des devis pour des volumes réguliers, avec livraisons planifiées et facturation. Scrivici via le formulaire en choisissant « Devis professionnel / gros volume ».",
+        q: "Fate preventivi per professionisti?",
+        a: "Sì: ristoranti, hotel, residenze, enti pubblici. Prepariamo preventivi per volumi regolari, con consegne pianificate e fatturazione. Scrivici dal modulo scegliendo « Preventivo professionale / grandi volumi ».",
       },
       {
-        q: "Comment obtenir une facture ?",
-        a: "Indiquez votre e-mail au moment de la commande : la facture vous est envoyée après paiement. Pour une facture au nom d’une entreprise avec RCCM/IFU, précisez-le dans les notes ou contactez-nous.",
+        q: "Come posso ottenere una fattura?",
+        a: "Indica la tua e-mail al momento dell'ordine: la fattura viene inviata dopo il pagamento. Per una fattura intestata a un'azienda con partita IVA, specificalo nelle note o contattaci.",
       },
       {
-        q: "Puis-je visiter l’atelier avant d’acheter ?",
-        a: "Oui, sur rendez-vous à Paris ou dans notre atelier. Vous pourrez voir les essences disponibles, vérifier le calibre et poser toutes vos questions. Chiamaci la veille pour être sûr qu’un conseiller soit disponible.",
+        q: "Posso visitare il magazzino prima di acquistare?",
+        a: "Sì, su appuntamento a Parigi o nel nostro magazzino. Potrai vedere le essenze disponibili, verificare il calibro e porre tutte le tue domande. Chiamaci il giorno prima per assicurarti la disponibilità di un consulente.",
       },
     ],
   },
@@ -178,24 +178,24 @@ export default function FaqPage() {
         <div className="grain pointer-events-none absolute inset-0 opacity-40" />
         <div className="container-page relative py-9 lg:py-14">
           <div className="max-w-3xl">
-            <p className="eyebrow">On vous répond</p>
+            <p className="eyebrow">Ti rispondiamo</p>
             <h1 className="mt-3 text-balance font-display text-[2.6rem] leading-[0.98] tracking-[-0.045em] sm:text-[3.5rem]">
-              Questions
-              <span className="italic text-brand-600"> fréquentes.</span>
+              Domande
+              <span className="italic text-brand-600"> frequenti.</span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
-              Commande, paiement, livraison, qualité du bois : tout ce qu’il faut savoir avant de
-              faire votre première flambée avec nous.
+              Ordine, pagamento, consegna, qualità della legna: tutto ciò che devi sapere prima di
+              accendere il tuo primo fuoco con noi.
             </p>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-2">
             {[
-              { href: "#commande", label: "Commander" },
-              { href: "#paiement", label: "Paiement" },
+              { href: "#commande", label: "Ordinare" },
+              { href: "#paiement", label: "Pagamento" },
               { href: "#livraison", label: "Consegna" },
-              { href: "#produits", label: "Prodotti & bois" },
-              { href: "#apres-vente", label: "Après-vente" },
+              { href: "#produits", label: "Prodotti e legna" },
+              { href: "#apres-vente", label: "Assistenza" },
             ].map((link) => (
               <a
                 key={link.href}
@@ -250,21 +250,21 @@ export default function FaqPage() {
                   <HelpCircle className="size-5" />
                 </span>
                 <h2 className="mt-3 font-display text-[1.4rem] leading-tight">
-                  Votre question n’est pas là ?
+                  La tua domanda non è qui?
                 </h2>
                 <p className="mt-1.5 text-[0.72rem] leading-relaxed text-stone-400">
-                  Scrivici : un conseiller vous répond en général sous une heure pendant les
-                  heures d’ouverture.
+                  Scrivici: un consulente ti risponde di solito entro un'ora durante gli
+                  orari di apertura.
                 </p>
                 <div className="mt-4 flex flex-col gap-2">
                   <a
-                    href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Bonjour, j’ai une question sur Bois & Flamme.")}`}
+                    href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Ciao, ho una domanda su Legna & Fiamma.")}`}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-primary !py-2.5 text-xs"
                   >
                     <MessageCircle className="size-3.5" />
-                    Écrire sur WhatsApp
+                    Scrivi su WhatsApp
                   </a>
                   <a href={`tel:${SITE.phoneHref}`} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-xs font-bold transition hover:bg-white/10">
                     <Phone className="size-3.5" />
@@ -275,13 +275,13 @@ export default function FaqPage() {
             </div>
 
             <div className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-              <h2 className="text-[0.8rem] font-bold text-ink">Liens utiles</h2>
+              <h2 className="text-[0.8rem] font-bold text-ink">Link utili</h2>
               <div className="mt-3 flex flex-col gap-1">
                 {[
                   { href: "/suivi", label: "Traccia il mio ordine" },
-                  { href: "/livraison", label: "Zones & délais de livraison" },
-                  { href: "/contact", label: "Nous contacter" },
-                  { href: "/a-propos", label: "Notre maison" },
+                  { href: "/livraison", label: "Zone e tempi di consegna" },
+                  { href: "/contact", label: "Contattaci" },
+                  { href: "/a-propos", label: "La nostra casa" },
                 ].map((link) => (
                   <Link
                     key={link.href}
@@ -297,10 +297,10 @@ export default function FaqPage() {
 
             <div className="rounded-2xl border border-sand bg-cream/50 p-5">
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-ink-muted">
-                Horaires
+                Orari
               </p>
               <p className="mt-1.5 font-display text-lg leading-tight text-ink">{SITE.hours}</p>
-              <p className="mt-1 text-[0.66rem] text-ink-muted">WhatsApp 7j/7 · réponse différée le dimanche.</p>
+              <p className="mt-1 text-[0.66rem] text-ink-muted">WhatsApp 7 giorni su 7 · risposta differita la domenica.</p>
             </div>
           </aside>
         </div>

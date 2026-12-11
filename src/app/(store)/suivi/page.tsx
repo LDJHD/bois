@@ -36,15 +36,15 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Traccia il mio ordine",
   description:
-    "Retrouvez l’avancement de votre commande de bois de chauffage avec votre référence Bois & Flamme.",
+    "Segui l'avanzamento del tuo ordine di legna da ardere con il tuo riferimento Legna & Fiamma.",
 };
 
 type SearchParams = { ref?: string | string[] };
 
 const DEMO_REFERENCES = [
   { reference: "BF-2026-DEMO3", label: "Pagamento in attesa" },
-  { reference: "BF-2026-DEMO4", label: "En livraison" },
-  { reference: "BF-2026-DEMO1", label: "Livrée" },
+  { reference: "BF-2026-DEMO4", label: "In consegna" },
+  { reference: "BF-2026-DEMO1", label: "Consegnata" },
 ];
 
 export default async function TrackingPage({
@@ -88,12 +88,12 @@ export default async function TrackingPage({
             <div>
               <p className="eyebrow">Assistenza clienti</p>
               <h1 className="mt-2 text-balance font-display text-[2.5rem] leading-[0.98] tracking-[-0.04em] sm:text-[3.4rem]">
-                Suivre ma
-                <span className="italic text-brand-600"> commande.</span>
+                Segui il
+                <span className="italic text-brand-600"> tuo ordine.</span>
               </h1>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
-                Entrez la référence reçue lors de votre commande pour connaître son statut, son
-                paiement et le créneau de livraison. Pas besoin de compte.
+                Inserisci il riferimento ricevuto con il tuo ordine per conoscerne lo stato, il
+                pagamento e la fascia di consegna. Non serve un account.
               </p>
             </div>
 
@@ -103,7 +103,7 @@ export default async function TrackingPage({
               className="rounded-2xl border border-sand bg-white p-4 shadow-card sm:p-5"
             >
               <label htmlFor="ref" className="block text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                Riferimento de commande
+                Riferimento ordine
               </label>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <div className="relative flex-1">
@@ -120,13 +120,13 @@ export default async function TrackingPage({
                   />
                 </div>
                 <button type="submit" className="btn-primary shrink-0 !py-3">
-                  Suivre
+                  Segui
                   <ArrowRight className="size-4" />
                 </button>
               </div>
               <p className="mt-2.5 flex items-center gap-1.5 text-[0.64rem] text-ink-muted">
                 <ShieldCheck className="size-3.5 text-forest-500" />
-                Votre référence figure dans l’e-mail et sur la page de confirmation.
+                Il tuo riferimento compare nell'e-mail e nella pagina di conferma.
               </p>
             </form>
           </div>
@@ -139,23 +139,23 @@ export default async function TrackingPage({
             <span className="mx-auto grid size-11 place-items-center rounded-full bg-white text-rose-600">
               <AlertCircle className="size-5" />
             </span>
-            <h2 className="mt-3 font-display text-xl text-ink">Aucune commande trouvée.</h2>
+            <h2 className="mt-3 font-display text-xl text-ink">Nessun ordine trovato.</h2>
             <p className="mt-1.5 text-[0.78rem] leading-relaxed text-ink-soft">
-              La référence <span className="font-bold text-ink">{reference}</span> ne correspond à
-              aucune commande. Vérifiez les lettres et les chiffres, ou contactez-nous : nous la
-              retrouvons avec votre numéro de téléphone.
+              Il riferimento <span className="font-bold text-ink">{reference}</span> non corrisponde a
+              nessun ordine. Controlla lettere e numeri, oppure contattaci: lo ritroviamo con il
+              tuo numero di telefono.
             </p>
             <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
               <a
                 href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
-                  `Bonjour, je ne retrouve pas ma commande ${reference}. Pouvez-vous m’aider ?`,
+                  `Buongiorno, non trovo il mio ordine ${reference}. Potete aiutarmi?`,
                 )}`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-primary !px-4 !py-2.5 text-xs"
               >
                 <MessageCircle className="size-3.5" />
-                Contattoer le service client
+                Contatta il servizio clienti
               </a>
               <Link href="/suivi" className="btn-secondary !px-4 !py-2.5 text-xs">
                 Riprova
@@ -171,14 +171,14 @@ export default async function TrackingPage({
                 <div className="flex flex-col gap-3 border-b border-sand pb-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">
-                      Commande {order.reference}
+                      Ordine {order.reference}
                     </p>
                     <h2 className="mt-1 font-display text-[1.7rem] leading-tight text-ink">
-                      Bonjour {order.customer_name.split(" ")[0]},
+                      Ciao {order.customer_name.split(" ")[0]},
                     </h2>
                     <p className="mt-1 text-[0.72rem] text-ink-muted">
-                      Passée le {formatDateTime(order.created_at)} · {itemCount} article
-                      {itemCount > 1 ? "s" : ""}
+                      Effettuato il {formatDateTime(order.created_at)} · {itemCount} articol
+                      {itemCount > 1 ? "i" : "o"}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -205,17 +205,17 @@ export default async function TrackingPage({
                       </span>
                       <div>
                         <h2 className="font-display text-[1.25rem] leading-tight text-ink">
-                          Pagamento in attesa de finalisation
+                          Pagamento in attesa di finalizzazione
                         </h2>
                         <p className="mt-1 max-w-md text-[0.72rem] leading-relaxed text-ink-soft">
-                          Il tuo ordine est bien enregistrée. Notre équipe a été prévenue et vous
-                          explique la suite dans la messagerie sécurisée. Aucun double débit.
+                          Il tuo ordine è stato registrato correttamente. Il nostro team è stato avvisato e ti
+                          spiega come procedere nella messaggistica sicura. Nessun addebito doppio.
                         </p>
                       </div>
                     </div>
                     <Link href={messagingHref} className="btn-primary shrink-0 !px-4 !py-2.5 text-xs">
                       <MessageSquareText className="size-3.5" />
-                      Ouvrir la messagerie
+                      Apri la messaggistica
                     </Link>
                   </div>
                 </section>
@@ -233,8 +233,8 @@ export default async function TrackingPage({
                           Pagamento in attesa
                         </h2>
                         <p className="mt-1 max-w-md text-[0.72rem] leading-relaxed text-ink-soft">
-                          Il tuo ordine est bien réservée. Réglez {formatPrice(order.total)} pour
-                          que nous puissions préparer la livraison.
+                          Il tuo ordine è riservato. Paga {formatPrice(order.total)} per
+                          permetterci di preparare la consegna.
                         </p>
                       </div>
                     </div>
@@ -248,7 +248,7 @@ export default async function TrackingPage({
                           email: order.email,
                         }}
                         fullWidth
-                        label="Payer maintenant"
+                        label="Paga ora"
                       />
                     </div>
                   </div>
@@ -257,12 +257,12 @@ export default async function TrackingPage({
 
               <section className="overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
                 <div className="flex items-center justify-between gap-3 border-b border-sand px-5 py-4">
-                  <h2 className="font-display text-[1.4rem] leading-tight text-ink">Articoli commandés</h2>
+                  <h2 className="font-display text-[1.4rem] leading-tight text-ink">Articoli ordinati</h2>
                   <Link
                     href={`/commande/confirmation/${order.reference}`}
                     className="text-[0.7rem] font-bold text-brand-700 transition hover:text-brand-800"
                   >
-                    Voir la confirmation
+                    Vedi la conferma
                   </Link>
                 </div>
                 <ul className="divide-y divide-sand/70">
@@ -289,7 +289,7 @@ export default async function TrackingPage({
                   <div className="flex justify-between gap-3">
                     <dt className="text-ink-soft">Consegna · {order.city}</dt>
                     <dd className="font-semibold text-ink">
-                      {order.delivery_fee === 0 ? "Offerte" : formatPrice(order.delivery_fee)}
+                      {order.delivery_fee === 0 ? "Gratuita" : formatPrice(order.delivery_fee)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-3 border-t border-sand pt-2 text-[0.82rem]">
@@ -311,7 +311,7 @@ export default async function TrackingPage({
                     <p>{order.city}</p>
                     <p className="flex items-center gap-1.5 pt-1 text-[0.66rem] text-ink-muted">
                       <MapPin className="size-3" />
-                      Délai estimé : <span className="font-semibold text-ink">{getDeliveryEta(order.city)}</span>
+                      Consegna stimata: <span className="font-semibold text-ink">{getDeliveryEta(order.city)}</span>
                     </p>
                   </div>
                 </section>
@@ -319,15 +319,15 @@ export default async function TrackingPage({
                 <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
                   <div className="flex items-center gap-2">
                     <Headphones className="size-4 text-brand-600" />
-                    <h2 className="text-[0.8rem] font-bold text-ink">Une question ?</h2>
+                    <h2 className="text-[0.8rem] font-bold text-ink">Hai una domanda?</h2>
                   </div>
                   <p className="mt-2.5 text-[0.7rem] leading-relaxed text-ink-soft">
-                    Notre équipe peut vérifier un créneau, modifier une adresse ou vous conseiller.
+                    Il nostro team può verificare una fascia oraria, modificare un indirizzo o consigliarti.
                   </p>
                   <div className="mt-3 grid gap-2">
                     <Link href={messagingHref} className="inline-flex items-center gap-2 text-[0.74rem] font-bold text-brand-700 transition hover:text-brand-800">
                       <MessageSquareText className="size-3.5" />
-                      Messaggi sécurisée
+                      Messaggistica sicura
                     </Link>
                     <a href={`tel:${SITE.phoneHref}`} className="inline-flex items-center gap-2 text-[0.74rem] font-bold text-ink transition hover:text-brand-700">
                       <Phone className="size-3.5 text-brand-600" />
@@ -335,7 +335,7 @@ export default async function TrackingPage({
                     </a>
                     <a
                       href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
-                        `Bonjour, je vous contacte pour ma commande ${order.reference}.`,
+                        `Buongiorno, vi contatto per il mio ordine ${order.reference}.`,
                       )}`}
                       target="_blank"
                       rel="noreferrer"
@@ -358,11 +358,11 @@ export default async function TrackingPage({
                     <span className="font-bold text-ink">{order.reference}</span>
                   </p>
                   <p className="flex justify-between gap-3">
-                    <span className="text-ink-soft">Passée le</span>
+                    <span className="text-ink-soft">Effettuato il</span>
                     <span className="font-semibold text-ink">{formatDateTime(order.created_at)}</span>
                   </p>
                   <p className="flex justify-between gap-3">
-                    <span className="text-ink-soft">Paiement</span>
+                    <span className="text-ink-soft">Pagamento</span>
                     <span className="font-semibold text-ink">{PAYMENT_METHOD_LABELS[order.payment_method]}</span>
                   </p>
                 </div>
@@ -374,17 +374,17 @@ export default async function TrackingPage({
                   <div>
                     <p className="text-[0.7rem] font-bold text-ink">
                       {order.payment_status === "paid"
-                        ? "Paiement confirmé"
+                        ? "Pagamento confermato"
                         : order.payment_method === "cod"
                           ? "Pagamento alla consegna"
                           : "Pagamento in attesa"}
                     </p>
                     <p className="mt-0.5 text-[0.62rem] leading-relaxed text-ink-muted">
                       {order.payment_status === "paid"
-                        ? `le ${formatDateTime(order.paid_at || order.created_at)}`
+                        ? `il ${formatDateTime(order.paid_at || order.created_at)}`
                         : order.payment_method === "cod"
-                          ? "Préparez le montant exact pour le livreur."
-                          : "Finalisez en ligne pour accélérer la préparation."}
+                          ? "Prepara l'importo esatto per il corriere."
+                          : "Completa online per accelerare la preparazione."}
                     </p>
                   </div>
                 </div>
@@ -398,7 +398,7 @@ export default async function TrackingPage({
                   href={`/commande/confirmation/${order.reference}`}
                   className="btn-secondary mt-4 w-full !py-3 text-[0.8rem]"
                 >
-                  Ouvrir ma commande
+                  Apri il mio ordine
                   <ArrowRight className="size-3.5" />
                 </Link>
                 <Link
@@ -415,8 +415,8 @@ export default async function TrackingPage({
                   <h2 className="text-[0.76rem] font-bold text-ink">Consegna tracciata</h2>
                 </div>
                 <p className="mt-2 text-[0.68rem] leading-relaxed text-ink-soft">
-                  Nous vous appelons systématiquement avant le départ de la commande. Gardez votre
-                  téléphone à portée de main.
+                  Ti chiamiamo sistematicamente prima della partenza dell'ordine. Tieni il telefono
+                  a portata di mano.
                 </p>
               </div>
             </aside>
@@ -429,23 +429,23 @@ export default async function TrackingPage({
               {[
                 {
                   icon: Search,
-                  title: "Votre référence",
-                  text: "Elle commence par BF- et figure sur la confirmation de commande.",
+                  title: "Il tuo riferimento",
+                  text: "Inizia con BF- e compare nella conferma dell'ordine.",
                 },
                 {
                   icon: PackageCheck,
-                  title: "Stato en direct",
-                  text: "Préparation, expédition, livraison : chaque étape est visible.",
+                  title: "Stato in tempo reale",
+                  text: "Preparazione, spedizione, consegna: ogni fase è visibile.",
                 },
                 {
                   icon: CreditCard,
-                  title: "Paiement au même endroit",
-                  text: "Une commande en attente peut être réglée depuis le suivi.",
+                  title: "Pagamento nello stesso posto",
+                  text: "Un ordine in attesa può essere pagato dal tracciamento.",
                 },
                 {
                   icon: Headphones,
-                  title: "Un humain au bout du fil",
-                  text: `${SITE.hours}. Appel ou WhatsApp, sans robot.`,
+                  title: "Una persona al telefono",
+                  text: `${SITE.hours}. Chiamata o WhatsApp, senza robot.`,
                 },
               ].map((item) => (
                 <div key={item.title} className="rounded-2xl border border-sand bg-white p-5 shadow-card">
@@ -462,11 +462,11 @@ export default async function TrackingPage({
               <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
                 <p className="flex items-center gap-2 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-amber-800">
                   <ShieldCheck className="size-3.5" />
-                  Mode démonstration
+                  Modalità demo
                 </p>
                 <p className="mt-2 text-[0.74rem] leading-relaxed text-amber-900">
-                  Le site est livré avec des commandes de test. Essayez une référence pour découvrir
-                  le suivi et le paiement :
+                  Il sito viene fornito con ordini di test. Prova un riferimento per scoprire
+                  il tracciamento e il pagamento:
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {DEMO_REFERENCES.map((item) => (
@@ -492,18 +492,18 @@ export default async function TrackingPage({
                 />
                 <div className="relative">
                   <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-300">
-                    Besoin d’aide ?
+                    Hai bisogno di aiuto?
                   </p>
                   <p className="mt-2 font-display text-[1.5rem] leading-tight">
-                    Nous retrouvons votre commande avec vous.
+                    Ritroveremo il tuo ordine insieme.
                   </p>
                   <p className="mt-1.5 text-[0.7rem] leading-relaxed text-stone-300">
-                    Un numéro de téléphone suffit. Notre équipe répond {SITE.hours.toLowerCase()}.
+                    Basta un numero di telefono. Il nostro team risponde {SITE.hours.toLowerCase()}.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <a href={`tel:${SITE.phoneHref}`} className="btn-primary !px-4 !py-2.5 text-xs">
                       <Phone className="size-3.5" />
-                      Appeler
+                      Chiama
                     </a>
                     <a
                       href={`https://wa.me/${SITE.whatsapp}`}

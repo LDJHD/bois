@@ -18,7 +18,7 @@ export async function POST(
   try {
     body = await request.json();
   } catch {
-    // Le corps est optionnel : la référence dans l'URL suffit.
+    // Il corpo è opzionale: il riferimento nell'URL è sufficiente.
   }
 
   const parsed = schema.safeParse({
@@ -26,7 +26,7 @@ export async function POST(
     locale: (body as { locale?: string })?.locale,
   });
   if (!parsed.success) {
-    return NextResponse.json({ message: "Riferimento de commande invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Riferimento ordine non valido." }, { status: 400 });
   }
 
   try {
@@ -38,7 +38,7 @@ export async function POST(
   } catch (error) {
     console.error("[api/payment-issue]", error);
     return NextResponse.json(
-      { message: "La commande est enregistrée, mais la notification n’a pas pu être envoyée." },
+      { message: "L'ordine è registrato, ma la notifica non è stata inviata." },
       { status: 500 },
     );
   }

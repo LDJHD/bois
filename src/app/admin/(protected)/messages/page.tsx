@@ -15,7 +15,7 @@ import { formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Messaggi client",
+  title: "Messaggi clienti",
 };
 
 function whenLabel(value: string | null): string {
@@ -24,7 +24,7 @@ function whenLabel(value: string | null): string {
   if (Number.isNaN(date.getTime())) return "—";
   const now = new Date();
   const sameDay = date.toDateString() === now.toDateString();
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
     month: "short",
     ...(sameDay ? { hour: "2-digit", minute: "2-digit" } : {}),
@@ -44,11 +44,11 @@ export default async function AdminMessagesPage() {
       <div>
         <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Assistenza clienti</p>
         <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
-          Messaggi client
+          Messaggi clienti
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
-          Toutes les conversations liées aux commandes, y compris les dossiers de paiement à finaliser.
-          Répondez directement ici : le client reçoit votre message sur le site et par e-mail.
+          Tutte le conversazioni legate agli ordini, inclusi i casi di pagamento da completare.
+          Rispondi direttamente qui: il cliente riceverà il tuo messaggio sul sito e via e-mail.
         </p>
       </div>
 
@@ -56,14 +56,14 @@ export default async function AdminMessagesPage() {
         <div className="rounded-2xl border border-sand bg-white p-4 shadow-card">
           <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
             <MessageSquareText className="size-3.5 text-brand-600" />
-            Conversations
+            Conversazioni
           </p>
           <p className="mt-1.5 font-display text-2xl leading-none text-ink">{conversations.length}</p>
         </div>
         <div className={`rounded-2xl border p-4 shadow-card ${unread > 0 ? "border-amber-200 bg-amber-50" : "border-sand bg-white"}`}>
           <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
             <Inbox className="size-3.5 text-amber-600" />
-            Messages non lus
+            Messaggi non letti
           </p>
           <p className={`mt-1.5 font-display text-2xl leading-none ${unread > 0 ? "text-amber-800" : "text-ink"}`}>
             {unread}
@@ -72,7 +72,7 @@ export default async function AdminMessagesPage() {
         <div className={`rounded-2xl border p-4 shadow-card ${issues > 0 ? "border-rose-200 bg-rose-50" : "border-sand bg-white"}`}>
           <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
             <ShieldAlert className="size-3.5 text-rose-600" />
-            Paiements à finaliser
+            Pagamenti da completare
           </p>
           <p className={`mt-1.5 font-display text-2xl leading-none ${issues > 0 ? "text-rose-700" : "text-ink"}`}>
             {issues}
@@ -85,20 +85,20 @@ export default async function AdminMessagesPage() {
           <span className="mx-auto grid size-12 place-items-center rounded-full bg-cream text-brand-700">
             <Inbox className="size-5" />
           </span>
-          <h3 className="mt-3 font-display text-xl text-ink">Aucune conversation pour le moment.</h3>
+          <h3 className="mt-3 font-display text-xl text-ink">Nessuna conversazione per il momento.</h3>
           <p className="mx-auto mt-1.5 max-w-md text-[0.78rem] leading-relaxed text-ink-soft">
-            Les échanges apparaissent ici da qu’un client écrit depuis sa messagerie ou qu’un paiement
-            nécessite une intervention de l’équipe.
+            Le conversazioni appariranno qui quando un cliente scrive dalla sua messaggistica o quando un pagamento
+            richiede un intervento del team.
           </p>
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
           <div className="hidden grid-cols-[1.2fr_1fr_0.7fr_0.55fr_auto] gap-3 border-b border-sand bg-ivory/60 px-4 py-2.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-ink-muted lg:grid">
-            <span>Cliente / commande</span>
-            <span>Dernier message</span>
-            <span>Paiement</span>
+            <span>Cliente / ordine</span>
+            <span>Ultimo messaggio</span>
+            <span>Pagamento</span>
             <span className="text-right">Importo</span>
-            <span className="w-16 text-right">Action</span>
+            <span className="w-16 text-right">Azione</span>
           </div>
 
           <ul className="divide-y divide-sand/70">
@@ -136,14 +136,14 @@ export default async function AdminMessagesPage() {
                       {conversation.last_message ? (
                         <>
                           {conversation.last_sender === "admin" ? (
-                            <span className="font-semibold text-brand-700">Vous : </span>
+                            <span className="font-semibold text-brand-700">Tu: </span>
                           ) : conversation.last_sender === "system" ? (
-                            <span className="font-semibold text-amber-700">Système : </span>
+                            <span className="font-semibold text-amber-700">Sistema: </span>
                           ) : null}
                           {conversation.last_message}
                         </>
                       ) : (
-                        <span className="italic text-ink-muted">Aucun message</span>
+                        <span className="italic text-ink-muted">Nessun messaggio</span>
                       )}
                     </p>
                     <p className="mt-0.5 flex items-center gap-1 text-[0.58rem] text-ink-muted">
@@ -151,7 +151,7 @@ export default async function AdminMessagesPage() {
                       {whenLabel(conversation.last_message_at)}
                       {conversation.unread_count > 0 ? (
                         <span className="ml-1 rounded-full bg-brand-50 px-1.5 py-0.5 text-[0.52rem] font-bold text-brand-800">
-                          {conversation.unread_count} non lu{conversation.unread_count > 1 ? "s" : ""}
+                          {conversation.unread_count} non lett{conversation.unread_count === 1 ? "o" : "i"}
                         </span>
                       ) : null}
                     </p>
@@ -164,7 +164,7 @@ export default async function AdminMessagesPage() {
                     {conversation.payment_issue ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[0.54rem] font-bold text-rose-700 ring-1 ring-rose-200">
                         <AlertCircle className="size-2.5" />
-                        À finaliser
+                        Da completare
                       </span>
                     ) : null}
                   </div>
@@ -172,7 +172,7 @@ export default async function AdminMessagesPage() {
                   <p className="text-[0.74rem] font-bold text-ink lg:text-right">{formatPrice(conversation.total)}</p>
 
                   <span className="inline-flex items-center gap-1 text-[0.62rem] font-bold text-brand-700 lg:justify-end">
-                    Ouvrir
+                    Apri
                     <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
                   </span>
                 </Link>

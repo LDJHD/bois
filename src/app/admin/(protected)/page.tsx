@@ -35,37 +35,37 @@ export default async function AdminDashboardPage() {
     getTopProducts(5),
   ]);
 
-  const weekTotale = sales.reduce((sum, point) => sum + point.total, 0);
+  const weekTotal = sales.reduce((sum, point) => sum + point.total, 0);
   const maxSale = Math.max(1, ...sales.map((point) => point.total));
   const firstName = session.name.split(" ")[0] || session.name;
   const paidOrders = recentOrders.filter((order) => order.payment_status === "paid").length;
 
   const kpis = [
     {
-      label: "Chiffre d’affaires encaissé",
+      label: "Fatturato incassato",
       value: formatPrice(stats.revenue),
-      hint: `${formatNumber(stats.orderCount)} commandes au total`,
+      hint: `${formatNumber(stats.orderCount)} ordini in totale`,
       icon: Banknote,
       tone: "bg-brand-50 text-brand-700",
     },
     {
-      label: "Ordini en attente",
+      label: "Ordini in attesa",
       value: formatNumber(stats.pendingCount),
-      hint: "À confirmer ou préparer",
+      hint: "Da confermare o preparare",
       icon: Clock,
       tone: "bg-amber-50 text-amber-700",
     },
     {
-      label: "Carrello moyen",
+      label: "Carrello medio",
       value: formatPrice(Math.round(stats.averageBasket)),
-      hint: `${formatNumber(stats.customerCount)} clients distincts`,
+      hint: `${formatNumber(stats.customerCount)} clienti distinti`,
       icon: TrendingUp,
       tone: "bg-forest-50 text-forest-700",
     },
     {
-      label: "Prodotti actifs",
+      label: "Prodotti attivi",
       value: formatNumber(stats.productCount),
-      hint: `${stats.lowStockCount} stock${stats.lowStockCount > 1 ? "s" : ""} faible${stats.lowStockCount > 1 ? "s" : ""}`,
+      hint: `${stats.lowStockCount} stock bass${stats.lowStockCount === 1 ? "o" : "i"}`,
       icon: Package,
       tone: "bg-sky-50 text-sky-700",
     },
@@ -79,10 +79,10 @@ export default async function AdminDashboardPage() {
             {todayLabel()}
           </p>
           <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
-            Bonjour, {firstName}.
+            Ciao, {firstName}.
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
-            Voici l’état de la maison aujourd’hui. {stats.pendingCount > 0 ? `${stats.pendingCount} commande${stats.pendingCount > 1 ? "s" : ""} attend${stats.pendingCount > 1 ? "ent" : ""} votre attention.` : "Tout est à jour, belle journée !"}
+            Ecco lo stato del negozio oggi. {stats.pendingCount > 0 ? `${stats.pendingCount} ordin${stats.pendingCount === 1 ? "e" : "i"} attend${stats.pendingCount === 1 ? "e" : "ono"} la tua attenzione.` : "Tutto è aggiornato, buona giornata!"}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -92,7 +92,7 @@ export default async function AdminDashboardPage() {
           </Link>
           <Link href="/admin/commandes" className="btn-secondary !px-4 !py-2.5 text-xs">
             <ShoppingBag className="size-3.5" />
-            Voir les commandes
+            Vedi gli ordini
           </Link>
         </div>
       </div>
@@ -119,12 +119,12 @@ export default async function AdminDashboardPage() {
         <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">7 derniers giorni</p>
-              <h3 className="mt-1 font-display text-xl text-ink">Ventes encaissées</h3>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Ultimi 7 giorni</p>
+              <h3 className="mt-1 font-display text-xl text-ink">Vendite incassate</h3>
             </div>
             <div className="text-right">
-              <p className="font-display text-xl text-ink">{formatPrice(weekTotale)}</p>
-              <p className="text-[0.62rem] text-ink-muted">{paidOrders} commande{paidOrders > 1 ? "s" : ""} payée{paidOrders > 1 ? "s" : ""} récemment</p>
+              <p className="font-display text-xl text-ink">{formatPrice(weekTotal)}</p>
+              <p className="text-[0.62rem] text-ink-muted">{paidOrders} ordin{paidOrders === 1 ? "e" : "i"} pagat{paidOrders === 1 ? "o" : "i"} di recente</p>
             </div>
           </div>
 
@@ -155,18 +155,18 @@ export default async function AdminDashboardPage() {
         <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">À surveiller</p>
-              <h3 className="mt-1 font-display text-xl text-ink">Stocks faibles</h3>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Da monitorare</p>
+              <h3 className="mt-1 font-display text-xl text-ink">Stock bassi</h3>
             </div>
             <Link href="/admin/produits" className="text-[0.65rem] font-bold text-brand-700 hover:text-brand-800">
-              Gérer
+              Gestisci
             </Link>
           </div>
 
           <div className="mt-4 space-y-2.5">
             {lowStock.length === 0 ? (
               <p className="rounded-xl bg-forest-50 p-3 text-[0.72rem] text-forest-700">
-                Tous les stocks sont confortables. C’est le moment d’en profiter.
+                Tutti gli stock sono a livelli confortevoli.
               </p>
             ) : (
               lowStock.map((product) => (
@@ -196,11 +196,11 @@ export default async function AdminDashboardPage() {
         <section className="overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
           <div className="flex items-center justify-between gap-3 border-b border-sand px-4 py-3.5 sm:px-5">
             <div>
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Activité</p>
-              <h3 className="mt-0.5 font-display text-xl text-ink">Ordini récentes</h3>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Attività</p>
+              <h3 className="mt-0.5 font-display text-xl text-ink">Ordini recenti</h3>
             </div>
             <Link href="/admin/commandes" className="inline-flex items-center gap-1 text-[0.65rem] font-bold text-brand-700 hover:text-brand-800">
-              Tout voir
+              Vedi tutto
               <ArrowRight className="size-3" />
             </Link>
           </div>
@@ -210,8 +210,8 @@ export default async function AdminDashboardPage() {
                 <tr>
                   <th className="px-4 py-2.5 font-bold sm:px-5">Riferimento</th>
                   <th className="px-3 py-2.5 font-bold">Cliente</th>
-                  <th className="px-3 py-2.5 font-bold">Date</th>
-                  <th className="px-3 py-2.5 font-bold">Paiement</th>
+                  <th className="px-3 py-2.5 font-bold">Data</th>
+                  <th className="px-3 py-2.5 font-bold">Pagamento</th>
                   <th className="px-3 py-2.5 font-bold">Stato</th>
                   <th className="px-4 py-2.5 text-right font-bold sm:px-5">Totale</th>
                 </tr>
@@ -246,7 +246,7 @@ export default async function AdminDashboardPage() {
                 {recentOrders.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="px-5 py-10 text-center text-ink-muted">
-                      Aucune commande pour le moment.
+                      Nessun ordine per il momento.
                     </td>
                   </tr>
                 ) : null}
@@ -258,15 +258,15 @@ export default async function AdminDashboardPage() {
         <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Best-sellers</p>
-              <h3 className="mt-1 font-display text-xl text-ink">Top produits</h3>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Best-seller</p>
+              <h3 className="mt-1 font-display text-xl text-ink">Prodotti più venduti</h3>
             </div>
             <Flame className="size-4 text-brand-500" />
           </div>
 
           <div className="mt-4 space-y-3">
             {topProducts.length === 0 ? (
-              <p className="text-[0.72rem] text-ink-muted">Les ventes payées apparaîtront ici.</p>
+              <p className="text-[0.72rem] text-ink-muted">Le vendite pagate appariranno qui.</p>
             ) : (
               topProducts.map((product, index) => (
                 <div key={product.name} className="flex items-start gap-3">
@@ -275,7 +275,7 @@ export default async function AdminDashboardPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[0.72rem] font-bold text-ink">{product.name}</p>
-                    <p className="text-[0.6rem] text-ink-muted">{product.quantity} vendu{product.quantity > 1 ? "s" : ""}</p>
+                    <p className="text-[0.6rem] text-ink-muted">{product.quantity} vendut{product.quantity === 1 ? "o" : "i"}</p>
                   </div>
                   <span className="text-[0.65rem] font-bold text-ink-soft">{formatPrice(product.revenue)}</span>
                 </div>
@@ -286,10 +286,10 @@ export default async function AdminDashboardPage() {
           <div className="mt-5 rounded-xl bg-ink p-3.5 text-white">
             <p className="flex items-center gap-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-brand-300">
               <Users className="size-3" />
-              Clientes
+              Clientela
             </p>
             <p className="mt-1 font-display text-2xl">{formatNumber(stats.customerCount)}</p>
-            <p className="text-[0.62rem] text-stone-400">clients distincts enregistrés</p>
+            <p className="text-[0.62rem] text-stone-400">clienti distinti registrati</p>
           </div>
         </section>
       </div>

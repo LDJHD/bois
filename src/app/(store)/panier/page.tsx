@@ -5,7 +5,7 @@ import { CartView } from "@/components/cart/CartView";
 
 export const metadata: Metadata = {
   title: "Il mio carrello",
-  description: "Retrouvez votre sélection de bois de chauffage et finalisez votre commande.",
+  description: "Ritrova la tua selezione di legna da ardere e completa il tuo ordine.",
 };
 
 export default function CartPage() {
@@ -20,12 +20,12 @@ export default function CartPage() {
       </nav>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow">Votre sélection</p>
+          <p className="eyebrow">La tua selezione</p>
           <h1 className="mt-2 font-display text-[2.2rem] leading-none tracking-[-0.035em] sm:text-[2.8rem]">
             Il mio carrello
           </h1>
         </div>
-        <p className="text-[0.72rem] text-ink-muted">Prezzo en euros · TVA incluse</p>
+        <p className="text-[0.72rem] text-ink-muted">Prezzo in euro · IVA inclusa</p>
       </div>
       <div className="mt-7">
         <CartView />

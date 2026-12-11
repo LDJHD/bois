@@ -1,16 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { DELIVERY_CITIES } from "@/lib/constants";
 import { createPendingOrder, OrderError } from "@/lib/orders";
 
 export const dynamic = "force-dynamic";
 
 const customerSchema = z.object({
-  name: z.string().trim().min(3, "Indiquez votre nom complet.").max(160),
+  name: z.string().trim().min(3, "Inserisci il tuo nome completo.").max(160),
   email: z
     .string()
     .trim()
-    .email("Indirizzo e-mail invalide.")
+    .email("Indirizzo e-mail non valido.")
     .max(190)
     .optional()
     .nullable()
@@ -18,13 +17,11 @@ const customerSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(8, "Numéro de téléphone invalide.")
+    .min(8, "Numero di telefono non valido.")
     .max(40)
-    .regex(/^[+0-9 ().-]+$/, "Numéro de téléphone invalide."),
-  city: z.string().trim().refine((value) => DELIVERY_CITIES.some((city) => city.name === value), {
-    message: "Città di consegna non desservie.",
-  }),
-  address: z.string().trim().min(6, "Adresse trop courte.").max(400),
+    .regex(/^[+0-9 ().-]+$/, "Numero di telefono non valido."),
+  city: z.string().trim().min(2, "Inserisci la città di consegna.").max(120),
+  address: z.string().trim().min(6, "Indirizzo troppo corto.").max(400),
   notes: z.string().trim().max(500).optional().nullable(),
 });
 
@@ -37,7 +34,7 @@ const orderSchema = z.object({
         quantity: z.number().int().min(1).max(99),
       }),
     )
-    .min(1, "Le panier est vide.")
+    .min(1, "Il carrello è vuoto.")
     .max(30),
   paymentMethod: z.enum(["kkiapay", "cod"]),
   locale: z.string().trim().max(10).optional(),
@@ -48,14 +45,14 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ message: "Requête invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Richiesta non valida." }, { status: 400 });
   }
 
   const parsed = orderSchema.safeParse(body);
   if (!parsed.success) {
     const firstIssue = parsed.error.issues[0];
     return NextResponse.json(
-      { message: firstIssue?.message || "Vérifiez les informations de votre commande." },
+      { message: firstIssue?.message || "Controlla le informazioni del tuo ordine." },
       { status: 400 },
     );
   }
@@ -88,7 +85,7 @@ export async function POST(request: Request) {
     }
     console.error("[api/orders]", error);
     return NextResponse.json(
-      { message: "Impossible d’enregistrer la commande pour le moment. Réessayez dans un instant." },
+      { message: "Impossibile registrare l'ordine al momento. Riprova tra un istante." },
       { status: 500 },
     );
   }

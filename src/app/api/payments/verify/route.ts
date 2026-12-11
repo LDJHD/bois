@@ -14,12 +14,12 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ message: "Requête invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Richiesta non valida." }, { status: 400 });
   }
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ message: "Riferimento ou transaction invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Riferimento o transazione non valida." }, { status: 400 });
   }
 
   try {
@@ -30,6 +30,6 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     console.error("[api/payments/verify]", error);
-    return NextResponse.json({ message: "Erreur de vérification du paiement." }, { status: 500 });
+    return NextResponse.json({ message: "Errore durante la verifica del pagamento." }, { status: 500 });
   }
 }

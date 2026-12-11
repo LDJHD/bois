@@ -1,31 +1,31 @@
 import type { OrderStatus, PaymentStatus } from "./types";
 
 export const SITE = {
-  name: "Bois & Flamme",
+  name: "Legna & Fiamma",
   shortName: "B&F",
   domain: "bois-et-flamme.com",
   tagline: "Legna da ardere, versione premium.",
   description:
     "Legna secca, pellet premium, carbone e accessori di qualità, consegnati in Italia e in Europa. Pagamento sicuro, consegna tracciata e assistenza clienti dedicata.",
-  phone: "+33 1 84 80 12 34",
-  phoneHref: "+33184801234",
-  whatsapp: "33184801234",
-  email: "contact@bois-et-flamme.com",
-  supportEmail: "contact@bois-et-flamme.com",
-  address: "12 rue des Artisans, 75011 Paris — France",
+  phone: "+33766976583",
+  phoneHref: "+33766976583",
+  whatsapp: "33766976583",
+  email: "ervironbollino@gmail.com",
+  supportEmail: "ervironbollino@gmail.com",
+  address: "Via Roma, 00100 Roma",
   hours: "Lun — Sab • 08:00 — 19:00 (CET)",
   facebook: "https://facebook.com",
   instagram: "https://instagram.com",
 } as const;
 
-/** Aucune commande ne peut être validée en dessous de ce montant (hors livraison). */
+/** Nessuna ordinazione può essere confermata con un totale inferiore a questo importo (esclusa la consegna). */
 export const MIN_ORDER_TOTAL = 100;
 
 export const FREE_DELIVERY_THRESHOLD = 490;
 
 /**
- * Pour les produits dont l'unité coûte moins de 100 €, nous imposons un
- * conditionnement minimum de 3 ou 4 unités au panier.
+ * Per i prodotti il cui prezzo unitario è inferiore a 100 €, impone
+ * una quantità minima di 3 o 4 unità nel carrello.
  */
 export function getMinimumQuantity(price: number): number {
   if (price >= 100) return 1;
@@ -36,7 +36,7 @@ export function getMinimumQuantity(price: number): number {
 
 export function minimumQuantityLabel(price: number): string {
   const quantity = getMinimumQuantity(price);
-  return quantity > 1 ? `À partir de ${quantity} unités` : "À l’unité";
+  return quantity > 1 ? `a partire da ${quantity} unità` : "all'unità";
 }
 
 export type DeliveryCity = {
@@ -47,24 +47,29 @@ export type DeliveryCity = {
 };
 
 export const DELIVERY_CITIES: DeliveryCity[] = [
-  { name: "Paris", country: "France", fee: 29, eta: "24 – 48 h" },
-  { name: "Lyon", country: "France", fee: 39, eta: "48 h" },
-  { name: "Marseille", country: "France", fee: 39, eta: "48 – 72 h" },
-  { name: "Bordeaux", country: "France", fee: 39, eta: "48 – 72 h" },
-  { name: "Lille", country: "France", fee: 35, eta: "48 h" },
-  { name: "Bruxelles", country: "Belgique", fee: 49, eta: "2 – 4 giorni" },
-  { name: "Genève", country: "Suisse", fee: 59, eta: "3 – 5 giorni" },
-  { name: "Zurich", country: "Suisse", fee: 59, eta: "3 – 5 giorni" },
-  { name: "Berlin", country: "Allemagne", fee: 59, eta: "3 – 5 giorni" },
-  { name: "Munich", country: "Allemagne", fee: 59, eta: "3 – 5 giorni" },
-  { name: "Vienne", country: "Autriche", fee: 64, eta: "3 – 5 giorni" },
-  { name: "Amsterdam", country: "Pays-Bas", fee: 54, eta: "3 – 5 giorni" },
-  { name: "Luxembourg", country: "Luxembourg", fee: 49, eta: "2 – 4 giorni" },
-  { name: "Londres", country: "Royaume-Uni", fee: 74, eta: "4 – 6 giorni" },
-  { name: "Milan", country: "Italie", fee: 64, eta: "3 – 5 giorni" },
-  { name: "Madrid", country: "Espagne", fee: 69, eta: "4 – 6 giorni" },
-  { name: "Autre ville", country: "Europe", fee: 59, eta: "3 – 6 giorni" },
-];
+  { name: "Milano", country: "Italia", fee: 29, eta: "24 - 48 h" },
+  { name: "Roma", country: "Italia", fee: 35, eta: "24 - 48 h" },
+  { name: "Torino", country: "Italia", fee: 35, eta: "24 - 72 h" },
+  { name: "Bologna", country: "Italia", fee: 35, eta: "24 - 72 h" },
+  { name: "Napoli", country: "Italia", fee: 45, eta: "48 - 72 h" },
+  { name: "Firenze", country: "Italia", fee: 39, eta: "48 - 72 h" },
+  { name: "Verona", country: "Italia", fee: 35, eta: "24 - 72 h" },
+  { name: "Brescia", country: "Italia", fee: 35, eta: "24 - 72 h" },
+  { name: "Parigi", country: "Francia", fee: 49, eta: "2 - 4 giorni" },
+  { name: "Lione", country: "Francia", fee: 49, eta: "2 - 4 giorni" },
+  { name: "Marsiglia", country: "Francia", fee: 55, eta: "3 - 5 giorni" },
+  { name: "Bruxelles", country: "Belgio", fee: 49, eta: "2 - 4 giorni" },
+  { name: "Ginevra", country: "Svizzera", fee: 59, eta: "3 - 5 giorni" },
+  { name: "Zurigo", country: "Svizzera", fee: 59, eta: "3 - 5 giorni" },
+  { name: "Berlino", country: "Germania", fee: 59, eta: "3 - 5 giorni" },
+  { name: "Monaco di Baviera", country: "Germania", fee: 59, eta: "3 - 5 giorni" },
+  { name: "Vienna", country: "Austria", fee: 64, eta: "3 - 5 giorni" },
+  { name: "Amsterdam", country: "Paesi Bassi", fee: 54, eta: "3 - 5 giorni" },
+  { name: "Lussemburgo", country: "Lussemburgo", fee: 49, eta: "2 - 4 giorni" },
+  { name: "Londra", country: "Regno Unito", fee: 74, eta: "4 - 6 giorni" },
+  { name: "Madrid", country: "Spagna", fee: 69, eta: "4 - 6 giorni" },
+  { name: "Altra città (Italia/UE)", country: "Europa", fee: 59, eta: "3 - 6 giorni" },
+]
 
 export function getDeliveryFee(city: string, subtotal: number): number {
   if (subtotal >= FREE_DELIVERY_THRESHOLD) return 0;
@@ -72,24 +77,24 @@ export function getDeliveryFee(city: string, subtotal: number): number {
 }
 
 export function getDeliveryEta(city: string): string {
-  return DELIVERY_CITIES.find((item) => item.name === city)?.eta ?? "3 – 6 giorni";
+  return DELIVERY_CITIES.find((item) => item.name === city)?.eta ?? "3 - 6 giorni";
 }
 
 export function getDeliveryCity(city: string): DeliveryCity | undefined {
   return DELIVERY_CITIES.find((item) => item.name === city);
 }
 
-/** Délai avant l'affichage du message de secours paiement (1 minute). */
+/** Tempo prima dell'apertura del messaggio di riserva per problemi di pagamento (1 minuto). */
 export const PAYMENT_FALLBACK_DELAY_MS = Number(
   process.env.NEXT_PUBLIC_PAYMENT_FALLBACK_DELAY_MS || 60_000,
 );
 
 export const PAYMENT_ISSUE_NOTICE = {
-  title: "Nous rencontrons une difficulté avec le serveur de paiement.",
+  title: "Stiamo riscontrando un problema con il server di pagamento.",
   body:
-    "Il tuo ordine a bien été lancée et prise en compte. Nos équipes ont été prévenues immédiatement. Vous allez recevoir un message de notre part vous indiquant comment finaliser votre paiement en toute sécurité.",
+    "Il tuo ordine è stato avviato e preso in carico. Il nostro team è stato avvisato immediatamente. Riceverai un messaggio con le indicazioni per completare il pagamento in sicurezza.",
   reassurance:
-    "Aucun double débit ne sera effectué. Il tuo ordine reste réservée et notre messagerie est ouverte pour vous accompagner.",
+    "Nessun addebito doppio verrà effettuato. Il tuo ordine resta riservato e la nostra messaggistica è aperta per assisterti.",
 } as const;
 
 export const ORDER_STATUS: Record<
@@ -97,70 +102,70 @@ export const ORDER_STATUS: Record<
   { label: string; description: string; badge: string; dot: string }
 > = {
   pending: {
-    label: "En attente",
-    description: "Commande reçue, en attente de confirmation.",
+    label: "In attesa",
+    description: "Ordine ricevuto, in attesa di conferma.",
     badge: "bg-amber-50 text-amber-700 ring-amber-200",
     dot: "bg-amber-500",
   },
   processing: {
-    label: "En préparation",
-    description: "Il tuo ordine est en cours de préparation.",
+    label: "In preparazione",
+    description: "Il tuo ordine è in preparazione.",
     badge: "bg-sky-50 text-sky-700 ring-sky-200",
     dot: "bg-sky-500",
   },
   shipped: {
-    label: "Expédiée",
-    description: "Il tuo ordine est en route.",
+    label: "Spedito",
+    description: "Il tuo ordine è in viaggio.",
     badge: "bg-violet-50 text-violet-700 ring-violet-200",
     dot: "bg-violet-500",
   },
   delivered: {
-    label: "Livrée",
-    description: "Il tuo ordine a été livrée.",
+    label: "Consegnato",
+    description: "Il tuo ordine è stato consegnato.",
     badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
     dot: "bg-emerald-500",
   },
   cancelled: {
-    label: "Annulée",
-    description: "Cette commande a été annulée.",
+    label: "Annullato",
+    description: "Questo ordine è stato annullato.",
     badge: "bg-rose-50 text-rose-700 ring-rose-200",
     dot: "bg-rose-500",
   },
 };
 
 export const PAYMENT_STATUS: Record<PaymentStatus, { label: string; badge: string }> = {
-  pending: { label: "En attente", badge: "bg-amber-50 text-amber-700 ring-amber-200" },
-  paid: { label: "Payé", badge: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
-  failed: { label: "Échoué", badge: "bg-rose-50 text-rose-700 ring-rose-200" },
-  refunded: { label: "Remboursé", badge: "bg-stone-100 text-stone-600 ring-stone-200" },
+  pending: { label: "In attesa", badge: "bg-amber-50 text-amber-700 ring-amber-200" },
+  paid: { label: "Pagato", badge: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
+  failed: { label: "Non riuscito", badge: "bg-rose-50 text-rose-700 ring-rose-200" },
+  refunded: { label: "Rimborsato", badge: "bg-stone-100 text-stone-600 ring-stone-200" },
 };
 
 export const PAYMENT_METHOD_LABELS = {
-  kkiapay: "Paiement en ligne (carte, PayPal, virement)",
+  kkiapay: "Pagamento online (carta, PayPal, bonifico)",
   cod: "Pagamento alla consegna",
 } as const;
 
 export const SORT_OPTIONS = [
-  { value: "featured", label: "Nos sélections" },
-  { value: "price-asc", label: "Prezzo croissant" },
-  { value: "price-desc", label: "Prezzo décroissant" },
-  { value: "newest", label: "Nouveautés" },
-  { value: "rating", label: "Mieux notés" },
+  { value: "featured", label: "Selezioni in evidenza" },
+  { value: "price-asc", label: "Prezzo crescente" },
+  { value: "price-desc", label: "Prezzo decrescente" },
+  { value: "newest", label: "Novità" },
+  { value: "rating", label: "Più votati" },
 ] as const;
 
 export const NAV_LINKS = [
   { href: "/boutique", label: "Tutto il catalogo" },
-  { href: "/boutique?categorie=buches", label: "Bûches" },
+  { href: "/boutique?categorie=buches", label: "Legna" },
   { href: "/boutique?categorie=granules", label: "Pellet" },
-  { href: "/boutique?categorie=charbon", label: "Charbon" },
+  { href: "/boutique?categorie=charbon", label: "Carbone" },
   { href: "/boutique?categorie=allume-feu", label: "Accendifuoco" },
-  { href: "/boutique?categorie=accessoires", label: "Accessoires" },
+  { href: "/boutique?categorie=accessoires", label: "Accessori" },
 ] as const;
 
 export const ORDER_STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
-  { value: "pending", label: "En attente" },
-  { value: "processing", label: "En préparation" },
-  { value: "shipped", label: "Expédiée" },
-  { value: "delivered", label: "Livrée" },
-  { value: "cancelled", label: "Annulée" },
+  { value: "pending", label: "In attesa" },
+  { value: "processing", label: "In preparazione" },
+  { value: "shipped", label: "Spedito" },
+  { value: "delivered", label: "Consegnato" },
+  { value: "cancelled", label: "Annullato" },
 ];

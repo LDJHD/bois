@@ -5,12 +5,12 @@ import { AlertCircle, CheckCircle2, Mail, MessageCircle, Send } from "lucide-rea
 import { SITE } from "@/lib/constants";
 
 const SUBJECTS = [
-  "Conseil pour choisir mon bois",
-  "Question sur une commande",
-  "Consegna & délais",
-  "Devis professionnel / gros volume",
-  "Indietro ou échange",
-  "Autre demande",
+  "Consiglio per scegliere la legna",
+  "Domanda su un ordine",
+  "Consegna e tempi",
+  "Preventivo professionale / grandi volumi",
+  "Reso o cambio",
+  "Altra richiesta",
 ];
 
 type FormState = {
@@ -45,12 +45,12 @@ export function ContactForm() {
 
   function messageBody() {
     return [
-      `Bonjour Bois & Flamme,`,
+      "Buongiorno Legna & Fiamma,",
       "",
       form.message.trim(),
       "",
       `— ${form.name.trim()}`,
-      form.contact.trim() ? `Contatto : ${form.contact.trim()}` : "",
+      form.contact.trim() ? `Contatto: ${form.contact.trim()}` : "",
     ]
       .filter((line) => line !== null)
       .join("\n");
@@ -58,9 +58,9 @@ export function ContactForm() {
 
   function validate() {
     const next: Record<string, string> = {};
-    if (form.name.trim().length < 2) next.name = "Indiquez votre nom.";
-    if (form.contact.trim().length < 6) next.contact = "Un téléphone ou un e-mail nous permet de vous répondre.";
-    if (form.message.trim().length < 10) next.message = "Décrivez votre demande en quelques mots.";
+    if (form.name.trim().length < 2) next.name = "Indica il tuo nome.";
+    if (form.contact.trim().length < 6) next.contact = "Un telefono o un'e-mail ci permette di risponderti.";
+    if (form.message.trim().length < 10) next.message = "Descrivi la tua richiesta in poche parole.";
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -78,7 +78,7 @@ export function ContactForm() {
   }
 
   const mailtoHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
-    form.subject || "Demande depuis le site",
+    form.subject || "Richiesta dal sito",
   )}&body=${encodeURIComponent(messageBody())}`;
 
   return (
@@ -86,24 +86,24 @@ export function ContactForm() {
       <div>
         <p className="eyebrow">Scrivici</p>
         <h2 className="mt-1.5 font-display text-[1.65rem] leading-tight text-ink">
-          Parlons de votre feu.
+          Parliamo del tuo fuoco.
         </h2>
         <p className="mt-1.5 text-[0.75rem] leading-relaxed text-ink-soft">
-          Remplissez ce formulaire : il prépare votre message. Vous choisissez ensuite de l’envoyer
-          par WhatsApp ou par e-mail.
+          Compila questo modulo: prepara il tuo messaggio. Poi scegli se inviarlo
+          tramite WhatsApp o e-mail.
         </p>
       </div>
 
       <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-            Votre nom <span className="text-brand-600">*</span>
+            Il tuo nome <span className="text-brand-600">*</span>
           </label>
           <input
             id="contact-name"
             value={form.name}
             onChange={(event) => update("name", event.target.value)}
-            placeholder="Camille Laurent"
+            placeholder="Marco Rossi"
             autoComplete="name"
             className="field"
           />
@@ -111,13 +111,13 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="contact-detail" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-            Telefono ou e-mail <span className="text-brand-600">*</span>
+            Telefono o e-mail <span className="text-brand-600">*</span>
           </label>
           <input
             id="contact-detail"
             value={form.contact}
             onChange={(event) => update("contact", event.target.value)}
-            placeholder="+33 6 12 34 56 78"
+            placeholder="+39 333 123 45 67"
             autoComplete="tel"
             className="field"
           />
@@ -149,7 +149,7 @@ export function ContactForm() {
             rows={5}
             value={form.message}
             onChange={(event) => update("message", event.target.value)}
-            placeholder="Bonjour, je chauffe un salon de 35 m² avec un poêle à bois et je cherche une palette de bûches sèches…"
+            placeholder="Buongiorno, riscaldo un soggiorno di 35 m² con una stufa a legna e cerco un bancale di legna secca…"
             className="field resize-none"
           />
           {errors.message ? <p className="mt-1 text-[0.65rem] text-rose-600">{errors.message}</p> : null}
@@ -159,30 +159,30 @@ export function ContactForm() {
       {sent ? (
         <p className="mt-4 flex items-start gap-2 rounded-xl border border-forest-500/20 bg-forest-50 p-3.5 text-[0.72rem] text-forest-700">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-          Il tuo messaggio est prêt. Si WhatsApp ne s’est pas ouvert, utilisez le bouton e-mail
-          ci-dessous.
+          Il tuo messaggio è pronto. Se WhatsApp non si apre, usa il pulsante e-mail
+          qui sotto.
         </p>
       ) : null}
 
       <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
         <button type="submit" className="btn-primary flex-1 !py-3">
           <MessageCircle className="size-4" />
-          Invia sur WhatsApp
+          Invia su WhatsApp
         </button>
         <a href={mailtoHref} className="btn-secondary flex-1 !py-3">
           <Mail className="size-4 text-brand-600" />
-          Invia par e-mail
+          Invia via e-mail
         </a>
       </div>
 
       <p className="mt-3 flex items-center justify-center gap-1.5 text-[0.62rem] text-ink-muted">
         <Send className="size-3" />
-        Réponse sous 1 jour ouvré · {SITE.hours}
+        Risposta entro 1 giorno lavorativo · {SITE.hours}
       </p>
       {!sent && Object.keys(errors).length > 0 ? (
         <p className="mt-2 flex items-center justify-center gap-1.5 text-[0.62rem] text-rose-600">
           <AlertCircle className="size-3" />
-          Vérifiez les champs signalés.
+          Controlla i campi segnalati.
         </p>
       ) : null}
     </form>

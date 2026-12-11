@@ -28,7 +28,7 @@ export function ProductGallery({
         <Image
           key={current}
           src={current}
-          alt={`${name} — visuel ${active + 1}`}
+          alt={`${name} — immagine ${active + 1}`}
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 46vw"
@@ -48,7 +48,7 @@ export function ProductGallery({
             <button
               type="button"
               onClick={() => go(-1)}
-              aria-label="Image précédente"
+              aria-label="Immagine precedente"
               className="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md backdrop-blur transition hover:bg-white hover:text-brand-700"
             >
               <ChevronLeft className="size-5" />
@@ -56,7 +56,7 @@ export function ProductGallery({
             <button
               type="button"
               onClick={() => go(1)}
-              aria-label="Image suivante"
+              aria-label="Immagine successiva"
               className="absolute right-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-md backdrop-blur transition hover:bg-white hover:text-brand-700"
             >
               <ChevronRight className="size-5" />
@@ -72,7 +72,7 @@ export function ProductGallery({
               key={`${image}-${index}`}
               type="button"
               onClick={() => setActive(index)}
-              aria-label={`Voir le visuel ${index + 1}`}
+              aria-label={`Vedi immagine ${index + 1}`}
               className={cn(
                 "relative aspect-square overflow-hidden rounded-xl border-2 bg-cream transition",
                 active === index

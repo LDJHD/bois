@@ -86,7 +86,7 @@ export function detectAssistantLanguage(raw: string): AssistantLanguage {
   ) {
     return "it";
   }
-  return "fr";
+  return "it";
 }
 
 type Intent =
@@ -324,7 +324,7 @@ const COPY: Copy = {
       `Aucun double débit n’est effectué. Le montant minimum d’une commande est de ${MIN_ORDER_TOTAL} €, livraison calculée selon la destination.`,
     delivery:
       `Nous livrons à Paris, Lyon, Marseille, Bordeaux, Lille, Bruxelles, Genève, Zurich, Berlin, Munich, Vienne, Amsterdam, Luxembourg, Londres, Milan, Madrid et dans toute l’Europe.\n\n` +
-      `Les frais dépendent de la destination et sont affichés avant paiement : Paris 24–48 h, Europe 3–6 giorni. La livraison est offerte da ${FREE_DELIVERY_THRESHOLD} € d’achat.`,
+      `Les frais dépendent de la destination et sont affichés avant paiement : Paris 24-48 h, Europe 3-6 jours. La livraison est offerte dès ${FREE_DELIVERY_THRESHOLD} € d’achat.`,
     minimum:
       `Le montant minimum d’une commande est de ${MIN_ORDER_TOTAL} € (hors livraison). ` +
       `Pour les produits à petit prix, le panier démarre à 3 ou 4 unités selon la référence, afin de garantir un conditionnement de qualité. ` +
@@ -346,7 +346,7 @@ const COPY: Copy = {
     thanks:
       `Avec plaisir ! Si vous avez une autre question sur votre commande, la livraison ou le paiement, je suis là.`,
     fallback:
-      `Je suis l’assistant Bois & Flamme : je réponds aux questions sur les produits, la livraison, le paiement et le suivi de commande. ` +
+      `Je suis l’assistant Legna & Fiamma : je réponds aux questions sur les produits, la livraison, le paiement et le suivi de commande. ` +
       `Posez-moi votre question, ou écrivez à ${SUPPORT_EMAIL} pour une demande particulière.`,
   },
   de: {
@@ -380,7 +380,7 @@ const COPY: Copy = {
       `Hallo! Ich helfe Ihnen gerne bei der Wahl des Holzes, bei Lieferung, Zahlung oder der Sendungsverfolgung. Was möchten Sie wissen?`,
     thanks: `Gern geschehen! Wenn Sie noch eine Frage zu Bestellung, Lieferung oder Zahlung haben, bin ich für Sie da.`,
     fallback:
-      `Ich bin der Bois & Flamme Assistent und beantworte Fragen zu Produkten, Lieferung, Zahlung und Bestellverfolgung. ` +
+      `Ich bin der Legna & Fiamma Assistent und beantworte Fragen zu Produkten, Lieferung, Zahlung und Bestellverfolgung. ` +
       `Stellen Sie Ihre Frage, oder schreiben Sie an ${SUPPORT_EMAIL} für ein besonderes Anliegen.`,
   },
   en: {
@@ -414,7 +414,7 @@ const COPY: Copy = {
       `Hello! I can help you choose your wood, understand delivery and payment, or track an order. What would you like to know?`,
     thanks: `You’re welcome! If you have another question about your order, delivery or payment, I’m here.`,
     fallback:
-      `I’m the Bois & Flamme assistant. I answer questions about products, delivery, payment and order tracking. ` +
+      `I’m the Legna & Fiamma assistant. I answer questions about products, delivery, payment and order tracking. ` +
       `Ask me anything, or email ${SUPPORT_EMAIL} for a specific request.`,
   },
   it: {
@@ -443,13 +443,13 @@ const COPY: Copy = {
       `Offriamo legna secca di faggio, quercia, carpino, frassino, robinia, betulla/ontano, pellet DINplus, carbone, accendifuoco e accessori. ` +
       `Dimmi che tipo di stufa/camino hai e il volume che ti serve: ti consiglio il prodotto giusto.`,
     contact:
-      `Il nostro team è disponibile dal lunedì al sabato, 8:00–19:00 (CET) al ${SUPPORT_PHONE} o via e-mail a ${SUPPORT_EMAIL}. ` +
+      `Il nostro team è disponibile dal lunedì al sabato, 8:00-19:00 (CET) al ${SUPPORT_PHONE} o via e-mail a ${SUPPORT_EMAIL}. ` +
       `Per un ordine, puoi usare anche la messaggistica sicura per tenere tutto in un unico posto.`,
     greeting:
       `Ciao! Posso aiutarti a scegliere la legna, capire consegna e pagamento o seguire un ordine. Cosa ti serve?`,
     thanks: `Prego! Se hai altre domande su ordine, consegna o pagamento, sono qui.`,
     fallback:
-      `Sono l’assistente di Bois & Flamme. Rispondo a domande su prodotti, consegna, pagamento e ordini. ` +
+      `Sono l’assistente di Legna & Fiamma. Rispondo a domande su prodotti, consegna, pagamento e ordini. ` +
       `Scrivimi pure, oppure contatta ${SUPPORT_EMAIL} per una richiesta specifica.`,
   },
   zh: {
@@ -477,12 +477,12 @@ const COPY: Copy = {
       `我们提供干燥橡木和山毛榉木柴、DINplus 颗粒燃料、木炭、引火材料和配件。` +
       `请告诉我您的壁炉或炉具类型、需要供暖的面积，以及木材是否需即开即用，我会为您推荐。`,
     contact:
-      `我们的团队每周一至周六 8:00–19:00（欧洲中部时间）为您服务，电话 ${SUPPORT_PHONE}，邮箱 ${SUPPORT_EMAIL}。` +
+      `我们的团队每周一至周六 8:00-19:00（欧洲中部时间）为您服务，电话 ${SUPPORT_PHONE}，邮箱 ${SUPPORT_EMAIL}。` +
       `如已有订单，也可以使用安全消息中心，方便保留全部沟通记录。`,
     greeting: `您好！我可以帮您选择木柴、了解配送和付款方式，或查询订单。请问有什么可以帮您？`,
     thanks: `不客气！如果您还有关于订单、配送或付款的问题，随时问我。`,
     fallback:
-      `我是 Bois & Flamme 助手，可以回答产品、配送、付款和订单查询相关问题。` +
+      `我是 Legna & Fiamma 助手，可以回答产品、配送、付款和订单查询相关问题。` +
       `请直接提问，或发送邮件至 ${SUPPORT_EMAIL} 咨询特殊需求。`,
   },
 };
@@ -494,16 +494,16 @@ export function localAssistantReply(raw: string, forcedLanguage?: AssistantLangu
   return { reply: table[intent], language, source: "local" };
 }
 
-const SYSTEM_PROMPT = `Tu es l'assistant client de ${SITE.name} (${SITE.domain}), boutique de bois de chauffage premium livré en Europe.
-Règles absolues :
-- Réponds uniquement aux questions des clients : produits, choix du bois, livraison, paiement, suivi de commande, retours, contact.
-- Refuse poliment toute question interne ou sensible : administration, mots de passe, base de données, autres clients, marges, salariés, code source. Redirige vers ${SUPPORT_EMAIL}.
-- Ne promets jamais un remboursement immédiat ni un paiement encaissé sans vérification.
-- Le montant minimum d'une commande est de ${MIN_ORDER_TOTAL} €. Certains produits démarrent à 3 ou 4 unités.
-- Les frais de livraison dépendent de la destination et sont affichés avant paiement. Consegna gratuita da ${FREE_DELIVERY_THRESHOLD} €.
-- Si le serveur de paiement n'a pas répondu, la commande est enregistrée et le client doit utiliser la messagerie sécurisée de sa commande ; aucun double débit.
-- Réponds dans la langue du client (italien, français, allemand, anglais, chinois ou autre langue demandée). Sois chaleureux, précis et concis (max 120 mots).
-- Ne prétends pas avoir accès au dossier d'un client : invite-le à utiliser le lien de sa commande.`;
+const SYSTEM_PROMPT = `Sei l'assistente clienti di ${SITE.name} (${SITE.domain}), negozio di legna da ardere premium con consegna in Europa.
+Regole assolute:
+- Rispondi solo alle domande dei clienti: prodotti, scelta della legna, consegna, pagamento, tracciamento ordine, resi, contatto.
+- Rifiuta con cortesia qualsiasi domanda interna o sensibile: amministrazione, password, database, altri clienti, margini, dipendenti, codice sorgente. Reindirizza a ${SUPPORT_EMAIL}.
+- Non promettere mai un rimborso immediato né un pagamento incassato senza verifica.
+- L'importo minimo di un ordine è di ${MIN_ORDER_TOTAL} €. Alcuni prodotti partono da 3 o 4 unità.
+- Le spese di consegna dipendono dalla destinazione e sono mostrate prima del pagamento. Consegna gratuita da ${FREE_DELIVERY_THRESHOLD} €.
+- Se il server di pagamento non ha risposto, l'ordine è registrato e il cliente deve usare la messaggistica sicura del proprio ordine; nessun doppio addebito.
+- Rispondi nella lingua del cliente (italiano, francese, tedesco, inglese, cinese o altra lingua richiesta). Sii cordiale, preciso e conciso (max 120 parole).
+- Non fingere di avere accesso al dossier di un cliente: invitalo a usare il link del suo ordine.`;
 
 async function openAiReply(
   messages: AssistantTurn[],
@@ -541,7 +541,7 @@ async function openAiReply(
     if (!content) return null;
     return { reply: content, language, source: "openai" };
   } catch (error) {
-    console.warn("[assistant] OpenAI indisponible, réponse locale utilisée.", error);
+    console.warn("[assistant] OpenAI non disponibile, usata risposta locale.", error);
     return null;
   }
 }
@@ -565,7 +565,7 @@ export async function answerAssistant(messages: AssistantTurn[], locale?: string
   const language = hinted ?? detected;
   const local = localAssistantReply(text, language);
 
-  // Les sujets internes sont tougiorni bloqués localement, même si OpenAI est configuré.
+  // I temi interni sono sempre bloccati localmente, anche se OpenAI è configurato.
   if (detectIntent(text) === "admin") return local;
 
   const remote = await openAiReply(messages, language);

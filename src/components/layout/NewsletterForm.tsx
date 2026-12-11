@@ -19,9 +19,9 @@ export function NewsletterForm() {
         body: JSON.stringify({ email }),
       });
       const data = (await response.json()) as { message?: string };
-      if (!response.ok) throw new Error(data.message || "Inscription impossible.");
+      if (!response.ok) throw new Error(data.message || "Iscrizione non possibile.");
       setState("success");
-      setMessage(data.message || "Grazie ! Vous êtes bien inscrit·e.");
+      setMessage(data.message || "Grazie! Iscrizione completata.");
       setEmail("");
     } catch (error) {
       setState("error");
@@ -48,8 +48,8 @@ export function NewsletterForm() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          placeholder="votre@email.com"
-          aria-label="Votre adresse e-mail"
+          placeholder="tua@email.com"
+          aria-label="Il tuo indirizzo e-mail"
           className="h-11 min-w-0 flex-1 rounded-xl border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-stone-500"
         />
         <button
@@ -58,12 +58,12 @@ export function NewsletterForm() {
           className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-sm font-bold text-white transition hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {state === "loading" ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
-          Je m&apos;inscris
+          Iscriviti
         </button>
       </div>
       {state === "error" ? <p className="mt-2 text-xs text-rose-300">{message}</p> : null}
       <p className="mt-2 text-[0.68rem] text-stone-500">
-        En vous inscrivant, vous acceptez de recevoir nos e-mails. Désinscription en un clic.
+        Iscrivendoti accetti di ricevere le nostre e-mail. Disiscrizione con un clic.
       </p>
     </form>
   );

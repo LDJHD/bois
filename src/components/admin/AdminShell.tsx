@@ -17,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { logoutAction } from "@/app/admin/actions";
+import { logoutAction } from "@/app/admin/logout-action";
 import { cn, getInitials } from "@/lib/utils";
 
 const navItems = [
@@ -31,7 +31,7 @@ const navItems = [
 const titles: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/commandes": "Ordini",
-  "/admin/messages": "Messaggi client",
+  "/admin/messages": "Messaggi clienti",
   "/admin/produits": "Prodotti",
   "/admin/parametres": "Impostazioni",
 };
@@ -42,11 +42,11 @@ function isActive(pathname: string, href: string, exact = false) {
 }
 
 function currentTitle(pathname: string) {
-  if (pathname.startsWith("/admin/commandes/")) return "Détail de la commande";
-  if (pathname.startsWith("/admin/messages/")) return "Conversation client";
+  if (pathname.startsWith("/admin/commandes/")) return "Dettaglio ordine";
+  if (pathname.startsWith("/admin/messages/")) return "Conversazione cliente";
   if (pathname.startsWith("/admin/produits/nouveau")) return "Nuovo prodotto";
-  if (pathname.startsWith("/admin/produits/")) return "Modifica le produit";
-  return titles[pathname] || "Administration";
+  if (pathname.startsWith("/admin/produits/")) return "Modifica prodotto";
+  return titles[pathname] || "Amministrazione";
 }
 
 export function AdminShell({
@@ -69,7 +69,7 @@ export function AdminShell({
           type="button"
           onClick={() => setOpen(false)}
           className="grid size-8 place-items-center rounded-full border border-white/10 text-stone-300 lg:hidden"
-          aria-label="Chiudi le menu"
+          aria-label="Chiudi menu"
         >
           <X className="size-4" />
         </button>
@@ -78,15 +78,15 @@ export function AdminShell({
       <div className="mx-4 rounded-xl border border-white/10 bg-gradient-to-br from-brand-600/20 to-transparent p-3">
         <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-brand-300">
           <Flame className="size-3" />
-          Espace gestion
+          Area gestione
         </p>
         <p className="mt-1 text-[0.72rem] leading-snug text-stone-300">
-          Paris · saison {new Date().getFullYear()}
+          Italia · stagione {new Date().getFullYear()}
         </p>
       </div>
 
       <nav className="mt-6 flex-1 space-y-1 px-3">
-        <p className="px-2 pb-2 text-[0.56rem] font-bold uppercase tracking-[0.18em] text-stone-500">Pilotage</p>
+        <p className="px-2 pb-2 text-[0.56rem] font-bold uppercase tracking-[0.18em] text-stone-500">Gestione</p>
         {navItems.map((item) => {
           const active = isActive(pathname, item.href, item.exact);
           return (
@@ -132,7 +132,7 @@ export function AdminShell({
           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.8rem] font-semibold text-stone-400 transition hover:bg-white/5 hover:text-white"
         >
           <Package className="size-4 text-stone-500" />
-          Aggiungi un produit
+          Aggiungi un prodotto
           <span className="ml-auto rounded-full bg-brand-600 px-1.5 text-[0.55rem] font-bold text-white">+</span>
         </Link>
       </nav>
@@ -145,21 +145,21 @@ export function AdminShell({
           <div className="min-w-0 flex-1">
             <p className="truncate text-[0.74rem] font-bold text-white">{user.name}</p>
             <p className="truncate text-[0.62rem] text-stone-400">
-              {user.role === "owner" ? "Propriétaire" : "Gestionnaire"}
+              {user.role === "owner" ? "Proprietario" : "Gestore"}
             </p>
           </div>
           <form action={logoutAction}>
             <button
               type="submit"
               className="grid size-8 place-items-center rounded-lg text-stone-400 transition hover:bg-rose-500/15 hover:text-rose-300"
-              aria-label="Se déconnecter"
-              title="Se déconnecter"
+              aria-label="Disconnettersi"
+              title="Disconnettersi"
             >
               <LogOut className="size-4" />
             </button>
           </form>
         </div>
-        <p className="mt-2 text-center text-[0.55rem] text-stone-600">Bois & Flamme · console v1.0</p>
+        <p className="mt-2 text-center text-[0.55rem] text-stone-600">Bois &amp; Flamme · console v1.0</p>
       </div>
     </div>
   );
@@ -174,7 +174,7 @@ export function AdminShell({
             type="button"
             onClick={() => setOpen(false)}
             className="absolute inset-0 animate-fade-in bg-ink/60 backdrop-blur-sm"
-            aria-label="Chiudi le menu"
+            aria-label="Chiudi menu"
           />
           <div className="animate-slide-in-left absolute inset-y-0 left-0 w-[85%] max-w-[17rem]">{sidebar}</div>
         </div>
@@ -187,12 +187,12 @@ export function AdminShell({
               type="button"
               onClick={() => setOpen(true)}
               className="grid size-9 place-items-center rounded-full border border-sand bg-white text-ink lg:hidden"
-              aria-label="Ouvrir le menu"
+              aria-label="Apri menu"
             >
               <Menu className="size-4" />
             </button>
             <div className="min-w-0">
-              <p className="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-ink-muted">Administration</p>
+              <p className="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-ink-muted">Amministrazione</p>
               <h1 className="truncate text-[0.95rem] font-bold text-ink">{currentTitle(pathname)}</h1>
             </div>
             <div className="ml-auto flex items-center gap-2">

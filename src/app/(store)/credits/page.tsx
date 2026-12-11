@@ -4,32 +4,32 @@ import Link from "next/link";
 import { ChevronRight, ExternalLink, ImageIcon, Type } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Crédits & remerciements",
+  title: "Crediti e ringraziamenti",
   description:
-    "Crédits photographiques, polices et licences utilisées pour la boutique Bois & Flamme.",
+    "Crediti fotografici, font e licenze utilizzate per il negozio Legna & Fiamma.",
 };
 
 const pexels = [
-  { id: "10759626", label: "Réserve de bois et poêle", file: "/images/hero.jpg" },
-  { id: "11664583", label: "Intérieur chaleureux", file: "/images/hero-alt.jpg" },
-  { id: "5551175", label: "Flambée de cheminée", file: "/images/promo.jpg" },
-  { id: "6832351", label: "Ambiance feu de bois", file: "/images/ambiance.jpg" },
-  { id: "9952631", label: "Détail de bûches", file: "/images/detail-buches.jpg" },
-  { id: "5551173", label: "Feu vif", file: "/images/detail-feu.jpg" },
-  { id: "8914490", label: "Cendres et braises", file: "/images/detail-cendre.jpg" },
-  { id: "11483251", label: "Pellet de bois", file: "/images/detail-pellets.jpg" },
-  { id: "5803416", label: "Bûches de hêtre", file: "/images/product-buches-hetre.jpg" },
+  { id: "10759626", label: "Scorta di legna e stufa", file: "/images/hero.jpg" },
+  { id: "11664583", label: "Interno accogliente", file: "/images/hero-alt.jpg" },
+  { id: "5551175", label: "Fiamma del camino", file: "/images/promo.jpg" },
+  { id: "6832351", label: "Atmosfera fuoco di legna", file: "/images/ambiance.jpg" },
+  { id: "9952631", label: "Dettaglio dei ceppi", file: "/images/detail-buches.jpg" },
+  { id: "5551173", label: "Fuoco vivo", file: "/images/detail-feu.jpg" },
+  { id: "8914490", label: "Cenere e braci", file: "/images/detail-cendre.jpg" },
+  { id: "11483251", label: "Pellet di legno", file: "/images/detail-pellets.jpg" },
+  { id: "5803416", label: "Ceppi di faggio", file: "/images/product-buches-hetre.jpg" },
   { id: "19757403", label: "Pellet premium", file: "/images/product-granules.jpg" },
   { id: "266455", label: "Carbone di legna", file: "/images/product-charbon-25.jpg" },
-  { id: "8021316", label: "Charbon en sac", file: "/images/product-charbon.jpg" },
-  { id: "34176198", label: "Accendifuoco naturels", file: "/images/product-allume-feu.jpg" },
-  { id: "8721217", label: "Poêle à bois", file: "/images/product-poele.jpg" },
-  { id: "4148362", label: "Bûches de chêne", file: "/images/product-buches-chene.jpg" },
-  { id: "10004391", label: "Bois de teck", file: "/images/product-buches-teck.jpg" },
-  { id: "7883964", label: "Eucalyptus", file: "/images/product-eucalyptus.jpg" },
-  { id: "1998499", label: "Hache fendoir", file: "/images/product-hache.jpg" },
-  { id: "8951846", label: "Poêle vintage", file: "/images/product-poele-vintage.jpg" },
-  { id: "5582212", label: "Bois d’allumage", file: "/images/product-allumage.jpg" },
+  { id: "8021316", label: "Carbone in sacco", file: "/images/product-charbon.jpg" },
+  { id: "34176198", label: "Accendifuoco naturali", file: "/images/product-allume-feu.jpg" },
+  { id: "8721217", label: "Stufa a legna", file: "/images/product-poele.jpg" },
+  { id: "4148362", label: "Ceppi di quercia", file: "/images/product-buches-chene.jpg" },
+  { id: "10004391", label: "Legna di teak", file: "/images/product-buches-teck.jpg" },
+  { id: "7883964", label: "Eucalipto", file: "/images/product-eucalyptus.jpg" },
+  { id: "1998499", label: "Ascia spaccalegna", file: "/images/product-hache.jpg" },
+  { id: "8951846", label: "Stufa vintage", file: "/images/product-poele-vintage.jpg" },
+  { id: "5582212", label: "Legna da accensione", file: "/images/product-allumage.jpg" },
 ];
 
 export default function CreditsPage() {
@@ -41,21 +41,21 @@ export default function CreditsPage() {
             Home
           </Link>
           <ChevronRight className="size-3" />
-          <span className="text-ink">Crédits</span>
+          <span className="text-ink">Crediti</span>
         </div>
       </div>
 
       <section className="container-page py-9 lg:py-12">
         <div className="max-w-3xl">
-          <p className="eyebrow">Derrière les images</p>
+          <p className="eyebrow">Dietro le immagini</p>
           <h1 className="mt-3 text-balance font-display text-[2.5rem] leading-[0.99] tracking-[-0.04em] sm:text-[3.3rem]">
-            Crédits &
-            <span className="italic text-brand-600"> remerciements.</span>
+            Crediti e
+            <span className="italic text-brand-600"> ringraziamenti.</span>
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-            Les photographies de la boutique proviennent de banques d’images libres. Grazie aux
-            photographes et aux projets qui les rendent disponibles. Les images sont recadrées pour
-            l’affichage, sans altérer leur sens.
+            Le fotografie del negozio provengono da banche immagini libere. Grazie ai
+            fotografi e ai progetti che le rendono disponibili. Le immagini sono ritagliate per
+            la visualizzazione, senza alterarne il senso.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export default function CreditsPage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-sand bg-cream">
               <Image
                 src="/images/product-buches-compressees.jpg"
-                alt="Bûches compressées issues de biomasse"
+                alt="Ceppi compressi da biomassa"
                 fill
                 sizes="160px"
                 className="object-cover"
@@ -79,11 +79,11 @@ export default function CreditsPage() {
                 Compressed wood briquettes from bush biomass Namibia
               </p>
               <p className="mt-1 text-[0.72rem] leading-relaxed text-ink-soft">
-                Auteur : Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) — Bush
+                Autore: Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) — Bush
                 Control and Biomass Utilisation Project.
               </p>
               <p className="mt-1.5 text-[0.68rem] text-ink-muted">
-                Licence{" "}
+                Licenza{" "}
                 <a
                   href="https://creativecommons.org/licenses/by-sa/4.0/"
                   target="_blank"
@@ -92,7 +92,7 @@ export default function CreditsPage() {
                 >
                   CC BY-SA 4.0
                 </a>
-                . Image recadrée pour la fiche produit.
+                . Immagine ritagliata per la scheda prodotto.
               </p>
               <a
                 href="https://commons.wikimedia.org/wiki/File:Compressed_wood_briquettes_from_bush_biomass_Namibia.jpg"
@@ -100,7 +100,7 @@ export default function CreditsPage() {
                 rel="noreferrer"
                 className="mt-3 inline-flex items-center gap-1.5 text-[0.72rem] font-bold text-brand-700 transition hover:text-brand-800"
               >
-                Voir le fichier original
+                Vedi il file originale
                 <ExternalLink className="size-3" />
               </a>
             </div>
@@ -112,7 +112,7 @@ export default function CreditsPage() {
             <div>
               <h2 className="font-display text-[1.6rem] leading-tight text-ink">Pexels</h2>
               <p className="mt-1 text-[0.72rem] text-ink-soft">
-                Utilisées selon la licence Pexels, qui autorise l’usage commercial.
+                Utilizzate secondo la licenza Pexels, che autorizza l'uso commerciale.
               </p>
             </div>
             <a
@@ -121,7 +121,7 @@ export default function CreditsPage() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-[0.72rem] font-bold text-brand-700 transition hover:text-brand-800"
             >
-              Lire la licence
+              Leggi la licenza
               <ExternalLink className="size-3" />
             </a>
           </div>
@@ -157,7 +157,7 @@ export default function CreditsPage() {
           <div className="rounded-2xl border border-sand bg-white p-5 shadow-card">
             <div className="flex items-center gap-2">
               <Type className="size-4 text-brand-600" />
-              <h2 className="text-[0.85rem] font-bold text-ink">Polices</h2>
+              <h2 className="text-[0.85rem] font-bold text-ink">Font</h2>
             </div>
             <ul className="mt-3 space-y-2 text-[0.72rem] leading-relaxed text-ink-soft">
               <li>
@@ -170,21 +170,21 @@ export default function CreditsPage() {
               </li>
             </ul>
             <p className="mt-3 text-[0.66rem] text-ink-muted">
-              Chargées et auto-hébergées via <code className="rounded bg-ivory px-1 py-0.5">next/font/google</code>.
+              Caricati e auto-ospitati tramite <code className="rounded bg-ivory px-1 py-0.5">next/font/google</code>.
             </p>
           </div>
 
           <div className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-            <h2 className="text-[0.85rem] font-bold text-ink">Icônes & logiciels</h2>
+            <h2 className="text-[0.85rem] font-bold text-ink">Icone e software</h2>
             <p className="mt-2.5 text-[0.72rem] leading-relaxed text-ink-soft">
-              Icônes <strong className="text-ink">Lucide</strong> (licence ISC). Site construit avec
+              Icone <strong className="text-ink">Lucide</strong> (licenza ISC). Sito realizzato con
               Next.js, React, Tailwind CSS, MySQL/MariaDB, <code className="rounded bg-ivory px-1 py-0.5">mysql2</code>,{" "}
               <code className="rounded bg-ivory px-1 py-0.5">jose</code>,{" "}
-              <code className="rounded bg-ivory px-1 py-0.5">bcryptjs</code> et{" "}
+              <code className="rounded bg-ivory px-1 py-0.5">bcryptjs</code> e{" "}
               <code className="rounded bg-ivory px-1 py-0.5">zod</code>.
             </p>
             <p className="mt-3 text-[0.66rem] text-ink-muted">
-              Les marques et noms cités appartiennent à leurs propriétaires respectifs.
+              I marchi e i nomi citati appartengono ai rispettivi proprietari.
             </p>
           </div>
         </div>

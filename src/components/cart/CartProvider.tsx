@@ -90,7 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addItem = useCallback(
     (item: AddPayload, quantity = 1) => {
       if (item.stock <= 0) {
-        setToast({ message: "Ce produit est momentanément épuisé.", tone: "error" });
+        setToast({ message: "Questo prodotto è momentaneamente esaurito.", tone: "error" });
         return;
       }
       const minimum = Math.max(getMinimumQuantity(item.price), item.minQuantity || 1);
@@ -101,13 +101,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
           const nextQuantity = Math.min(item.stock, existing.quantity + safeQuantity);
           if (nextQuantity === existing.quantity) {
             setToast({
-              message: `Stock maximum atteint pour ${item.name}.`,
+              message: `Quantità massima raggiunta per ${item.name}.`,
               tone: "error",
             });
             return current;
           }
           setToast({
-            message: `${item.name} ajouté au panier (${nextQuantity}).`,
+            message: `${item.name} aggiunto al carrello (${nextQuantity}).`,
             tone: "success",
           });
           return current.map((entry) =>
@@ -118,8 +118,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setToast({
           message:
             minimum > 1
-              ? `${item.name} ajouté au panier (minimum ${minimum} unités).`
-              : `${item.name} ajouté au panier.`,
+              ? `${item.name} aggiunto al carrello (minimo ${minimum} unità).`
+              : `${item.name} aggiunto al carrello.`,
           tone: "success",
         });
         return [...current, { ...item, quantity: nextQuantity, minQuantity: minimum }];
@@ -193,7 +193,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
                   onClick={() => setToast(null)}
                 >
                   <ShoppingBag className="size-3.5" />
-                  Voir mon panier
+                  Vedi il mio carrello
                 </Link>
               ) : null}
             </div>
@@ -214,6 +214,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCart(): CartContextValue {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart doit être utilisé dans un CartProvider.");
+  if (!context) throw new Error("useCart deve essere usato dentro un CartProvider.");
   return context;
 }

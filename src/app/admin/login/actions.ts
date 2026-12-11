@@ -9,8 +9,8 @@ export type LoginState = {
 };
 
 const schema = z.object({
-  email: z.string().trim().email("Indirizzo e-mail invalide."),
-  password: z.string().min(1, "Mot de passe requis."),
+  email: z.string().trim().email("Indirizzo e-mail non valido."),
+  password: z.string().min(1, "La password è obbligatoria."),
 });
 
 export async function loginAction(_prevState: LoginState, formData: FormData): Promise<LoginState> {
@@ -20,7 +20,7 @@ export async function loginAction(_prevState: LoginState, formData: FormData): P
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message || "Identifiants invalides." };
+    return { error: parsed.error.issues[0]?.message || "Credenziali non valide." };
   }
 
   let user;
@@ -28,11 +28,11 @@ export async function loginAction(_prevState: LoginState, formData: FormData): P
     user = await loginAdmin(parsed.data.email, parsed.data.password);
   } catch (error) {
     console.error("[admin/login]", error);
-    return { error: "Accesso impossible pour le moment. Vérifiez la base de données." };
+    return { error: "Accesso impossibile al momento. Verifica il database." };
   }
 
   if (!user) {
-    return { error: "E-mail ou mot de passe incorrect." };
+    return { error: "E-mail o password non corretti." };
   }
 
   await createAdminSession(user);

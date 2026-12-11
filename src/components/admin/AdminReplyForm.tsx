@@ -7,9 +7,9 @@ import { replyOrderMessageAction, type AdminReplyState } from "@/app/admin/actio
 const initialState: AdminReplyState = { status: "idle" };
 
 const TEMPLATES = [
-  "Bonjour, merci pour votre message. Je vérifie votre dossier et reviens vers vous rapidement.",
-  "Il tuo ordine est bien enregistrée. Voici la procédure sécurisée pour finaliser le paiement :",
-  "Il tuo ordine est en préparation. Nous vous confirmons le créneau de livraison da que possible.",
+  "Buongiorno, grazie per il suo messaggio. Sto verificando la sua pratica e le risponderò rapidamente.",
+  "Il suo ordine è stato registrato correttamente. Ecco la procedura sicura per finalizzare il pagamento:",
+  "Il suo ordine è in preparazione. Le confermeremo la fascia di consegna il prima possibile.",
 ];
 
 export function AdminReplyForm({ orderId, customerName }: { orderId: number; customerName: string }) {
@@ -27,8 +27,8 @@ export function AdminReplyForm({ orderId, customerName }: { orderId: number; cus
     <form action={formAction} className="rounded-2xl border border-sand bg-white p-4 shadow-card sm:p-5">
       <input type="hidden" name="order_id" value={orderId} />
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[0.82rem] font-bold text-ink">Répondre à {customerName.split(" ")[0] || "au client"}</h3>
-        <span className="text-[0.58rem] text-ink-muted">E-mail + messagerie</span>
+        <h3 className="text-[0.82rem] font-bold text-ink">Rispondi a {customerName.split(" ")[0] || "cliente"}</h3>
+        <span className="text-[0.58rem] text-ink-muted">E-mail + messaggistica</span>
       </div>
 
       <div className="hide-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto">
@@ -38,19 +38,18 @@ export function AdminReplyForm({ orderId, customerName }: { orderId: number; cus
             type="button"
             onClick={() => {
               if (!textareaRef.current) return;
-              textareaRef.current.value =
-                index === 0 ? template : `${template}\n\n`;
+              textareaRef.current.value = index === 0 ? template : `${template}\n\n`;
               textareaRef.current.focus();
             }}
             className="shrink-0 rounded-full border border-sand bg-ivory px-2.5 py-1 text-[0.58rem] font-semibold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
           >
-            Modèle {index + 1}
+            Modello {index + 1}
           </button>
         ))}
       </div>
 
       <label htmlFor="admin-reply" className="sr-only">
-        Votre réponse
+        La tua risposta
       </label>
       <textarea
         id="admin-reply"
@@ -59,7 +58,7 @@ export function AdminReplyForm({ orderId, customerName }: { orderId: number; cus
         required
         rows={4}
         maxLength={4000}
-        placeholder="Écrivez votre réponse au client…"
+        placeholder="Scrivi la tua risposta al cliente..."
         className="field mt-3 resize-y text-[0.78rem]"
       />
 
@@ -76,11 +75,11 @@ export function AdminReplyForm({ orderId, customerName }: { orderId: number; cus
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[0.58rem] leading-relaxed text-ink-muted">
-          La réponse est ajoutée à la conversation et envoyée par e-mail au client.
+          La risposta viene aggiunta alla conversazione e inviata per e-mail al cliente.
         </p>
         <button type="submit" disabled={pending} className="btn-primary !px-4 !py-2.5 text-xs">
-          {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
-          {pending ? "Envoi…" : "Invia la réponse"}
+          <span className="inline-flex items-center">{pending ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}</span>
+          <span>{pending ? "Invio..." : "Invia risposta"}</span>
         </button>
       </div>
     </form>

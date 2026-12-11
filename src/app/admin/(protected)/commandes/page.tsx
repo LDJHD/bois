@@ -64,26 +64,26 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Ventes</p>
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Vendite</p>
           <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
             Ordini
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
-            Suivez les paiements, préparez les livraisons et gardez le contact client.
+            Segui i pagamenti, prepara le consegne e resta in contatto con i clienti.
           </p>
         </div>
         <div className="rounded-xl border border-sand bg-white px-4 py-2.5 shadow-card">
-          <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-ink-muted">Encaissé</p>
+          <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-ink-muted">Incassato</p>
           <p className="font-display text-lg leading-tight text-ink">{formatPrice(paidRevenue)}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: "Toutes les commandes", value: allOrders.length, tone: "text-ink" },
-          { label: "En attente", value: pendingCount, tone: "text-amber-700" },
-          { label: "Payées", value: allOrders.filter((order) => order.payment_status === "paid").length, tone: "text-forest-700" },
-          { label: "Carrello moyen", value: formatPrice(averageBasket), tone: "text-brand-700" },
+          { label: "Tutti gli ordini", value: allOrders.length, tone: "text-ink" },
+          { label: "In attesa", value: pendingCount, tone: "text-amber-700" },
+          { label: "Pagati", value: allOrders.filter((order) => order.payment_status === "paid").length, tone: "text-forest-700" },
+          { label: "Carrello medio", value: formatPrice(averageBasket), tone: "text-brand-700" },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl border border-sand bg-white px-4 py-3 shadow-card">
             <p className={`font-display leading-none ${typeof stat.value === "number" ? "text-2xl" : "text-[1.15rem]"} ${stat.tone}`}>
@@ -104,7 +104,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                   status === "all" ? "bg-ink text-white" : "bg-ivory text-ink-soft hover:text-ink"
                 }`}
               >
-                Toutes ({allOrders.length})
+                Tutti ({allOrders.length})
               </Link>
               {ORDER_STATUS_OPTIONS.map((option) => (
                 <Link
@@ -126,20 +126,20 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                 type="search"
                 name="q"
                 defaultValue={params.q || ""}
-                placeholder="Riferimento, client, téléphone…"
+                placeholder="Riferimento, cliente, telefono…"
                 className="h-9 w-full rounded-full border border-sand-dark bg-white pl-8.5 pr-3 text-[0.72rem] outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10"
-                aria-label="Cerca une commande"
+                aria-label="Cerca un ordine"
               />
             </form>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[0.62rem]">
-            <span className="font-semibold text-ink-muted">Paiement :</span>
+            <span className="font-semibold text-ink-muted">Pagamento:</span>
             {[
-              { value: "all", label: "Tous" },
-              { value: "paid", label: "Payés" },
-              { value: "pending", label: "En attente" },
-              { value: "failed", label: "Échoués" },
+              { value: "all", label: "Tutti" },
+              { value: "paid", label: "Pagati" },
+              { value: "pending", label: "In attesa" },
+              { value: "failed", label: "Non riusciti" },
             ].map((option) => (
               <Link
                 key={option.value}
@@ -153,7 +153,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             ))}
             {query ? (
               <Link href={href({ q: undefined })} className="ml-auto font-bold text-brand-700 hover:text-brand-800">
-                Effacer « {params.q} »
+                Cancella « {params.q} »
               </Link>
             ) : null}
           </div>
@@ -165,9 +165,9 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
               <tr>
                 <th className="px-4 py-2.5 font-bold sm:px-5">Riferimento</th>
                 <th className="px-3 py-2.5 font-bold">Cliente</th>
-                <th className="px-3 py-2.5 font-bold">Date</th>
+                <th className="px-3 py-2.5 font-bold">Data</th>
                 <th className="px-3 py-2.5 font-bold">Totale</th>
-                <th className="px-3 py-2.5 font-bold">Paiement</th>
+                <th className="px-3 py-2.5 font-bold">Pagamento</th>
                 <th className="px-3 py-2.5 font-bold">Stato</th>
                 <th className="px-4 py-2.5 text-right font-bold sm:px-5" />
               </tr>
@@ -180,7 +180,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                       {order.reference}
                     </Link>
                     <p className="mt-0.5 text-[0.58rem] text-ink-muted">
-                      {order.payment_method === "kkiapay" ? "Paiement en ligne" : "Pagamento alla consegna"}
+                      {order.payment_method === "kkiapay" ? "Pagamento online" : "Pagamento alla consegna"}
                     </p>
                   </td>
                   <td className="px-3 py-3">
@@ -207,7 +207,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                       href={`/admin/commandes/${order.id}`}
                       className="inline-flex items-center gap-1 rounded-full border border-sand px-2.5 py-1.5 text-[0.62rem] font-bold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
                     >
-                      Ouvrir
+                      Apri
                       <ArrowRight className="size-3" />
                     </Link>
                   </td>
@@ -219,10 +219,10 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                     <span className="mx-auto grid size-12 place-items-center rounded-full bg-cream text-brand-700">
                       <ShoppingBag className="size-6" />
                     </span>
-                    <p className="mt-3 text-sm font-semibold text-ink">Aucune commande ne correspond.</p>
-                    <p className="mt-1 text-[0.7rem] text-ink-muted">Essayez un autre filtre ou une autre recherche.</p>
+                    <p className="mt-3 text-sm font-semibold text-ink">Nessun ordine corrisponde.</p>
+                    <p className="mt-1 text-[0.7rem] text-ink-muted">Prova un altro filtro o un&apos;altra ricerca.</p>
                     <Link href="/admin/commandes" className="mt-4 inline-flex text-[0.7rem] font-bold text-brand-700 hover:text-brand-800">
-                      Réinitialiser les filtres
+                      Reimposta i filtri
                     </Link>
                   </td>
                 </tr>
@@ -232,10 +232,10 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sand px-4 py-3 text-[0.62rem] text-ink-muted sm:px-5">
-          <span>{orders.length} commande{orders.length > 1 ? "s" : ""} affichée{orders.length > 1 ? "s" : ""}</span>
+          <span>{orders.length} ordin{orders.length === 1 ? "e" : "i"} visualizzat{orders.length === 1 ? "o" : "i"}</span>
           <span className="flex items-center gap-3">
-            <span className="flex items-center gap-1"><Clock className="size-3" /> {pendingCount} en attente</span>
-            <span className="flex items-center gap-1"><Banknote className="size-3" /> {formatPrice(paidRevenue)} encaissés</span>
+            <span className="flex items-center gap-1"><Clock className="size-3" /> {pendingCount} in attesa</span>
+            <span className="flex items-center gap-1"><Banknote className="size-3" /> {formatPrice(paidRevenue)} incassati</span>
           </span>
         </div>
       </div>

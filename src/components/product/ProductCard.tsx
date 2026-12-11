@@ -50,7 +50,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             </div>
           ) : (
             <span className="rounded-full bg-white/90 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wide text-ink-soft backdrop-blur">
-              Épuisé
+              Esaurito
             </span>
           )}
         </div>
@@ -58,7 +58,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         {product.stock > 0 && product.stock <= 10 ? (
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-[0.62rem] font-bold text-brand-800 shadow-sm backdrop-blur">
             <Flame className="size-3 text-brand-600" />
-            Plus que {product.stock} en stock
+            Solo {product.stock} disponibili
           </span>
         ) : null}
         {product.stock > 10 ? (
@@ -93,13 +93,13 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               {product.compare_price ? (
                 <span className="mr-1.5 line-through">{formatPrice(product.compare_price)}</span>
               ) : null}
-              {minimum > 1 ? `da ${minimum} unités · ` : ""}
+              {minimum > 1 ? `da ${minimum} unità · ` : ""}
               {product.unit}
             </p>
           </div>
           <Link
             href={`/produit/${product.slug}`}
-            aria-label={`Voir ${product.name}`}
+            aria-label={`Vedi ${product.name}`}
             className="grid size-8 shrink-0 place-items-center rounded-full border border-sand text-ink-muted transition group-hover:border-brand-500 group-hover:bg-brand-600 group-hover:text-white"
           >
             <ArrowUpRight className="size-3.5" />

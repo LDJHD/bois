@@ -60,18 +60,16 @@ type ProductRow = RowDataPacket & {
 
 export async function createPendingOrder(input: CreateOrderInput): Promise<CreatedOrder> {
   const items = input.items.filter((item) => Number.isFinite(item.productId) && Number.isFinite(item.quantity));
-  if (items.length === 0) throw new OrderError("Il tuo carrello est vide.");
-  if (items.length > 30) throw new OrderError("Trop de produits différents dans une même commande.");
-  if (!DELIVERY_CITIES.some((city) => city.name === input.customer.city)) {
-    throw new OrderError("Cette ville de livraison n’est pas desservie.");
-  }
+  if (items.length === 0) throw new OrderError("Il tuo carrello è vuoto.");
+  if (items.length > 30) throw new OrderError("Troppi prodotti diversi in un unico ordine.");
+  // Città libera: se non è in lista usiamo la tariffa di fallback (getDeliveryFee gestisce già il caso).
 
   const merged = new Map<number, number>();
   for (const item of items) {
     const productId = Math.floor(item.productId);
     const quantity = Math.floor(item.quantity);
     if (productId <= 0 || quantity <= 0 || quantity > 99) {
-      throw new OrderError("Quantità invalide dans le panier.");
+      throw new OrderError("Quantità non valida nel carrello.");
     }
     merged.set(productId, (merged.get(productId) || 0) + quantity);
   }
@@ -88,8 +86,8 @@ export async function createPendingOrder(input: CreateOrderInput): Promise<Creat
       ids,
     );
 
-    if (rows.length !== ids.length) throw new OrderError("Un produit du panier n’existe plus.");
-    if (rows.some((row) => !row.is_active)) throw new OrderError("Un produit du panier n’est plus disponible.");
+    if (rows.length !== ids.length) throw new OrderError("Un prodotto nel carrello non esiste più.");
+    if (rows.some((row) => !row.is_active)) throw new OrderError("Un prodotto nel carrello non è più disponibile.");
 
     let subtotal = 0;
     const orderItems = rows.map((product) => {
@@ -97,11 +95,11 @@ export async function createPendingOrder(input: CreateOrderInput): Promise<Creat
       const minimum = getMinimumQuantity(Number(product.price));
       if (quantity < minimum) {
         throw new OrderError(
-          `${product.name} est disponible à partir de ${minimum} unités (${minimum} × ${product.price} €).`,
+          `${product.name} è disponibile a partire da ${minimum} unità (${minimum} × ${product.price} €).`,
         );
       }
       if (product.stock < quantity) {
-        throw new OrderError(`Stock insuffisant pour ${product.name}. Il reste ${product.stock} unité(s).`);
+        throw new OrderError(`Scorte insufficienti per ${product.name}. Ne restano ${product.stock} unità.`);
       }
       const total = Number(product.price) * quantity;
       subtotal += total;
@@ -110,8 +108,8 @@ export async function createPendingOrder(input: CreateOrderInput): Promise<Creat
 
     if (subtotal < MIN_ORDER_TOTAL) {
       throw new OrderError(
-        `Le montant minimum d’une commande est de ${MIN_ORDER_TOTAL} € (hors livraison). ` +
-          `Il vous manque ${MIN_ORDER_TOTAL - subtotal} € pour valider votre panier.`,
+        `L'importo minimo di un ordine è ${MIN_ORDER_TOTAL} € (esclusa la consegna). ` +
+          `Ti mancano ${MIN_ORDER_TOTAL - subtotal} € per validare il carrello.`,
       );
     }
 
@@ -166,7 +164,7 @@ export async function createPendingOrder(input: CreateOrderInput): Promise<Creat
         [item.quantity, item.product.id, item.quantity],
       );
       if (stockResult.affectedRows !== 1) {
-        throw new OrderError(`Le stock de ${item.product.name} vient de changer. Rechargez votre panier.`);
+        throw new OrderError(`Le scorte di ${item.product.name} sono cambiate da un attimo. Ricarica il carrello.`);
       }
     }
 

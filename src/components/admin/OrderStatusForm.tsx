@@ -16,7 +16,7 @@ export function OrderStatusForm({ orderId, current }: { orderId: number; current
       <input type="hidden" name="order_id" value={orderId} />
       <div>
         <label htmlFor="status" className="mb-1.5 block text-[0.68rem] font-semibold text-ink-soft">
-          Nouveau statut
+          Nuovo stato
         </label>
         <select id="status" name="status" defaultValue={current} className="field cursor-pointer !py-2.5 !text-[0.78rem]">
           {ORDER_STATUS_OPTIONS.map((option) => (
@@ -27,8 +27,8 @@ export function OrderStatusForm({ orderId, current }: { orderId: number; current
         </select>
       </div>
       <button type="submit" disabled={pending} className="btn-primary w-full !py-2.5 text-xs">
-        {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-        {pending ? "Mise à jour…" : "Mettre à jour"}
+        <span className="inline-flex items-center">{pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}</span>
+        <span>{pending ? "Aggiornamento..." : "Aggiorna"}</span>
       </button>
       {state.message ? (
         <p
@@ -43,8 +43,8 @@ export function OrderStatusForm({ orderId, current }: { orderId: number; current
         </p>
       ) : null}
       <p className="text-[0.6rem] leading-relaxed text-ink-muted">
-        Passer une commande en « Livrée » encaisse automatiquement un paiement à la livraison.
-        Annulla une commande remet les articles en stock.
+        Passare un ordine a «Consegnata» incassa automaticamente un pagamento in contrassegno.
+        Annullare un ordine rimette gli articoli in stock.
       </p>
     </form>
   );

@@ -26,7 +26,7 @@ export function QuantityStepper({
     <div className="inline-flex items-center overflow-hidden rounded-full border border-sand-dark bg-white">
       <button
         type="button"
-        aria-label="Diminuer la quantité"
+        aria-label="Diminuisci la quantità"
         className={buttonClass}
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={disabled || value <= min}
@@ -44,7 +44,7 @@ export function QuantityStepper({
       </span>
       <button
         type="button"
-        aria-label="Augmenter la quantité"
+        aria-label="Aumenta la quantità"
         className={buttonClass}
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={disabled || value >= max}

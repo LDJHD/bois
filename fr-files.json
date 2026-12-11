@@ -1,0 +1,382 @@
+{
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\a-propos\\page.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\boutique\\page.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\commande\\confirmation\\[reference]\\page.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\contact\\page.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\credits\\page.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\faq\\page.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\livraison\\page.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\page.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\produit\\[slug]\\page.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\(store)\\suivi\\page.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\(protected)\\commandes\\page.tsx": {
+  "words": [
+   "les"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\(protected)\\commandes\\[id]\\page.tsx": {
+  "words": [
+   "et"
+  ],
+  "chars": [
+   "ô"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\(protected)\\messages\\page.tsx": {
+  "words": [
+   "les"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\(protected)\\messages\\[orderId]\\page.tsx": {
+  "words": [
+   "pour"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\(protected)\\page.tsx": {
+  "words": [
+   "au"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\(protected)\\parametres\\page.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\(protected)\\produits\\page.tsx": {
+  "words": [
+   "les"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\actions.ts": {
+  "words": [
+   "au"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\login\\actions.ts": {
+  "words": [
+   "pour"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\admin\\login\\page.tsx": {
+  "words": [
+   "avec"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\admin\\upload\\route.ts": {
+  "words": [
+   "ou"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\assistant\\route.ts": {
+  "words": [
+   "une"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\messages\\route.ts": {
+  "words": [
+   "une"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\newsletter\\route.ts": {
+  "words": [
+   "une"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\orders\\route.ts": {
+  "words": [
+   "votre"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\orders\\[reference]\\payment-issue\\route.ts": {
+  "words": [
+   "est"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\payments\\verify\\route.ts": {
+  "words": [
+   "ou"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\app\\api\\payments\\webhook\\route.ts": {
+  "words": [
+   "dans"
+  ],
+  "chars": [
+   "ô"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\admin\\AdminReplyForm.tsx": {
+  "words": [
+   "pour"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\admin\\AdminShell.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\admin\\LoginForm.tsx": {
+  "words": [
+   "et"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\admin\\OrderStatusForm.tsx": {
+  "words": [
+   "une"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\admin\\ProductForm.tsx": {
+  "words": [
+   "aux"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\admin\\SiteSettingsForm.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\assistant\\SupportAssistant.tsx": {
+  "words": [
+   "vous"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\cart\\CartProvider.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\cart\\CartView.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\checkout\\CheckoutForm.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\checkout\\DemoPaymentDialog.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\checkout\\PayPendingOrder.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\i18n\\LanguageSwitcher.tsx": {
+  "words": [
+   "est"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\layout\\Header.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\layout\\NewsletterForm.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\messages\\OrderChat.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\product\\ProductPurchase.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\testimonials\\TestimonialsSlider.tsx": {
+  "words": [
+   "le"
+  ],
+  "chars": []
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\components\\ui\\QuantityStepper.tsx": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\lib\\assistant.ts": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "û"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\lib\\constants.ts": {
+  "words": [
+   "et"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\lib\\kkiapay.ts": {
+  "words": [
+   "une"
+  ],
+  "chars": [
+   "ô"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\lib\\messages.ts": {
+  "words": [
+   "le"
+  ],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\lib\\orders.ts": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\lib\\payments.ts": {
+  "words": [],
+  "chars": [
+   "à"
+  ]
+ },
+ "C:\\Users\\hp\\Desktop\\boisuse\\src\\lib\\testimonials.ts": {
+  "words": [
+   "et"
+  ],
+  "chars": [
+   "û"
+  ]
+ }
+}

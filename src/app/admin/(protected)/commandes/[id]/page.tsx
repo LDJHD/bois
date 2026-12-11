@@ -32,14 +32,14 @@ import { formatDateTime, formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Détail de la commande",
+  title: "Dettaglio ordine",
 };
 
 const timeline = [
-  { key: "pending", label: "Commande reçue", text: "Nous avons bien reçu la commande." },
-  { key: "processing", label: "En préparation", text: "Les produits sont contrôlés et emballés." },
-  { key: "shipped", label: "Expédiée", text: "Le colis est confié à notre livreur." },
-  { key: "delivered", label: "Livrée", text: "La commande est arrivée à destination." },
+  { key: "pending", label: "Ordine ricevuto", text: "Abbiamo ricevuto correttamente l'ordine." },
+  { key: "processing", label: "In preparazione", text: "I prodotti vengono controllati e imballati." },
+  { key: "shipped", label: "Spedito", text: "Il pacco è stato affidato al corriere." },
+  { key: "delivered", label: "Consegnato", text: "L'ordine è arrivato a destinazione." },
 ];
 
 export default async function AdminOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -59,10 +59,10 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
         <div>
           <Link href="/admin/commandes" className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-ink-muted transition hover:text-brand-700">
             <ArrowLeft className="size-3.5" />
-            Indietro aux commandes
+            Torna agli ordini
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Commande</p>
+            <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Ordine</p>
             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.58rem] font-bold ring-1 ${ORDER_STATUS[order.status].badge}`}>
               <span className={`size-1.5 rounded-full ${ORDER_STATUS[order.status].dot}`} />
               {ORDER_STATUS[order.status].label}
@@ -75,11 +75,18 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             {order.reference}
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
-            Créée le {formatDateTime(order.created_at)} · {order.items.length} ligne{order.items.length > 1 ? "s" : ""}
+            Creato il {formatDateTime(order.created_at)} · {order.items.length} riga{order.items.length === 1 ? "" : "he"}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <PrintButton />
+          <Link
+            href={`/admin/commandes/${order.id}/recu`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-sand bg-white px-3 py-2 text-[0.68rem] font-semibold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
+          >
+            <ReceiptText className="size-3.5" />
+            Ricevuta PDF
+          </Link>
           <Link
             href={`/admin/messages/${order.id}`}
             className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-2 text-[0.68rem] font-semibold text-brand-800 transition hover:border-brand-400"
@@ -92,7 +99,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             target="_blank"
             className="inline-flex items-center gap-1.5 rounded-full border border-sand bg-white px-3 py-2 text-[0.68rem] font-semibold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
           >
-            Vue client
+            Vista cliente
           </Link>
         </div>
       </div>
@@ -101,8 +108,8 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
         <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-700">
           <XCircle className="mt-0.5 size-4 shrink-0" />
           <div>
-            <p className="font-bold">Commande annulée</p>
-            <p className="mt-0.5 text-[0.68rem]">Les articles ont été remis en stock. Vous pouvez contacter le client pour proposer une alternative.</p>
+            <p className="font-bold">Ordine annullato</p>
+            <p className="mt-0.5 text-[0.68rem]">Gli articoli sono stati rimessi in stock. Puoi contattare il cliente per proporre un&apos;alternativa.</p>
           </div>
         </div>
       ) : null}
@@ -112,9 +119,9 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 size-4 shrink-0 text-amber-700" />
             <div>
-              <p className="font-bold">Le serveur de paiement n’a pas répondu.</p>
+              <p className="font-bold">Il server di pagamento non ha risposto.</p>
               <p className="mt-0.5 text-[0.68rem]">
-                Le client a été prévenu et peut échanger dans la messagerie sécurisée. Répondez-lui, puis encaissez ou marquez la commande comme payée.
+                Il cliente è stato avvisato e può comunicare tramite la messaggistica sicura. Rispondigli, poi incassa o segna l&apos;ordine come pagato.
               </p>
             </div>
           </div>
@@ -123,7 +130,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-amber-700 px-3.5 py-2 text-[0.66rem] font-bold text-white transition hover:bg-amber-800"
           >
             <MessageSquareText className="size-3.5" />
-            Ouvrir la conversation
+            Apri la conversazione
           </Link>
         </div>
       ) : null}
@@ -134,7 +141,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <div className="flex items-center justify-between gap-3 border-b border-sand px-4 py-3.5 sm:px-5">
               <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
                 <ReceiptText className="size-4 text-brand-600" />
-                Articoli commandés
+                Articoli ordinati
               </h3>
               <span className="text-[0.62rem] text-ink-muted">{formatPrice(order.total)}</span>
             </div>
@@ -162,7 +169,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
               <div className="flex justify-between gap-3">
                 <dt className="text-ink-soft">Consegna · {order.city}</dt>
                 <dd className={order.delivery_fee === 0 ? "font-semibold text-forest-700" : "font-semibold text-ink"}>
-                  {order.delivery_fee === 0 ? "Offerte" : formatPrice(order.delivery_fee)}
+                  {order.delivery_fee === 0 ? "Offerta" : formatPrice(order.delivery_fee)}
                 </dd>
               </div>
               <div className="flex justify-between gap-3 border-t border-sand pt-2">
@@ -210,7 +217,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-sand px-3 py-2 text-[0.65rem] font-bold text-ink-soft transition hover:border-brand-300 hover:text-brand-700"
                 >
                   <Phone className="size-3.5" />
-                  Appeler
+                  Chiama
                 </a>
               </div>
             </section>
@@ -218,11 +225,11 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <section className="rounded-2xl border border-sand bg-white p-4 shadow-card">
               <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
                 <CreditCard className="size-4 text-brand-600" />
-                Paiement
+                Pagamento
               </h3>
               <div className="mt-3 space-y-2 text-[0.7rem]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-ink-muted">Méthode</span>
+                  <span className="text-ink-muted">Metodo</span>
                   <span className="font-semibold text-ink">{PAYMENT_METHOD_LABELS[order.payment_method]}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
@@ -236,7 +243,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                   <span className="font-mono text-[0.65rem] font-semibold text-ink">{order.payment_ref || "—"}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-ink-muted">Encaissé le</span>
+                  <span className="text-ink-muted">Incassato il</span>
                   <span className="font-semibold text-ink">{order.paid_at ? formatDateTime(order.paid_at) : "—"}</span>
                 </div>
               </div>
@@ -245,30 +252,30 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 <form action={markOrderPaidAction} className="mt-3">
                   <input type="hidden" name="order_id" value={order.id} />
                   <ConfirmSubmit
-                    message={`Marquer la commande ${order.reference} comme payée ? Vérifiez que le paiement a bien été reçu.`}
+                    message={`Segnare l'ordine ${order.reference} come pagato? Verifica di aver ricevuto il pagamento.`}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-forest-500 px-3 py-2 text-[0.65rem] font-bold text-white transition hover:bg-forest-700"
                   >
                     <Banknote className="size-3.5" />
-                    Marquer comme payée
+                    Segna come pagato
                   </ConfirmSubmit>
                 </form>
               ) : order.payment_status === "paid" ? (
                 <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-forest-50 p-2.5 text-[0.65rem] font-semibold text-forest-700">
                   <CheckCircle2 className="size-3.5" />
-                  Paiement confirmé
+                  Pagamento confermato
                 </p>
               ) : null}
 
               <p className="mt-3 flex items-center gap-1.5 text-[0.58rem] text-ink-muted">
                 <ShieldCheck className="size-3 text-forest-500" />
-                Les paiements en ligne sont vérifiés côté serveur.
+                I pagamenti online sono verificati lato server.
               </p>
             </section>
           </div>
 
           {order.notes ? (
             <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-amber-800">Instructions du client</p>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-amber-800">Istruzioni del cliente</p>
               <p className="mt-1.5 text-[0.75rem] leading-relaxed text-amber-900">{order.notes}</p>
             </section>
           ) : null}
@@ -276,14 +283,14 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
 
         <aside className="space-y-4">
           <section className="rounded-2xl border border-sand bg-white p-4 shadow-card">
-            <h3 className="text-sm font-bold text-ink">Suivi de la commande</h3>
+            <h3 className="text-sm font-bold text-ink">Stato dell&apos;ordine</h3>
             <div className="mt-3">
               <OrderStatusForm orderId={order.id} current={order.status} />
             </div>
           </section>
 
           <section className="rounded-2xl border border-sand bg-white p-4 shadow-card">
-            <h3 className="text-sm font-bold text-ink">Progression</h3>
+            <h3 className="text-sm font-bold text-ink">Avanzamento</h3>
             <ol className="mt-3.5 space-y-0">
               {timeline.map((step, index) => {
                 const done = !cancelled && currentIndex >= index;
@@ -306,7 +313,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                     <div>
                       <p className={`text-[0.72rem] font-bold ${done ? "text-ink" : "text-ink-muted"}`}>
                         {step.label}
-                        {current ? <span className="ml-1.5 rounded-full bg-brand-50 px-1.5 py-0.5 text-[0.52rem] font-bold uppercase tracking-wide text-brand-800">Actuel</span> : null}
+                        {current ? <span className="ml-1.5 rounded-full bg-brand-50 px-1.5 py-0.5 text-[0.52rem] font-bold uppercase tracking-wide text-brand-800">Attuale</span> : null}
                       </p>
                       <p className="mt-0.5 text-[0.62rem] leading-relaxed text-ink-muted">{step.text}</p>
                     </div>
@@ -317,7 +324,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             {cancelled ? (
               <p className="mt-3 flex items-center gap-2 rounded-lg bg-rose-50 p-2.5 text-[0.65rem] font-semibold text-rose-700">
                 <XCircle className="size-3.5" />
-                Commande annulée
+                Ordine annullato
               </p>
             ) : null}
           </section>
@@ -331,11 +338,11 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <p className="mt-0.5 text-[0.66rem] leading-relaxed text-ink-soft">{order.address}</p>
             <div className="mt-2.5 flex items-center gap-1.5 text-[0.62rem] text-ink-muted">
               <Clock className="size-3" />
-              Mise à jour : {formatDateTime(order.updated_at)}
+              Aggiornato: {formatDateTime(order.updated_at)}
             </div>
             <a href={`tel:${SITE.phoneHref}`} className="mt-3 inline-flex items-center gap-1 text-[0.65rem] font-bold text-brand-700 hover:text-brand-800">
               <Phone className="size-3" />
-              Support : {SITE.phone}
+              Supporto: {SITE.phone}
             </a>
           </section>
         </aside>

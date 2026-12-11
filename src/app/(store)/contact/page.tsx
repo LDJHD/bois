@@ -13,46 +13,46 @@ import {
 } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { SITE } from "@/lib/constants";
+import { getSiteSettings, toSiteConfig } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: "Nous contacter",
+  title: "Contatti",
   description:
-    "Contattoez l’équipe Bois & Flamme à Paris : conseil bois, suivi de commande, livraison et devis professionnels. Telefono, WhatsApp et e-mail.",
+    "Contatta il team Legna & Fiamma: consulenza sulla legna, assistenza ordine, consegna e preventivi. Telefono, WhatsApp ed e-mail.",
 };
 
-const channels = [
-  {
-    icon: MessageCircle,
-    title: "WhatsApp",
-    text: "Le plus rapide pour un conseil ou une photo de votre installation.",
-    action: "Ouvrir WhatsApp",
-    href: `https://wa.me/${SITE.whatsapp}`,
-    accent: true,
-  },
-  {
-    icon: Phone,
-    title: "Telefono",
-    text: "Un humain répond pendant les heures d’ouverture.",
-    action: SITE.phone,
-    href: `tel:${SITE.phoneHref}`,
-  },
-  {
-    icon: Mail,
-    title: "E-mail",
-    text: "Pour les devis, factures et demandes détaillées.",
-    action: SITE.email,
-    href: `mailto:${SITE.email}`,
-  },
-];
+export default async function ContactPage() {
+  const site = toSiteConfig(await getSiteSettings());
+  const channels = [
+    {
+      icon: MessageCircle,
+      title: "WhatsApp",
+      text: "Il modo più rapido per un consiglio o una foto della tua installazione.",
+      action: "Apri WhatsApp",
+      href: `https://wa.me/${site.whatsapp}`,
+      accent: true,
+    },
+    {
+      icon: Phone,
+      title: "Telefono",
+      text: "Una persona reale risponde durante gli orari di apertura.",
+      action: site.phone,
+      href: `tel:${site.phoneHref}`,
+    },
+    {
+      icon: Mail,
+      title: "E-mail",
+      text: "Per preventivi, fatture e richieste dettagliate.",
+      action: site.email,
+      href: `mailto:${site.email}`,
+    },
+  ];
 
-export default function ContattoPage() {
   return (
     <>
       <div className="border-b border-sand bg-cream/35">
         <div className="container-page flex items-center gap-1.5 py-4 text-[0.68rem] font-medium text-ink-muted">
-          <Link href="/" className="transition hover:text-brand-700">
-            Home
-          </Link>
+          <Link href="/" className="transition hover:text-brand-700">Home</Link>
           <ChevronRight className="size-3" />
           <span className="text-ink">Contatto</span>
         </div>
@@ -63,14 +63,14 @@ export default function ContattoPage() {
         <div className="pointer-events-none absolute -left-32 top-10 size-80 rounded-full bg-brand-100/60 blur-3xl" />
         <div className="container-page relative py-9 lg:py-14">
           <div className="max-w-3xl">
-            <p className="eyebrow">Assistenza clienti · Paris</p>
+            <p className="eyebrow">Assistenza clienti</p>
             <h1 className="mt-3 text-balance font-display text-[2.6rem] leading-[0.98] tracking-[-0.045em] sm:text-[3.5rem]">
-              Une question ?
-              <span className="italic text-brand-600"> Parlons feu.</span>
+              Una domanda?
+              <span className="italic text-brand-600"> Parliamone.</span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
-              Conseil pour choisir votre bois, suivi de commande, demande de devis ou simple
-              curiosité : notre équipe vous répond avec plaisir. Sans robot, sans file d’attente.
+              Consiglio per scegliere la tua legna, assistenza ordine, richiesta di preventivo o semplice curiosità:
+              il nostro team ti risponde con piacere. Nessun robot, nessuna attesa inutile.
             </p>
           </div>
 
@@ -81,32 +81,16 @@ export default function ContattoPage() {
                 href={channel.href}
                 target={channel.href.startsWith("http") ? "_blank" : undefined}
                 rel={channel.href.startsWith("http") ? "noreferrer" : undefined}
-                className={`group rounded-2xl border p-5 shadow-card transition hover:-translate-y-0.5 ${
-                  channel.accent
-                    ? "border-forest-500/20 bg-forest-500 text-white hover:bg-forest-700"
-                    : "border-sand bg-white hover:border-brand-300"
-                }`}
+                className={`group rounded-[1.75rem] border p-5 transition hover:-translate-y-0.5 hover:shadow-soft ${channel.accent ? "border-brand-200 bg-brand-50/60" : "border-sand bg-white"}`}
               >
-                <span
-                  className={`grid size-10 place-items-center rounded-full ${
-                    channel.accent ? "bg-white/15 text-white" : "bg-brand-50 text-brand-700"
-                  }`}
-                >
+                <span className={`grid size-11 place-items-center rounded-2xl ${channel.accent ? "bg-brand-600 text-white" : "bg-ivory text-brand-700"}`}>
                   <channel.icon className="size-5" />
                 </span>
-                <h2 className={`mt-4 text-[0.88rem] font-bold ${channel.accent ? "text-white" : "text-ink"}`}>
-                  {channel.title}
-                </h2>
-                <p className={`mt-1 text-[0.7rem] leading-relaxed ${channel.accent ? "text-white/80" : "text-ink-soft"}`}>
-                  {channel.text}
-                </p>
-                <span
-                  className={`mt-4 inline-flex items-center gap-1.5 text-[0.72rem] font-bold transition group-hover:gap-2.5 ${
-                    channel.accent ? "text-white" : "text-brand-700"
-                  }`}
-                >
+                <p className="mt-4 font-display text-2xl text-ink">{channel.title}</p>
+                <p className="mt-2 text-[0.78rem] leading-relaxed text-ink-soft">{channel.text}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-[0.72rem] font-bold text-brand-700">
                   {channel.action}
-                  <ArrowRight className="size-3.5" />
+                  <ArrowRight className="size-3.5 transition group-hover:translate-x-1" />
                 </span>
               </a>
             ))}
@@ -114,76 +98,56 @@ export default function ContattoPage() {
         </div>
       </section>
 
-      <section className="container-page pb-12 lg:pb-16">
-        <div className="grid items-start gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-          <ContactForm />
-
+      <section className="container-page pb-14 lg:pb-20">
+        <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div className="space-y-4">
-            <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-              <h2 className="font-display text-[1.4rem] leading-tight text-ink">L’atelier</h2>
-              <p className="mt-1.5 text-[0.74rem] leading-relaxed text-ink-soft">
-                Venez voir et toucher le bois avant de commander. Nous vous recevons sur
-                rendez-vous pour vous conseiller.
-              </p>
-
-              <ul className="mt-4 space-y-3 text-[0.76rem]">
-                <li className="flex items-start gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
-                    <MapPin className="size-4" />
-                  </span>
+            <div className="rounded-[2rem] border border-sand bg-white p-6 shadow-card sm:p-7">
+              <p className="eyebrow">Informazioni utili</p>
+              <div className="mt-5 space-y-4">
+                <div className="flex gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ivory text-brand-700"><MapPin className="size-4" /></span>
                   <div>
-                    <p className="font-bold text-ink">{SITE.address}</p>
-                    <p className="text-[0.66rem] text-ink-muted">12 rue des Artisans, 75011 Paris</p>
+                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">Indirizzo</p>
+                    <p className="mt-1 text-[0.84rem] font-semibold text-ink">{SITE.address}</p>
                   </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
-                    <Clock className="size-4" />
-                  </span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ivory text-brand-700"><Clock className="size-4" /></span>
                   <div>
-                    <p className="font-bold text-ink">{SITE.hours}</p>
-                    <p className="text-[0.66rem] text-ink-muted">Dimanche fermé · WhatsApp 7j/7</p>
+                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">Orari</p>
+                    <p className="mt-1 text-[0.84rem] font-semibold text-ink">{SITE.hours}</p>
                   </div>
-                </li>
-              </ul>
-
-              <div className="relative mt-5 overflow-hidden rounded-xl border border-sand bg-cream">
-                <div className="grain absolute inset-0 opacity-60" />
-                <div className="relative flex min-h-[11rem] flex-col items-center justify-center p-5 text-center">
-                  <span className="grid size-11 place-items-center rounded-full bg-white text-brand-700 shadow-sm">
-                    <Navigation className="size-5" />
-                  </span>
-                  <p className="mt-3 font-display text-xl text-ink">Paris 75011 — France</p>
-                  <p className="mt-1 max-w-[14rem] text-[0.66rem] leading-relaxed text-ink-muted">
-                    Repère : au cœur du 11e arrondissement. Chiamaci, nous vous guidons.
-                  </p>
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Paris France 75011")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-secondary mt-3 !px-3.5 !py-2 text-[0.66rem]"
-                  >
-                    Ouvrir dans Maps
-                    <ArrowRight className="size-3" />
-                  </a>
+                </div>
+                <div className="flex gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ivory text-brand-700"><Truck className="size-4" /></span>
+                  <div>
+                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">Consegna</p>
+                    <p className="mt-1 text-[0.84rem] font-semibold text-ink">Italia ed Europa, costo calcolato in base alla destinazione.</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ivory text-brand-700"><Navigation className="size-4" /></span>
+                  <div>
+                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">Telefono</p>
+                    <a href={`tel:${site.phoneHref}`} className="mt-1 block text-[0.84rem] font-semibold text-ink hover:text-brand-700">{site.phone}</a>
+                  </div>
                 </div>
               </div>
-            </section>
+            </div>
 
-            <section className="rounded-2xl border border-sand bg-cream/50 p-5">
-              <div className="flex items-center gap-2">
-                <Truck className="size-4 text-brand-700" />
-                <h2 className="text-[0.8rem] font-bold text-ink">Vous cherchez une livraison ?</h2>
-              </div>
-              <p className="mt-2 text-[0.72rem] leading-relaxed text-ink-soft">
-                Tarifs, délais et politique de retour sont détaillés sur notre page livraison.
+            <div className="rounded-[2rem] border border-brand-100 bg-brand-50/50 p-6">
+              <p className="font-display text-2xl text-ink">Risposta rapida</p>
+              <p className="mt-2 text-[0.8rem] leading-relaxed text-ink-soft">
+                Per una richiesta urgente (consegna, disponibilità, ordine), WhatsApp è il canale più veloce.
               </p>
-              <Link href="/livraison" className="mt-3 inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-brand-700 transition hover:text-brand-800">
-                Voir les zones et tarifs
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </section>
+              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="btn-primary mt-4">
+                Contattaci su WhatsApp
+                <ArrowRight className="size-4" />
+              </a>
+            </div>
           </div>
+
+          <ContactForm />
         </div>
       </section>
     </>

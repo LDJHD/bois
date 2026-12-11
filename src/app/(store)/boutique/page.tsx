@@ -18,9 +18,9 @@ import { formatNumber, formatPrice } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "La boutique — bûches, granulés, charbon & poêles",
+  title: "Il negozio - legna, pellet, carbone e stufe",
   description:
-    "Parcourez tous nos bois de chauffage, granulés, charbons, allume-feu et accessoires. Prezzo en euros, livraison en Europe, paiement sécurisé en ligne.",
+    "Scopri tutta la nostra legna da ardere, pellet, carbone, accendifuoco e accessori. Prezzi in euro, consegna in Europa, pagamento sicuro online.",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -80,7 +80,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     return query ? `/boutique?${query}` : "/boutique";
   }
 
-  const title = activeCategory ? activeCategory.name : q ? `Résultats pour « ${q} »` : "Tutto il catalogo";
+  const title = activeCategory ? activeCategory.name : q ? `Risultati per « ${q} »` : "Tutto il catalogo";
   const activeFilters = [
     activeCategory
       ? { label: activeCategory.name, href: buildHref({ categorie: undefined, page: undefined }) }
@@ -106,7 +106,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
               !activeCategory ? "bg-ink text-white" : "text-ink-soft hover:bg-ivory hover:text-ink"
             }`}
           >
-            Toutes les références
+            Tutti i prodotti
             <span className={`text-[0.65rem] ${!activeCategory ? "text-white/60" : "text-ink-muted"}`}>
               {totalProducts}
             </span>
@@ -202,13 +202,13 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
       </div>
 
       <div className="rounded-xl bg-cream/70 p-4">
-        <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand-800">Besoin d’aide ?</p>
-        <p className="mt-1.5 font-display text-lg leading-tight text-ink">Un doute sur la quantité ?</p>
+        <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand-800">Hai bisogno di aiuto?</p>
+        <p className="mt-1.5 font-display text-lg leading-tight text-ink">Dubbi sulla quantità?</p>
         <p className="mt-1 text-[0.7rem] leading-relaxed text-ink-soft">
-          Dites-nous quelle surface vous chauffez, nous calculons le stock qu’il vous faut.
+          Dicci quale superficie riscaldi e calcoliamo la scorta che ti serve.
         </p>
         <Link href="/contact" className="mt-3 inline-flex items-center gap-1 text-[0.72rem] font-bold text-brand-700 hover:text-brand-800">
-          Nous écrire
+          Scrivici
           <ChevronRight className="size-3.5" />
         </Link>
       </div>
@@ -235,17 +235,17 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
           </nav>
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow">Le catalogue</p>
+              <p className="eyebrow">Il catalogo</p>
               <h1 className="mt-2 font-display text-[2.2rem] leading-none tracking-[-0.035em] sm:text-[3rem]">
                 {title}
               </h1>
               <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-ink-soft">
                 {activeCategory?.description ||
-                  "Du bois sec pronta da ardere aux poêles qui transforment votre salon. Tout est sélectionné, contrôlé et livré par nos soins."}
+                  "Dalla legna secca pronta da ardere alle stufe che trasformano il tuo soggiorno. Tutto selezionato, controllato e consegnato da noi."}
               </p>
             </div>
             <p className="shrink-0 rounded-full border border-sand bg-white px-3.5 py-1.5 text-[0.7rem] font-semibold text-ink-soft">
-              {formatNumber(result.total)} référence{result.total > 1 ? "s" : ""} · {result.pages} page{result.pages > 1 ? "s" : ""}
+              {formatNumber(result.total)} prodott{result.total === 1 ? "o" : "i"} · {result.pages} pagin{result.pages === 1 ? "a" : "e"}
             </p>
           </div>
         </div>
@@ -262,10 +262,10 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
               <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink">
                 <span className="flex items-center gap-2">
                   <SlidersHorizontal className="size-4 text-brand-600" />
-                  Filtrer le catalogue
+                  Filtra il catalogo
                 </span>
                 <span className="text-[0.68rem] font-medium text-ink-muted">
-                  {activeFilters.length ? `${activeFilters.length} filtre${activeFilters.length > 1 ? "s" : ""}` : "Aucun filtre"}
+                  {activeFilters.length ? `${activeFilters.length} filtr${activeFilters.length > 1 ? "i" : "o"}` : "Nessun filtro"}
                 </span>
               </summary>
               <div className="mt-4 border-t border-sand pt-4">{filterPanel}</div>
@@ -283,18 +283,18 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                   type="search"
                   name="q"
                   defaultValue={q}
-                  placeholder="Cerca un produit, une essence…"
-                  aria-label="Cerca dans la boutique"
+                  placeholder="Cerca un prodotto, un'essenza…"
+                  aria-label="Cerca nel negozio"
                   className="h-10 w-full rounded-full border border-sand-dark bg-white pl-10 pr-20 text-[0.8rem] text-ink outline-none transition placeholder:text-ink-muted focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10"
                 />
                 <button type="submit" className="absolute right-1 top-1 h-8 rounded-full bg-ink px-3 text-[0.7rem] font-bold text-white transition hover:bg-brand-600">
-                  Chercher
+                  Cerca
                 </button>
               </form>
               <div className="flex items-center justify-between gap-3 sm:justify-end">
                 <span className="text-[0.7rem] text-ink-muted">
-                  Affichage {(result.page - 1) * 12 + (result.items.length ? 1 : 0)}–
-                  {(result.page - 1) * 12 + result.items.length} sur {formatNumber(result.total)}
+                  Visualizzati {(result.page - 1) * 12 + (result.items.length ? 1 : 0)}–
+                {(result.page - 1) * 12 + result.items.length} di {formatNumber(result.total)}
                 </span>
                 <SortSelect value={sort} />
               </div>
@@ -313,7 +313,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                   </Link>
                 ))}
                 <Link href="/boutique" className="text-[0.68rem] font-bold text-brand-700 hover:text-brand-800">
-                  Tout effacer
+                  Cancella tutto
                 </Link>
               </div>
             ) : null}
@@ -329,12 +329,12 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                 <span className="grid size-14 place-items-center rounded-full bg-cream text-brand-700">
                   <PackageSearch className="size-7" />
                 </span>
-                <h2 className="mt-4 font-display text-2xl text-ink">Aucun produit ne correspond</h2>
+                <h2 className="mt-4 font-display text-2xl text-ink">Nessun prodotto corrisponde</h2>
                 <p className="mt-2 max-w-sm text-sm text-ink-soft">
-                  Essayez avec un autre mot-clé, une autre catégorie ou élargissez votre budget.
+                  Prova con un'altra parola, un'altra categoria o amplia il tuo budget.
                 </p>
                 <Link href="/boutique" className="btn-primary mt-6 !px-5 !py-3 text-sm">
-                  Réinitialiser les filtres
+                  Reimposta i filtri
                 </Link>
               </div>
             )}
@@ -398,16 +398,16 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                   className="pointer-events-none absolute -right-4 -top-6 hidden h-40 w-56 rounded-2xl object-cover opacity-20 sm:block"
                 />
                 <div className="relative">
-                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-300">Conseil de la maison</p>
+                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-300">Consiglio della casa</p>
                   <p className="mt-1 font-display text-xl leading-tight sm:text-2xl">
-                    Un stère bien stocké, c’est une saison de flambées réussies.
+                    Un metro stero ben conservato è una stagione di fiammate riuscite.
                   </p>
                   <p className="mt-1.5 text-[0.75rem] text-stone-300">
-                    Empilez sur une palette, à l’abri de la pluie, en laissant l’air circuler.
+                    Impila su un pallet, al riparo dalla pioggia, lasciando circolare l'aria.
                   </p>
                 </div>
                 <Link href="/faq" className="relative inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[0.72rem] font-bold transition hover:bg-white/20">
-                  Nos conseils
+                  I nostri consigli
                   <ChevronRight className="size-3.5" />
                 </Link>
               </div>

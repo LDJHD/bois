@@ -41,7 +41,7 @@ export function PayPendingOrder({ order, fullWidth = false, label }: Props) {
       await verifyPayment(order.reference, transactionId);
       goToSuccess();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Le paiement n’a pas abouti.");
+      setError(cause instanceof Error ? cause.message : "Il pagamento non è andato a buon fine.");
       setBusy(false);
     }
   }
@@ -53,7 +53,7 @@ export function PayPendingOrder({ order, fullWidth = false, label }: Props) {
       await verifyPayment(order.reference, `DEMO-${Date.now()}`);
       goToSuccess();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "La simulation de paiement a échoué.");
+      setError(cause instanceof Error ? cause.message : "La simulazione del pagamento non è riuscita.");
       setBusy(false);
     }
   }
@@ -75,8 +75,8 @@ export function PayPendingOrder({ order, fullWidth = false, label }: Props) {
         disabled={busy}
         className={`btn-primary ${fullWidth ? "w-full" : ""} !py-3.5`}
       >
-        {busy ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}
-        {busy ? "Vérification du paiement…" : label || `Payer ${formatPrice(order.total)}`}
+        <span className="inline-flex items-center">{busy ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}</span>
+        <span>{busy ? "Verifica del pagamento..." : label || `Paga ${formatPrice(order.total)}`}</span>
       </button>
 
       {error ? (
@@ -87,8 +87,8 @@ export function PayPendingOrder({ order, fullWidth = false, label }: Props) {
       ) : (
         <p className="mt-2.5 text-center text-[0.64rem] leading-relaxed text-ink-muted">
           {demo
-            ? "Mode démonstration : le paiement sera simulé, sans débit réel."
-            : "Pagamento sicuro · Carte bancaire, PayPal ou virement."}
+            ? "Modalità demo: il pagamento sarà simulato, senza addebito reale."
+            : "Pagamento sicuro - Carta, PayPal o bonifico."}
         </p>
       )}
 

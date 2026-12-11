@@ -47,7 +47,7 @@ const initialForm: FormState = {
   name: "",
   phone: "",
   email: "",
-  city: "Paris",
+  city: "Roma",
   address: "",
   notes: "",
   payment: "kkiapay",
@@ -120,14 +120,14 @@ export function CheckoutForm() {
       });
       const data = (await response.json().catch(() => ({}))) as IssueResponse;
       if (!response.ok) {
-        setIssueError(data.message || "La notification n’a pas pu être envoyée, mais votre commande est bien enregistrée.");
+        setIssueError(data.message || "La notifica non è stata inviata, ma il tuo ordine è stato registrato.");
       } else {
         setIssueEmail(data.email || null);
         setIssueChatUrl(data.chatUrl || null);
       }
     } catch {
       setIssueError(
-        "La notification n’a pas pu être envoyée, mais votre commande est bien enregistrée. Notre équipe vous contacte.",
+        "La notifica non è stata inviata, ma il tuo ordine è stato registrato. Il nostro team ti contatterà.",
       );
     } finally {
       setPhase("notice");
@@ -155,18 +155,18 @@ export function CheckoutForm() {
 
   function validate(): boolean {
     const next: Record<string, string> = {};
-    if (form.name.trim().length < 3) next.name = "Indiquez votre nom complet.";
-    if (form.phone.replace(/\D/g, "").length < 8) next.phone = "Entrez un numéro de téléphone valide.";
+    if (form.name.trim().length < 3) next.name = "Inserisci il tuo nome completo.";
+    if (form.phone.replace(/\D/g, "").length < 8) next.phone = "Inserisci un numero di telefono valido.";
     if (!form.email.trim()) {
-      next.email = "L’e-mail est nécessaire pour recevoir la confirmation et la procédure de paiement.";
+      next.email = "L'e-mail è necessaria per ricevere la conferma e la procedura di pagamento.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      next.email = "Cette adresse e-mail semble invalide.";
+      next.email = "Questo indirizzo e-mail non sembra valido.";
     }
-    if (form.address.trim().length < 6) next.address = "Précisez votre adresse (numéro, rue, repère).";
+    if (form.address.trim().length < 6) next.address = "Indica il tuo indirizzo (numero, via, riferimento).";
     if (belowMinimum) {
-      next.order = `Le montant minimum d’une commande est de ${formatPrice(MIN_ORDER_TOTAL)}. Ajoutez encore ${formatPrice(missingForMinimum)}.`;
+      next.order = `L'importo minimo di un ordine è ${formatPrice(MIN_ORDER_TOTAL)}. Aggiungi ancora ${formatPrice(missingForMinimum)}.`;
     }
-    if (!terms) next.terms = "Vous devez accepter les conditions de vente.";
+    if (!terms) next.terms = "Devi accettare le condizioni di vendita.";
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -192,7 +192,7 @@ export function CheckoutForm() {
     });
 
     const data = (await response.json().catch(() => ({}))) as OrderResponse;
-    if (!response.ok) throw new Error(data.message || "Impossible d’enregistrer votre commande.");
+    if (!response.ok) throw new Error(data.message || "Impossibile registrare il tuo ordine.");
 
     return {
       reference: data.reference,
@@ -208,7 +208,7 @@ export function CheckoutForm() {
     setServerError(null);
     if (!hydrated) return;
     if (items.length === 0) {
-      setServerError("Il tuo carrello est vide. Ajoutez au moins un produit avant de commander.");
+      setServerError("Il tuo carrello è vuoto. Aggiungi almeno un prodotto prima di ordinare.");
       return;
     }
     if (!validate()) return;
@@ -223,7 +223,7 @@ export function CheckoutForm() {
       startedAtRef.current = Date.now();
       clearCart();
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : "Si è verificato un errore. Réessayez.");
+      setServerError(error instanceof Error ? error.message : "Si è verificato un errore. Riprova.");
     } finally {
       setSubmitting(false);
     }
@@ -244,9 +244,9 @@ export function CheckoutForm() {
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-cream text-brand-700">
           <PackageCheck className="size-7" />
         </span>
-        <h2 className="mt-4 font-display text-2xl text-ink">Il tuo carrello est vide</h2>
+        <h2 className="mt-4 font-display text-2xl text-ink">Il tuo carrello è vuoto</h2>
         <p className="mt-2 text-sm text-ink-soft">
-          Ajoutez des produits avant de passer commande. Il tuo carrello vous suivra jusqu’au paiement.
+          Aggiungi prodotti prima di procedere all'ordine. Il tuo carrello ti seguirà fino al pagamento.
         </p>
         <Link href="/boutique" className="btn-primary mt-5 !px-5 !py-3 text-sm">
           Torna al negozio
@@ -266,9 +266,9 @@ export function CheckoutForm() {
         />
         <div className="mx-auto max-w-lg rounded-2xl border border-sand bg-white p-8 text-center shadow-card">
           <Loader2 className="mx-auto size-8 animate-spin text-brand-600" />
-          <h2 className="mt-4 font-display text-2xl text-ink">Accesso sécurisée en cours…</h2>
+          <h2 className="mt-4 font-display text-2xl text-ink">Accesso sicuro in corso…</h2>
           <p className="mt-2 text-sm text-ink-soft">
-            Nous établissons la session de paiement pour la commande {order.reference}.
+            Stiamo creando la sessione di pagamento per l'ordine {order.reference}.
           </p>
         </div>
       </>
@@ -293,10 +293,10 @@ export function CheckoutForm() {
         <div className="mx-auto flex max-w-2xl flex-col gap-2 rounded-2xl border border-sand bg-white p-4 text-center text-[0.7rem] text-ink-muted sm:flex-row sm:items-center sm:justify-center">
           <span className="flex items-center justify-center gap-1.5">
             <ShieldCheck className="size-3.5 text-forest-500" />
-            Paiement protégé et vérifié côté serveur
+            Pagamento protetto e verificato lato server
           </span>
           <span className="hidden h-3 w-px bg-sand sm:block" />
-          <span>Riferimento à conserver : {order.reference}</span>
+          <span>Riferimento da conservare: {order.reference}</span>
         </div>
       </div>
     );
@@ -315,12 +315,12 @@ export function CheckoutForm() {
           <ChevronRight className="size-3" />
           <li className="flex items-center gap-1.5 text-brand-700">
             <span className="grid size-5 place-items-center rounded-full bg-brand-600 text-[0.6rem] text-white">2</span>
-            Coordonnées, livraison & paiement
+            Dati, consegna e pagamento
           </li>
           <ChevronRight className="size-3" />
           <li className="flex items-center gap-1.5">
             <span className="grid size-5 place-items-center rounded-full border border-sand-dark bg-white text-[0.6rem]">3</span>
-            Confirmation
+            Conferma
           </li>
         </ol>
 
@@ -328,10 +328,10 @@ export function CheckoutForm() {
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-[0.75rem] text-amber-900">
             <p className="flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
-              Ordine minimo : {formatPrice(MIN_ORDER_TOTAL)}. Il manque {formatPrice(missingForMinimum)}.
+              Ordine minimo: {formatPrice(MIN_ORDER_TOTAL)}. Mancano {formatPrice(missingForMinimum)}.
             </p>
             <Link href="/boutique" className="font-bold underline">
-              Compléter mon panier
+              Completa il carrello
             </Link>
           </div>
         ) : null}
@@ -382,7 +382,7 @@ export function CheckoutForm() {
             <div className="sm:col-span-2">
               <label htmlFor="email" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
                 E-mail <span className="text-brand-600">*</span>{" "}
-                <span className="font-normal text-ink-muted">(confirmation, facture et procédure de paiement)</span>
+                <span className="font-normal text-ink-muted">(conferma, fattura e procedura di pagamento)</span>
               </label>
               <input
                 id="email"
@@ -391,7 +391,7 @@ export function CheckoutForm() {
                 autoComplete="email"
                 value={form.email}
                 onChange={(event) => update("email", event.target.value)}
-                placeholder="vous@exemple.eu"
+              placeholder="tu@esempio.eu"
                 className="field"
               />
               {errors.email ? <p className="mt-1 text-[0.65rem] text-rose-600">{errors.email}</p> : null}
@@ -407,7 +407,7 @@ export function CheckoutForm() {
             <div>
               <h2 className="text-base font-bold text-ink">Consegna</h2>
               <p className="text-[0.68rem] text-ink-muted">
-                Nous livrons en France, Allemagne, Autriche, Suisse, Belgique et dans toute l’Europe.
+                Consegniamo in Francia, Germania, Austria, Svizzera, Belgio e in tutta Europa.
               </p>
             </div>
           </div>
@@ -415,26 +415,31 @@ export function CheckoutForm() {
           <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
             <div>
               <label htmlFor="city" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                Destination <span className="text-brand-600">*</span>
+                Città di consegna <span className="text-brand-600">*</span>
               </label>
-              <select
+              <input
                 id="city"
                 name="city"
+                list="delivery-city-options"
                 value={form.city}
                 onChange={(event) => update("city", event.target.value)}
-                className="field cursor-pointer"
-              >
+                placeholder="Es. Roma, Milano, Parigi..."
+                className="field"
+                autoComplete="address-level2"
+              />
+              <datalist id="delivery-city-options">
                 {DELIVERY_CITIES.map((city) => (
                   <option key={city.name} value={city.name}>
-                    {city.name} ({city.country}) — {formatPrice(city.fee)} · {city.eta}
+                    {city.name} ({city.country}) - {formatPrice(city.fee)} · {city.eta}
                   </option>
                 ))}
-              </select>
+              </datalist>
+              <p className="mt-1 text-[0.62rem] text-ink-muted">Puoi scegliere un suggerimento o scrivere liberamente la tua città.</p>
             </div>
             <div className="flex items-end">
               <div className="flex w-full items-center gap-2 rounded-xl bg-ivory px-3.5 py-2.5 text-[0.7rem] text-ink-soft">
                 <Truck className="size-4 shrink-0 text-brand-600" />
-                Délai estimé : <span className="font-bold text-ink">{eta}</span>
+                Consegna stimata: <span className="font-bold text-ink">{eta}</span>
               </div>
             </div>
             <div className="sm:col-span-2">
@@ -447,14 +452,14 @@ export function CheckoutForm() {
                 autoComplete="street-address"
                 value={form.address}
                 onChange={(event) => update("address", event.target.value)}
-                placeholder="Quartier, rue, immeuble, code postal, point de repère…"
+                placeholder="Quartiere, via, edificio, codice postale, punto di riferimento…"
                 className="field"
               />
               {errors.address ? <p className="mt-1 text-[0.65rem] text-rose-600">{errors.address}</p> : null}
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="notes" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                Instructions de livraison <span className="font-normal text-ink-muted">(facultatif)</span>
+                Istruzioni per la consegna <span className="font-normal text-ink-muted">(facoltativo)</span>
               </label>
               <textarea
                 id="notes"
@@ -462,14 +467,14 @@ export function CheckoutForm() {
                 rows={2}
                 value={form.notes}
                 onChange={(event) => update("notes", event.target.value)}
-                placeholder="Ex. appeler avant de livrer, portail bleu, après 16 h…"
+                placeholder="Es. chiamare prima di consegnare, cancello blu, dopo le 16…"
                 className="field resize-none"
               />
             </div>
           </div>
           <p className="mt-3 rounded-xl bg-cream/60 px-3.5 py-2.5 text-[0.66rem] leading-relaxed text-ink-soft">
-            Les frais de livraison sont calculés automatiquement selon la destination choisie et
-            ajoutés au total avant paiement. Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+            Le spese di consegna sono calcolate automaticamente in base alla destinazione scelta e
+            aggiunti al totale prima del pagamento. Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}.
           </p>
         </section>
 
@@ -480,7 +485,7 @@ export function CheckoutForm() {
             </span>
             <div>
               <h2 className="text-base font-bold text-ink">Pagamento sicuro</h2>
-              <p className="text-[0.68rem] text-ink-muted">Carte bancaire, PayPal ou virement instantané.</p>
+              <p className="text-[0.68rem] text-ink-muted">Carta di credito, PayPal o bonifico istantaneo.</p>
             </div>
           </div>
 
@@ -491,19 +496,19 @@ export function CheckoutForm() {
               </span>
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[0.82rem] font-bold text-ink">Paiement en ligne sécurisé</span>
+                  <span className="text-[0.82rem] font-bold text-ink">Pagamento online sicuro</span>
                   <span className="rounded-full bg-forest-50 px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-forest-700">
-                    Vérifié
+                    Verificato
                   </span>
                   {demo ? (
                     <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-amber-800">
-                      Démo
+                      Demo
                     </span>
                   ) : null}
                 </div>
                 <p className="mt-0.5 text-[0.68rem] leading-relaxed text-ink-muted">
-                  Il tuo ordine est préparée da confirmation du paiement. La connexion est chiffrée
-                  et vérifiée côté serveur.
+                  Il tuo ordine viene preparato dopo la conferma del pagamento. La connessione è crittografata
+                  e verificata lato server.
                 </p>
               </div>
               <span className="mt-1 grid size-4 shrink-0 place-items-center rounded-full border border-brand-600 bg-brand-600">
@@ -513,9 +518,9 @@ export function CheckoutForm() {
           </div>
 
           <p className="mt-3 rounded-xl border border-sand bg-ivory/70 px-3.5 py-2.5 text-[0.66rem] leading-relaxed text-ink-soft">
-            Après validation, la connexion au serveur de paiement peut prendre jusqu’à{" "}
-            <strong className="text-ink">1 minute</strong>. Si le serveur ne répond pas, votre commande
-            reste enregistrée et notre équipe vous envoie immédiatement la procédure à suivre.
+            Dopo la conferma, la connessione al server di pagamento può richiedere fino a{" "}
+            <strong className="text-ink">1 minuto</strong>. Se il server non risponde, il tuo ordine
+            resta registrato e il nostro team ti invia subito la procedura da seguire.
           </p>
         </section>
 
@@ -534,11 +539,11 @@ export function CheckoutForm() {
             className="mt-0.5 size-4 shrink-0 accent-brand-600"
           />
           <span>
-            J’accepte les{" "}
+            Accetto le{" "}
             <Link href="/faq" className="font-bold text-brand-700 underline">
-              conditions de vente
+              condizioni di vendita
             </Link>{" "}
-            et la politique de confidentialité. Je confirme que mes coordonnées sont exactes.
+            e l'informativa sulla privacy. Confermo che i miei dati sono corretti.
           </span>
         </label>
         {errors.terms ? <p className="text-[0.65rem] text-rose-600">{errors.terms}</p> : null}
@@ -551,13 +556,13 @@ export function CheckoutForm() {
         ) : null}
 
         <button type="submit" disabled={submitting || belowMinimum} className="btn-primary w-full !py-3.5 lg:hidden">
-          {submitting ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}
-          {submitting ? "Enregistrement…" : belowMinimum ? `Minimum ${formatPrice(MIN_ORDER_TOTAL)}` : "Ordina e paga"}
+          <span className="inline-flex items-center">{submitting ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}</span>
+          <span suppressHydrationWarning>{submitting ? "Salvataggio…" : belowMinimum ? `Minimo ${formatPrice(MIN_ORDER_TOTAL)}` : "Ordina e paga"}</span>
         </button>
 
         <Link href="/panier" className="inline-flex items-center gap-1.5 text-[0.72rem] font-bold text-ink-soft transition hover:text-brand-700">
           <ArrowLeft className="size-3.5" />
-          Indietro au panier
+          Torna al carrello
         </Link>
       </form>
 
@@ -565,7 +570,7 @@ export function CheckoutForm() {
         <div className="rounded-2xl border border-sand bg-white p-5 shadow-card">
           <h2 className="font-display text-[1.45rem] text-ink">Il tuo ordine</h2>
           <p className="mt-0.5 text-[0.68rem] text-ink-muted">
-            {count} article{count > 1 ? "s" : ""} · {form.city}
+            {count} articol{count === 1 ? "o" : "i"} · {form.city}
           </p>
 
           <ul className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-0.5">
@@ -600,19 +605,19 @@ export function CheckoutForm() {
             <div className="flex justify-between gap-3">
               <dt className="text-ink-soft">Consegna · {form.city}</dt>
               <dd className={delivery === 0 ? "font-semibold text-forest-700" : "font-semibold text-ink"}>
-                {delivery === 0 ? "Offerte" : formatPrice(delivery)}
+                {delivery === 0 ? "Gratuita" : formatPrice(delivery)}
               </dd>
             </div>
             {promotion !== null ? (
               <p className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-[0.62rem] font-semibold text-brand-800">
                 {promotion === 0
-                  ? "Consegna gratuita débloquée."
-                  : `Plus que ${formatPrice(promotion)} pour la livraison offerte.`}
+                  ? "Consegna gratuita sbloccata."
+                  : `Ancora ${formatPrice(promotion)} per la consegna gratuita.`}
               </p>
             ) : null}
             {belowMinimum ? (
               <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[0.62rem] font-semibold text-amber-900">
-                Ordine minimo : {formatPrice(MIN_ORDER_TOTAL)} · il manque {formatPrice(missingForMinimum)}.
+                Ordine minimo: {formatPrice(MIN_ORDER_TOTAL)} · mancano {formatPrice(missingForMinimum)}.
               </p>
             ) : null}
           </dl>
@@ -629,11 +634,11 @@ export function CheckoutForm() {
             className="btn-primary mt-4 hidden w-full !py-3.5 lg:inline-flex"
           >
             {submitting ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}
-            {submitting ? "Enregistrement…" : belowMinimum ? `Minimum ${formatPrice(MIN_ORDER_TOTAL)}` : "Ordina e paga"}
+            {submitting ? "Salvataggio…" : belowMinimum ? `Minimo ${formatPrice(MIN_ORDER_TOTAL)}` : "Ordina e paga"}
           </button>
           {belowMinimum ? (
             <Link href="/boutique" className="mt-2 flex items-center justify-center gap-1.5 text-[0.68rem] font-bold text-brand-700 hover:text-brand-800">
-              Compléter mon panier
+              Completa il carrello
               <ArrowRight className="size-3.5" />
             </Link>
           ) : null}
@@ -649,19 +654,19 @@ export function CheckoutForm() {
           <ul className="mt-4 space-y-2 text-[0.68rem] text-ink-soft">
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Consegna estimée : {eta}
+              Consegna stimata: {eta}
             </li>
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Un appel de confirmation si besoin
+              Una chiamata di conferma se necessario
             </li>
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Facture et suivi envoyés par e-mail
+              Fattura e tracciamento inviati via e-mail
             </li>
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Messaggi sécurisée après commande
+              Messaggistica sicura dopo l'ordine
             </li>
           </ul>
         </div>

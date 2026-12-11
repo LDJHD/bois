@@ -40,25 +40,25 @@ export function CartView() {
         <span className="grid size-16 place-items-center rounded-full bg-cream text-brand-700">
           <ShoppingBag className="size-8" />
         </span>
-        <h2 className="mt-5 font-display text-[1.9rem] leading-tight text-ink">Il tuo carrello est vide.</h2>
+        <h2 className="mt-5 font-display text-[1.9rem] leading-tight text-ink">Il tuo carrello è vuoto.</h2>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-soft">
-          Il manque juste un peu de bois pour que la flamme démarre. Parcourez nos sélections et
-          composez votre stock d’avance.
+          Manca solo un po' di legna perché la fiamma parta. Sfoglia le nostre selezioni e
+          componi la tua scorta in anticipo.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Link href="/boutique" className="btn-primary !px-5 !py-3 text-sm">
-            Explorer la boutique
+            Esplora il negozio
             <ArrowRight className="size-4" />
           </Link>
           <Link href="/boutique?categorie=buches" className="btn-secondary !px-5 !py-3 text-sm">
-            Voir les bûches
+            Vedi i ceppi
           </Link>
         </div>
         <div className="mt-8 grid w-full grid-cols-3 gap-2 border-t border-sand pt-6 text-center">
           {[
             { icon: Truck, label: "Consegna 24 h" },
             { icon: ShieldCheck, label: "Pagamento sicuro" },
-            { icon: Flame, label: "Legna secca contrôlé" },
+            { icon: Flame, label: "Legna secca controllata" },
           ].map((item) => (
             <div key={item.label} className="flex flex-col items-center gap-1.5">
               <item.icon className="size-4 text-brand-600" />
@@ -82,7 +82,7 @@ export function CartView() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-ink">
-            {count} article{count > 1 ? "s" : ""} dans votre panier
+            {count} articol{count > 1 ? "i" : "o"} nel tuo carrello
           </h2>
           <Link href="/boutique" className="text-[0.72rem] font-bold text-brand-700 transition hover:text-brand-800">
             Continua lo shopping →
@@ -109,7 +109,7 @@ export function CartView() {
                   </Link>
                   <p className="mt-1 text-[0.68rem] text-ink-muted">
                     {formatPrice(item.price)} · {item.unit}
-                    {minimum > 1 ? ` · à partir de ${minimum} unités` : ""}
+                    {minimum > 1 ? ` · a partire da ${minimum} unità` : ""}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-3 sm:hidden">
                     <QuantityStepper
@@ -127,7 +127,7 @@ export function CartView() {
                     className="mt-2.5 inline-flex items-center gap-1 text-[0.65rem] font-semibold text-ink-muted transition hover:text-rose-600"
                   >
                     <Trash2 className="size-3" />
-                    Retirer
+                    Rimuovi
                   </button>
                 </div>
                 <div className="hidden flex-col items-end gap-3 sm:flex">
@@ -149,7 +149,7 @@ export function CartView() {
           <div className="flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-[0.75rem] font-bold text-ink">
               <Truck className="size-4 text-brand-600" />
-              {remaining > 0 ? `Encore ${formatPrice(remaining)} pour la livraison offerte` : "Consegna gratuita débloquée !"}
+              {remaining > 0 ? `Ancora ${formatPrice(remaining)} per la consegna gratuita` : "Consegna gratuita sbloccata!"}
             </p>
             <span className="text-[0.65rem] font-bold text-brand-700">{progress}%</span>
           </div>
@@ -158,8 +158,8 @@ export function CartView() {
           </div>
           <p className="mt-2 text-[0.65rem] text-ink-muted">
             {remaining > 0
-              ? `Seuil de livraison offerte : ${formatPrice(FREE_DELIVERY_THRESHOLD)} à Paris et environs.`
-              : "Il tuo ordine est livrée gratuitement à Paris et environs."}
+              ? `Soglia di consegna gratuita: ${formatPrice(FREE_DELIVERY_THRESHOLD)} a Parigi e dintorni.`
+              : "Il tuo ordine viene consegnato gratuitamente a Parigi e dintorni."}
           </p>
         </div>
       </div>
@@ -173,26 +173,26 @@ export function CartView() {
               <dd className="font-semibold text-ink">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-ink-soft">Consegna (Paris)</dt>
+              <dt className="text-ink-soft">Consegna (Parigi)</dt>
               <dd className={delivery === 0 ? "font-semibold text-forest-700" : "font-semibold text-ink"}>
-                {delivery === 0 ? "Offerte" : formatPrice(delivery)}
+                {delivery === 0 ? "Gratuita" : formatPrice(delivery)}
               </dd>
             </div>
             <div className="flex justify-between gap-3 border-t border-sand pt-2.5 text-[0.72rem]">
-              <dt className="text-ink-muted">Costi définitifs</dt>
-              <dd className="text-ink-muted">selon la destination</dd>
+              <dt className="text-ink-muted">Costi definitivi</dt>
+              <dd className="text-ink-muted">in base alla destinazione</dd>
             </div>
           </dl>
 
           {belowMinimum ? (
             <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-[0.66rem] leading-relaxed text-amber-900">
               <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
-              Ordine minimo : {formatPrice(MIN_ORDER_TOTAL)}. Il manque {formatPrice(missingForMinimum)}.
+              Ordine minimo: {formatPrice(MIN_ORDER_TOTAL)}. Mancano {formatPrice(missingForMinimum)}.
             </p>
           ) : null}
 
           <div className="mt-4 flex items-end justify-between border-t border-sand pt-4">
-            <span className="text-[0.78rem] font-bold text-ink">Totale estimé</span>
+            <span className="text-[0.78rem] font-bold text-ink">Totale stimato</span>
             <span className="font-display text-[1.6rem] leading-none text-ink">{formatPrice(total)}</span>
           </div>
 
@@ -202,7 +202,7 @@ export function CartView() {
               disabled
               className="btn-primary mt-5 w-full cursor-not-allowed !py-3.5 opacity-50"
             >
-              Minimum {formatPrice(MIN_ORDER_TOTAL)}
+              Minimo {formatPrice(MIN_ORDER_TOTAL)}
             </button>
           ) : (
             <Link href="/commande" className="btn-primary mt-5 w-full !py-3.5">
@@ -215,7 +215,7 @@ export function CartView() {
               href="/boutique"
               className="mt-2 flex items-center justify-center gap-1 text-[0.68rem] font-bold text-brand-700 hover:text-brand-800"
             >
-              Compléter mon panier
+              Completa il carrello
               <ArrowRight className="size-3.5" />
             </Link>
           ) : null}
@@ -223,15 +223,15 @@ export function CartView() {
           <ul className="mt-4 space-y-2 text-[0.68rem] text-ink-soft">
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Pagamento sicuro par carte, PayPal ou virement
+              Pagamento sicuro con carta, PayPal o bonifico
             </li>
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Consegna tracciata partout en Europe
+              Consegna tracciata in tutta Europa
             </li>
             <li className="flex items-center gap-2">
               <Check className="size-3.5 text-forest-500" />
-              Un conseiller disponible avant et après l’achat
+              Un consulente disponibile prima e dopo l'acquisto
             </li>
           </ul>
 
@@ -240,7 +240,7 @@ export function CartView() {
             Pagamento sicuro
             <span className="mx-1 h-3 w-px bg-sand-dark" />
             <CreditCard className="size-3.5" />
-            Carte · PayPal
+            Carta · PayPal
           </div>
         </div>
       </aside>

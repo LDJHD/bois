@@ -18,7 +18,7 @@ export async function confirmKkiapayPayment(
   const trimmedTransaction = transactionId.trim();
 
   if (!trimmedReference || !trimmedTransaction) {
-    return { ok: false, status: 400, message: "Riferimento ou transaction manquante." };
+    return { ok: false, status: 400, message: "Riferimento o transazione mancanti." };
   }
 
   const order = await getOrderByReference(trimmedReference);
@@ -26,20 +26,20 @@ export async function confirmKkiapayPayment(
     return { ok: false, status: 404, message: "Ordine non trovato." };
   }
   if (order.payment_method !== "kkiapay") {
-    return { ok: false, status: 400, message: "Cette commande ne peut pas être payée en ligne." };
+    return { ok: false, status: 400, message: "Questo ordine non può essere pagato online." };
   }
   if (order.status === "cancelled") {
-    return { ok: false, status: 409, message: "Cette commande a été annulée." };
+    return { ok: false, status: 409, message: "Questo ordine è stato annullato." };
   }
   if (order.payment_status === "paid") {
-    return { ok: true, status: 200, message: "Le paiement a déjà été confirmé.", reference: order.reference };
+    return { ok: true, status: 200, message: "Il pagamento è già stato confermato.", reference: order.reference };
   }
 
   if (!isKkiapayLive() && !trimmedTransaction.startsWith("DEMO-")) {
     return {
       ok: false,
       status: 400,
-      message: "En mode démonstration, seules les transactions simulées sont acceptées.",
+      message: "In modalità demo sono accettate solo transazioni simulate.",
     };
   }
 
@@ -48,21 +48,21 @@ export async function confirmKkiapayPayment(
     [trimmedTransaction, order.id],
   );
   if (existing.length > 0) {
-    return { ok: false, status: 409, message: "Cette transaction est déjà rattachée à une autre commande." };
+    return { ok: false, status: 409, message: "Questa transazione è già associata a un altro ordine." };
   }
 
   let verification;
   try {
     verification = await verifyKkiapayTransaction(trimmedTransaction);
   } catch {
-    return { ok: false, status: 502, message: "Impossible de vérifier le paiement auprès de Kkiapay." };
+    return { ok: false, status: 502, message: "Impossibile verificare il pagamento con Kkiapay." };
   }
 
   if (!verification.success) {
     return {
       ok: false,
       status: 402,
-      message: verification.message || "Le paiement n’a pas été confirmé par Kkiapay.",
+      message: verification.message || "Il pagamento non è stato confermato da Kkiapay.",
     };
   }
 
@@ -71,7 +71,7 @@ export async function confirmKkiapayPayment(
       return {
         ok: false,
         status: 402,
-        message: "Le montant encaissé ne correspond pas au total de la commande.",
+        message: "L'importo incassato non corrisponde al totale dell'ordine.",
       };
     }
   }
@@ -86,5 +86,5 @@ export async function confirmKkiapayPayment(
     [trimmedTransaction.slice(0, 120), order.id],
   );
 
-  return { ok: true, status: 200, message: "Paiement confirmé.", reference: order.reference };
+  return { ok: true, status: 200, message: "Pagamento confermato.", reference: order.reference };
 }

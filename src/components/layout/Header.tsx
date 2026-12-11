@@ -21,9 +21,9 @@ import { cn, formatPrice } from "@/lib/utils";
 
 const searchCategories = [
   { value: "", label: "Tutto il catalogo" },
-  { value: "buches", label: "Bûches" },
+  { value: "buches", label: "Legna" },
   { value: "granules", label: "Pellet" },
-  { value: "charbon", label: "Charbon" },
+  { value: "charbon", label: "Carbone" },
   { value: "allume-feu", label: "Accendifuoco" },
   { value: "accessoires", label: "Accessori" },
 ];
@@ -40,7 +40,7 @@ function SearchForm({ mobile = false }: { mobile?: boolean }) {
     >
       <select
         name="categorie"
-        aria-label="Catégorie"
+        aria-label="Categoria"
         className="hidden max-w-[8.5rem] cursor-pointer border-0 bg-transparent px-2 text-[0.78rem] font-semibold text-ink-soft outline-none md:block"
         defaultValue=""
       >
@@ -54,7 +54,7 @@ function SearchForm({ mobile = false }: { mobile?: boolean }) {
       <input
         type="search"
         name="q"
-        placeholder="Bûches de chêne, granulés, poêle…"
+        placeholder="Legna di quercia, pellet, stufe..."
         className="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted"
       />
       <button
@@ -68,7 +68,9 @@ function SearchForm({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
-export function Header() {
+type HeaderProps = { contactPhone?: string; contactPhoneHref?: string; contactEmail?: string };
+
+export function Header({ contactPhone = SITE.phone, contactPhoneHref = SITE.phoneHref }: HeaderProps) {
   const { count, subtotal, hydrated } = useCart();
   const [open, setOpen] = useState(false);
 
@@ -88,7 +90,7 @@ export function Header() {
           <p className="flex items-center gap-2 truncate">
             <Truck className="size-3.5 shrink-0 text-brand-400" />
             <span className="truncate">
-              Consegna in Europa · spese in base alla destinazione · commande da {formatPrice(MIN_ORDER_TOTAL)}
+              Consegna in Europa - spese in base alla destinazione - ordine da {formatPrice(MIN_ORDER_TOTAL)}
             </span>
           </p>
           <div className="hidden items-center gap-4 sm:flex">
@@ -99,7 +101,7 @@ export function Header() {
             </Link>
             <a href={`tel:${SITE.phoneHref}`} className="flex items-center gap-1.5 transition hover:text-white" translate="no">
               <Phone className="size-3.5 text-brand-400" />
-              {SITE.phone}
+              {contactPhone}
             </a>
           </div>
         </div>
@@ -112,7 +114,7 @@ export function Header() {
               type="button"
               onClick={() => setOpen(true)}
               className="grid size-10 shrink-0 place-items-center rounded-full border border-sand bg-white text-ink transition hover:border-brand-300 hover:text-brand-700 lg:hidden"
-              aria-label="Ouvrir le menu"
+              aria-label="Apri il menu"
             >
               <Menu className="size-5" />
             </button>
@@ -128,22 +130,22 @@ export function Header() {
               <Link
                 href="/admin"
                 className="hidden size-10 place-items-center rounded-full text-ink-soft transition hover:bg-white hover:text-ink md:grid"
-                title="Espace administrateur"
-                aria-label="Espace administrateur"
+                title="Area amministratore"
+                aria-label="Area amministratore"
               >
                 <UserRound className="size-5" />
               </Link>
               <a
                 href={`tel:${SITE.phoneHref}`}
                 className="hidden size-10 place-items-center rounded-full text-ink-soft transition hover:bg-white hover:text-ink sm:grid"
-                aria-label="Appeler la boutique"
+                aria-label="Chiama il negozio"
               >
                 <Phone className="size-5" />
               </a>
               <Link
                 href="/panier"
                 className="group flex items-center gap-2 rounded-full border border-sand bg-white py-1.5 pl-2 pr-3 transition hover:border-brand-300 hover:shadow-sm"
-                aria-label="Voir le panier"
+                aria-label="Vedi il carrello"
               >
                 <span className="relative grid size-8 place-items-center rounded-full bg-ink text-white transition group-hover:bg-brand-600">
                   <ShoppingBag className="size-4" />
@@ -191,7 +193,7 @@ export function Header() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-forest-500 opacity-60" />
                 <span className="relative inline-flex size-2 rounded-full bg-forest-500" />
               </span>
-Consegna Europe · frais selon destination
+          Consegna in Europa · spese in base alla destinazione
             </div>
           </div>
         </div>
@@ -202,7 +204,7 @@ Consegna Europe · frais selon destination
           <button
             type="button"
             className="absolute inset-0 animate-fade-in bg-ink/55 backdrop-blur-sm"
-            aria-label="Chiudi le menu"
+            aria-label="Chiudi il menu"
             onClick={() => setOpen(false)}
           />
           <aside className="animate-slide-in-left absolute inset-y-0 left-0 flex w-[89%] max-w-sm flex-col bg-ivory shadow-2xl">
@@ -220,7 +222,7 @@ Consegna Europe · frais selon destination
             <div className="flex-1 overflow-y-auto px-5 py-5">
               <SearchForm mobile />
               <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink-muted">
-                Explorer la boutique
+                Esplora il negozio
               </p>
               <nav className="mt-3 flex flex-col">
                 {NAV_LINKS.map((link) => (
@@ -237,14 +239,14 @@ Consegna Europe · frais selon destination
               </nav>
 
               <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink-muted">
-                Langue
+                Lingua
               </p>
               <div className="mt-3">
                 <LanguageSwitcher showLabel className="w-full" />
               </div>
 
               <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink-muted">
-                Mon compte
+                Il mio account
               </p>
               <div className="mt-3 grid gap-2">
                 <Link
@@ -261,18 +263,18 @@ Consegna Europe · frais selon destination
                   className="flex items-center gap-3 rounded-xl border border-sand bg-white px-4 py-3 text-sm font-semibold"
                 >
                   <UserRound className="size-4 text-brand-600" />
-                  Espace administrateur
+                  Area amministratore
                 </Link>
               </div>
 
               <div className="mt-6 rounded-2xl bg-ink p-4 text-white">
                 <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-brand-300">
-                  Besoin d&apos;un conseil ?
+                  Hai bisogno di un consiglio?
                 </p>
-                <p className="mt-2 font-display text-xl">Nous choisissons le bois avec vous.</p>
+                <p className="mt-2 font-display text-xl">Scegliamo la legna insieme a te.</p>
                 <div className="mt-4 flex gap-2">
                   <a href={`tel:${SITE.phoneHref}`} className="btn-primary flex-1 !px-3 !py-2.5 text-xs">
-                    <Phone className="size-3.5" /> Appeler
+                    <Phone className="size-3.5" /> Chiama
                   </a>
                   <a
                     href={`https://wa.me/${SITE.whatsapp}`}

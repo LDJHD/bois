@@ -4,8 +4,8 @@ import { ChevronRight, ShieldCheck, Truck, Wallet } from "lucide-react";
 import { CheckoutForm } from "@/components/checkout/CheckoutForm";
 
 export const metadata: Metadata = {
-  title: "Commande sécurisée",
-  description: "Finalisez votre commande de bois de chauffage avec paiement en ligne sécurisé.",
+  title: "Ordine sicuro",
+  description: "Completa il tuo ordine di legna da ardere con pagamento online sicuro.",
 };
 
 export default function CheckoutPage() {
@@ -20,7 +20,7 @@ export default function CheckoutPage() {
           Carrello
         </Link>
         <ChevronRight className="size-3" />
-        <span className="text-ink">Commande</span>
+        <span className="text-ink">Ordine</span>
       </nav>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -30,7 +30,7 @@ export default function CheckoutPage() {
             Completa il mio ordine
           </h1>
           <p className="mt-2 max-w-lg text-sm text-ink-soft">
-            Consegna rapide, paiement sécurisé et un conseiller disponible si vous hésitez.
+            Consegna rapida, pagamento sicuro e un consulente disponibile se hai dubbi.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

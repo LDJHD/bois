@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const referenceSchema = z.string().trim().min(3).max(32);
 const postSchema = z.object({
   reference: referenceSchema,
-  body: z.string().trim().min(1, "Écrivez un message.").max(2000, "Message trop long (2000 caractères max)."),
+  body: z.string().trim().min(1, "Scrivi un messaggio.").max(2000, "Messaggio troppo lungo (max 2000 caratteri)."),
 });
 
 const buckets = new Map<string, { count: number; resetAt: number }>();
@@ -29,7 +29,7 @@ export async function GET(request: Request) {
   const reference = url.searchParams.get("reference") || "";
   const parsed = referenceSchema.safeParse(reference);
   if (!parsed.success) {
-    return NextResponse.json({ message: "Riferimento invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Riferimento non valido." }, { status: 400 });
   }
 
   const order = await getOrderByReference(parsed.data);
@@ -61,20 +61,20 @@ export async function POST(request: Request) {
   try {
     payload = await request.json();
   } catch {
-    return NextResponse.json({ message: "Requête invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Richiesta non valida." }, { status: 400 });
   }
 
   const parsed = postSchema.safeParse(payload);
   if (!parsed.success) {
     return NextResponse.json(
-      { message: parsed.error.issues[0]?.message || "Message invalide." },
+      { message: parsed.error.issues[0]?.message || "Messaggio non valido." },
       { status: 400 },
     );
   }
 
   if (rateLimited(parsed.data.reference)) {
     return NextResponse.json(
-      { message: "Trop de messages envoyés. Patientez une minute avant de réessayer." },
+      { message: "Troppi messaggi inviati. Attendi un minuto prima di riprovare." },
       { status: 429 },
     );
   }

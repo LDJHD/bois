@@ -29,9 +29,9 @@ function extractMetadata(data: UnknownRecord): UnknownRecord {
 }
 
 /**
- * Webhook Kkiapay. Kkiapay n'envoie pas tougiorni la référence de commande :
- * on la retrouve dans les métadonnées du widget (`data`) ou dans le payload.
- * Le paiement est systématiquement revérifié côté serveur avant d'être validé.
+ * Webhook Kkiapay. Kkiapay non invia sempre il riferimento dell'ordine:
+ * lo recuperiamo dai metadati del widget (`data`) o dal payload.
+ * Il pagamento viene sempre riverificato lato server prima di essere convalidato.
  */
 export async function POST(request: Request) {
   let body: unknown;
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
   );
 
   if (!reference || !transactionId) {
-    console.warn("[webhook kkiapay] référence ou transaction absente", JSON.stringify(body).slice(0, 500));
+    console.warn("[webhook kkiapay] riferimento o transazione assente", JSON.stringify(body).slice(0, 500));
     return NextResponse.json({ received: true, ignored: true });
   }
 

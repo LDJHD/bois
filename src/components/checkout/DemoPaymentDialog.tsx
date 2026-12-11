@@ -22,9 +22,9 @@ export type PendingOrder = {
 };
 
 const METHODS = [
-  { id: "card", label: "Carte bancaire", icon: CreditCard },
+  { id: "card", label: "Carta di credito", icon: CreditCard },
   { id: "paypal", label: "PayPal", icon: Wallet },
-  { id: "transfer", label: "Virement", icon: Landmark },
+  { id: "transfer", label: "Bonifico", icon: Landmark },
 ] as const;
 
 export function DemoPaymentDialog({
@@ -71,21 +71,21 @@ export function DemoPaymentDialog({
         <div className="px-5 py-4">
           <div className="flex items-center justify-between rounded-xl bg-ivory px-4 py-3">
             <div>
-              <p className="text-[0.62rem] text-ink-muted">Importo à payer</p>
+              <p className="text-[0.62rem] text-ink-muted">Importo da pagare</p>
               <p className="font-display text-2xl text-ink">{formatPrice(order.total)}</p>
             </div>
             <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-wide text-brand-800">
-              Démonstration
+              Dimostrazione
             </span>
           </div>
 
           <p className="mt-3 text-[0.68rem] leading-relaxed text-ink-muted">
-            Commande <span className="font-bold text-ink">{order.reference}</span> · {order.name}
+            Ordine <span className="font-bold text-ink">{order.reference}</span> · {order.name}
           </p>
 
           <div className="mt-4">
             <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
-              Choisir un moyen de paiement
+              Scegli un metodo di pagamento
             </p>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {METHODS.map((item) => {
@@ -113,8 +113,8 @@ export function DemoPaymentDialog({
           <div className="mt-4 flex gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[0.66rem] leading-relaxed text-amber-900">
             <FlaskConical className="mt-0.5 size-3.5 shrink-0" />
             <p>
-              Mode démonstration : aucun débit réel ne sera effectué. Validez pour simuler un
-              paiement réussi.
+              Modalità demo: nessun addebito reale verrà effettuato. Conferma per simulare un
+              pagamento riuscito.
             </p>
           </div>
 
@@ -128,12 +128,12 @@ export function DemoPaymentDialog({
             disabled={pending}
             className="btn-primary w-full !py-3"
           >
-            {pending ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}
-            {pending ? "Vérification du paiement…" : `Confirmer ${formatPrice(order.total)}`}
+            <span className="inline-flex items-center">{pending ? <Loader2 className="size-4 animate-spin" /> : <LockKeyhole className="size-4" />}</span>
+            <span>{pending ? "Verifica del pagamento..." : `Conferma ${formatPrice(order.total)}`}</span>
           </button>
           <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[0.6rem] text-ink-muted">
             <ShieldCheck className="size-3 text-forest-500" />
-            Vérification serveur sécurisée · Paiement protégé
+            Verifica server sicura - Pagamento protetto
           </p>
         </div>
       </div>

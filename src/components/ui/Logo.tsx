@@ -1,13 +1,51 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
+const NAMES: Record<string, { a: string; mid: string; b: string; tagline: string; aria: string }> = {
+  it: { a: "Legna", mid: "&", b: "Fiamma", tagline: "La casa del fuoco · Europa", aria: "Legna & Fiamma - home" },
+  fr: { a: "Bois", mid: "&", b: "Flamme", tagline: "La maison du feu · Europe", aria: "Bois & Flamme - accueil" },
+  en: { a: "Wood", mid: "&", b: "Flame", tagline: "The home of fire · Europe", aria: "Wood & Flame - home" },
+  de: { a: "Holz", mid: "&", b: "Flamme", tagline: "Das Haus des Feuers · Europa", aria: "Holz & Flamme - Startseite" },
+  es: { a: "Leña", mid: "&", b: "Llama", tagline: "La casa del fuego · Europa", aria: "Leña & Llama - inicio" },
+  pt: { a: "Lenha", mid: "&", b: "Chama", tagline: "A casa do fogo · Europa", aria: "Lenha & Chama - início" },
+  nl: { a: "Hout", mid: "&", b: "Vlam", tagline: "Het huis van vuur · Europa", aria: "Hout & Vlam - home" },
+  "zh-CN": { a: "木", mid: "&", b: "焰", tagline: "火之居 · 欧洲", aria: "Wood & Flame - home" },
+  ru: { a: "Дрова", mid: "&", b: "Пламя", tagline: "Дом огня · Европа", aria: "Wood & Flame - home" },
+  ar: { a: "خشب", mid: "&", b: "لهب", tagline: "بيت النار · أوروبا", aria: "Wood & Flame - home" },
+};
+
+function readLocale(): string {
+  if (typeof document === "undefined") return "it";
+  const m = document.cookie.match(/(?:^|; )bf_locale=([^;]+)/);
+  const fromCookie = m ? decodeURIComponent(m[1]) : "";
+  const v = (fromCookie || localStorage.getItem("bf_locale") || "it").trim();
+  return v || "it";
+}
+
 export function Logo({ light = false, className }: { light?: boolean; className?: string }) {
+  const [locale, setLocale] = useState("it");
+
+  useEffect(() => {
+    const sync = () => setLocale(readLocale());
+    sync();
+    window.addEventListener("bf:locale", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("bf:locale", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  const n = NAMES[locale] || NAMES.it;
+
   return (
     <Link
       href="/"
-      translate="no"
-      className={cn("notranslate group inline-flex items-center gap-2.5", className)}
-      aria-label="Bois & Flamme — accueil"
+      className={cn("group inline-flex items-center gap-2.5", className)}
+      aria-label={n.aria}
     >
       <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-ink shadow-[0_8px_24px_-10px_rgba(234,88,12,0.9)] transition-transform duration-300 group-hover:-rotate-3">
         <svg viewBox="0 0 40 40" className="size-8" aria-hidden="true">
@@ -34,7 +72,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
             light ? "text-white" : "text-ink",
           )}
         >
-          Bois <span className="text-brand-600">&</span> Flamme
+          {n.a} <span className="text-brand-600">{n.mid}</span> {n.b}
         </span>
         <span
           className={cn(
@@ -42,7 +80,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
             light ? "text-stone-400" : "text-ink-muted",
           )}
         >
-          La casa del fuoco · Europe
+          {n.tagline}
         </span>
       </span>
     </Link>

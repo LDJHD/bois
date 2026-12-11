@@ -4,38 +4,45 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { RowDataPacket } from "mysql2";
 import { z } from "zod";
-import { requireAdmin, destroyAdminSession } from "@/lib/auth";
+import { destroyAdminSession, getAdminSession } from "@/lib/auth";
 import { dbQuery, getPool } from "@/lib/db";
+import { SITE } from "@/lib/constants";
+import { getOrderById } from "@/lib/queries";
 import { sendEmail } from "@/lib/mailer";
 import { appendOrderMessage, chatUrl, markOrderMessagesRead } from "@/lib/messages";
-import { getOrderById } from "@/lib/queries";
-import { SITE } from "@/lib/constants";
-import { slugify } from "@/lib/utils";
+import { saveSiteSettings } from "@/lib/settings";
 import type { OrderStatus } from "@/lib/types";
-
-export type ProductFormState = {
-  status: "idle" | "error";
-  message?: string;
-  fieldErrors?: Record<string, string[]>;
-};
+import { slugify } from "@/lib/utils";
 
 export type AdminActionState = {
   status: "idle" | "success" | "error";
   message?: string;
+  fieldErrors?: Record<string, string[]>;
 };
+
+export type SettingsFormState = {
+  status: "idle" | "success" | "error";
+  message?: string;
+};
+
+async function requireAdmin() {
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
+  return session;
+}
 
 const productSchema = z.object({
   id: z.coerce.number().int().positive().optional(),
-  name: z.string().trim().min(3, "Le nom doit contenir au moins 3 caractères.").max(180),
+  name: z.string().trim().min(3, "Il nome deve contenere almeno 3 caratteri.").max(180),
   slug: z.string().trim().max(160).optional(),
-  category_id: z.coerce.number().int().positive("Choisissez une catégorie."),
-  short_description: z.string().trim().min(10, "La description courte est trop courte.").max(500),
-  description: z.string().trim().min(30, "La description complète est trop courte."),
-  price: z.coerce.number().int("Le prix doit être un entier.").min(1, "Prezzo invalide.").max(100_000_000),
+  category_id: z.coerce.number().int().positive("Scegli una categoria."),
+  short_description: z.string().trim().min(10, "La descrizione breve è troppo corta.").max(500),
+  description: z.string().trim().min(30, "La descrizione completa è troppo corta."),
+  price: z.coerce.number().int("Il prezzo deve essere un numero intero.").min(1, "Prezzo non valido.").max(100_000_000),
   compare_price: z.coerce.number().int().min(0).max(100_000_000).optional(),
-  image: z.string().trim().min(1, "Ajoutez une image principale."),
+  image: z.string().trim().min(1, "Aggiungi un'immagine principale."),
   gallery: z.array(z.string()).default([]),
-  unit: z.string().trim().min(2, "Indiquez l’unité de vente.").max(60),
+  unit: z.string().trim().min(2, "Indica l'unità di vendita.").max(60),
   stock: z.coerce.number().int().min(0).max(1_000_000),
   badge: z.string().trim().max(60).optional(),
   rating: z.coerce.number().min(0).max(5),
@@ -53,24 +60,35 @@ function parseSpecs(raw: FormDataEntryValue | null) {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .filter((item) => item && typeof item === "object" && item.label && item.value)
-      .map((item) => ({ label: String(item.label), value: String(item.value) }))
-      .slice(0, 20);
+      .filter((entry) => entry && typeof entry === "object")
+      .map((entry) => {
+        const item = entry as Record<string, unknown>;
+        return {
+          label: typeof item.label === "string" ? item.label : "",
+          value: typeof item.value === "string" ? item.value : "",
+        };
+      });
   } catch {
     return [];
   }
 }
 
-export async function saveProductAction(
-  _prevState: ProductFormState,
-  formData: FormData,
-): Promise<ProductFormState> {
-  await requireAdmin();
+function parseGallery(raw: FormDataEntryValue | null) {
+  if (typeof raw !== "string" || !raw.trim()) return [];
+  return raw
+    .split(/\r?\n|,/)
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+}
 
-  const rawId = formData.get("id");
-  const rawCompare = formData.get("compare_price");
+export async function saveProductAction(
+  _prevState: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  await requireAdmin();
+  const rawCompare = String(formData.get("compare_price") || "").trim();
   const parsed = productSchema.safeParse({
-    id: rawId ? Number(rawId) : undefined,
+    id: formData.get("id") ? Number(formData.get("id")) : undefined,
     name: formData.get("name"),
     slug: formData.get("slug"),
     category_id: formData.get("category_id"),
@@ -79,6 +97,7 @@ export async function saveProductAction(
     price: formData.get("price"),
     compare_price: rawCompare ? rawCompare : undefined,
     image: formData.get("image"),
+    gallery: parseGallery(formData.get("gallery")),
     unit: formData.get("unit"),
     stock: formData.get("stock"),
     badge: formData.get("badge"),
@@ -92,7 +111,7 @@ export async function saveProductAction(
   if (!parsed.success) {
     return {
       status: "error",
-      message: "Certains champs doivent être corrigés.",
+      message: "Alcuni campi devono essere corretti.",
       fieldErrors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
     };
   }
@@ -101,15 +120,15 @@ export async function saveProductAction(
   if (!data.image.startsWith("/")) {
     return {
       status: "error",
-      message: "L’image doit être un chemin local commençant par « / ».",
-      fieldErrors: { image: ["Téléversez l’image ou utilisez un chemin local."] },
+      message: "L'immagine deve essere un percorso locale che inizia con \"/\".",
+      fieldErrors: { image: ["Carica l'immagine o usa un percorso locale."] },
     };
   }
   if (data.compare_price && data.compare_price > 0 && data.compare_price <= data.price) {
     return {
       status: "error",
-      message: "Le prix barré doit être supérieur au prix de vente.",
-      fieldErrors: { compare_price: ["Le prix barré doit être supérieur au prix de vente."] },
+      message: "Il prezzo barrato deve essere superiore al prezzo di vendita.",
+      fieldErrors: { compare_price: ["Il prezzo barrato deve essere superiore al prezzo di vendita."] },
     };
   }
 
@@ -119,12 +138,12 @@ export async function saveProductAction(
   if (category.length === 0) {
     return {
       status: "error",
-      message: "La catégorie sélectionnée n’existe pas.",
-      fieldErrors: { category_id: ["Catégorie introuvable."] },
+      message: "La categoria selezionata non esiste.",
+      fieldErrors: { category_id: ["Categoria non trovata."] },
     };
   }
 
-  const cleanSlug = slugify(data.slug || data.name) || `produit-${Date.now()}`;
+  const cleanSlug = slugify(data.slug || data.name) || `prodotto-${Date.now()}`;
   const gallery = Array.from(new Set([data.image, ...(data.gallery || [])].filter(Boolean))).slice(0, 8);
   const specs = data.specs.filter((spec) => spec.label && spec.value);
   const comparePrice = data.compare_price && data.compare_price > 0 ? data.compare_price : null;
@@ -190,12 +209,12 @@ export async function saveProductAction(
     if (code === "ER_DUP_ENTRY") {
       return {
         status: "error",
-        message: "Ce slug est déjà utilisé par un autre produit.",
-        fieldErrors: { slug: ["Ce slug est déjà utilisé."] },
+        message: "Questo slug è già usato da un altro prodotto.",
+        fieldErrors: { slug: ["Questo slug è già utilizzato."] },
       };
     }
     console.error("[admin/saveProduct]", error);
-    return { status: "error", message: "Impossible d’enregistrer le produit. Réessayez." };
+    return { status: "error", message: "Impossibile salvare il prodotto. Riprova." };
   }
 
   revalidatePath("/");
@@ -203,7 +222,7 @@ export async function saveProductAction(
   revalidatePath(`/produit/${cleanSlug}`);
   revalidatePath("/admin/produits");
   redirect(
-    `/admin/produits?message=${encodeURIComponent(data.id ? "Produit mis à jour." : "Produit enregistré.")}`,
+    `/admin/produits?message=${encodeURIComponent(data.id ? "Prodotto aggiornato." : "Prodotto creato.")}`,
   );
 }
 
@@ -226,7 +245,7 @@ export async function deleteProductAction(formData: FormData): Promise<void> {
   revalidatePath("/");
   revalidatePath("/boutique");
   revalidatePath("/admin/produits");
-  redirect(`/admin/produits?message=${encodeURIComponent("Produit supprimé.")}`);
+  redirect(`/admin/produits?message=${encodeURIComponent("Prodotto eliminato.")}`);
 }
 
 export async function updateOrderStatusAction(
@@ -239,7 +258,7 @@ export async function updateOrderStatusAction(
   const allowed: OrderStatus[] = ["pending", "processing", "shipped", "delivered", "cancelled"];
 
   if (!Number.isInteger(orderId) || orderId <= 0 || !allowed.includes(nextStatus)) {
-    return { status: "error", message: "Stato ou commande invalide." };
+    return { status: "error", message: "Stato o ordine non valido." };
   }
 
   const connection = await getPool().getConnection();
@@ -285,7 +304,7 @@ export async function updateOrderStatusAction(
   } catch (error) {
     await connection.rollback();
     console.error("[admin/updateOrderStatus]", error);
-    return { status: "error", message: "Impossible de mettre à jour la commande." };
+    return { status: "error", message: "Impossibile aggiornare l'ordine." };
   } finally {
     connection.release();
   }
@@ -294,7 +313,7 @@ export async function updateOrderStatusAction(
   revalidatePath("/admin/commandes");
   revalidatePath(`/admin/commandes/${orderId}`);
   revalidatePath("/suivi");
-  return { status: "success", message: "Stato mis à jour." };
+  return { status: "success", message: "Stato aggiornato." };
 }
 
 export async function markOrderPaidAction(formData: FormData): Promise<void> {
@@ -331,13 +350,13 @@ export async function replyOrderMessageAction(
   const body = String(formData.get("body") || "").trim();
 
   if (!Number.isInteger(orderId) || orderId <= 0) {
-    return { status: "error", message: "Conversation introuvable." };
+    return { status: "error", message: "Conversazione non trovata." };
   }
   if (body.length < 1) {
-    return { status: "error", message: "Écrivez un message avant d’envoyer." };
+    return { status: "error", message: "Scrivi un messaggio prima di inviare." };
   }
   if (body.length > 4000) {
-    return { status: "error", message: "Le message ne doit pas dépasser 4 000 caractères." };
+    return { status: "error", message: "Il messaggio non deve superare 4.000 caratteri." };
   }
 
   const order = await getOrderById(orderId);
@@ -348,7 +367,7 @@ export async function replyOrderMessageAction(
   await appendOrderMessage({
     orderId,
     sender: "admin",
-    authorName: session.name || "Équipe Bois & Flamme",
+    authorName: session.name || "Team Legna & Fiamma",
     body,
     isRead: true,
   });
@@ -364,16 +383,16 @@ export async function replyOrderMessageAction(
     const mail =
       loc.startsWith("fr")
         ? {
-            subject: `Réponse à votre message — commande ${order.reference}`,
+            subject: `Réponse à votre message - commande ${order.reference}`,
             hello: `Bonjour ${order.customer_name.split(" ")[0] || ""},`,
-            lead: `L’équipe ${SITE.name} vient de vous répondre dans votre messagerie sécurisée.`,
-            reply: "Répondre et consulter l’échange :",
+            lead: `L'équipe ${SITE.name} vient de vous répondre dans votre messagerie sécurisée.`,
+            reply: "Répondre et consulter l'échange :",
             order: "Commande",
-            team: `L’équipe ${SITE.name}`,
+            team: `L'équipe ${SITE.name}`,
           }
         : loc.startsWith("en")
           ? {
-              subject: `Reply to your message — order ${order.reference}`,
+              subject: `Reply to your message - order ${order.reference}`,
               hello: `Hello ${order.customer_name.split(" ")[0] || ""},`,
               lead: `The ${SITE.name} team has replied to you in your secure messaging.`,
               reply: "Reply and view the conversation:",
@@ -382,7 +401,7 @@ export async function replyOrderMessageAction(
             }
           : loc.startsWith("de")
             ? {
-                subject: `Antwort auf Ihre Nachricht — Bestellung ${order.reference}`,
+                subject: `Antwort auf Ihre Nachricht - Bestellung ${order.reference}`,
                 hello: `Guten Tag ${order.customer_name.split(" ")[0] || ""},`,
                 lead: `Das Team von ${SITE.name} hat Ihnen im sicheren Nachrichtenbereich geantwortet.`,
                 reply: "Antworten und Konversation ansehen:",
@@ -390,7 +409,7 @@ export async function replyOrderMessageAction(
                 team: `Ihr ${SITE.name} Team`,
               }
             : {
-                subject: `Risposta al tuo messaggio — ordine ${order.reference}`,
+                subject: `Risposta al tuo messaggio - ordine ${order.reference}`,
                 hello: `Ciao ${order.customer_name.split(" ")[0] || ""},`,
                 lead: `Il team ${SITE.name} ti ha risposto nella messaggistica sicura.`,
                 reply: "Rispondi e consulta la conversazione:",
@@ -423,10 +442,29 @@ ${SITE.email} · ${SITE.phone}`,
   revalidatePath(`/admin/commandes/${orderId}`);
   revalidatePath(`/commande/confirmation/${order.reference}/messagerie`);
 
-  return { status: "success", message: "Réponse envoyée au client.", sentAt: Date.now() };
+  return { status: "success", message: "Risposta inviata al cliente.", sentAt: Date.now() };
 }
 
-export async function logoutAction(): Promise<void> {
-  await destroyAdminSession();
-  redirect("/admin/login");
+export async function saveSiteSettingsAction(
+  _prevState: SettingsFormState,
+  formData: FormData,
+): Promise<SettingsFormState> {
+  await requireAdmin();
+  const email = String(formData.get("contact_email") || "").trim();
+  const phone = String(formData.get("contact_phone") || "").trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const phoneOk = phone.replace(/\D/g, "").length >= 8;
+  if (!emailOk) return { status: "error", message: "Indirizzo email non valido." };
+  if (!phoneOk) return { status: "error", message: "Numero di telefono non valido." };
+
+  try {
+    await saveSiteSettings({ contactEmail: email, contactPhone: phone });
+  } catch (error) {
+    console.error("[admin/saveSiteSettings]", error);
+    return { status: "error", message: "Impossibile salvare le impostazioni." };
+  }
+
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/parametres");
+  return { status: "success", message: "Impostazioni salvate. Il sito mostrerà i nuovi contatti." };
 }

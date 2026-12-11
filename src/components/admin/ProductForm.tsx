@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -15,11 +16,11 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { saveProductAction, type ProductFormState } from "@/app/admin/actions";
+type AdminActionState = { status: "idle" | "success" | "error"; message?: string; fieldErrors?: Record<string, string[]> };
 import { slugify } from "@/lib/utils";
 import type { Category, Product, ProductSpec } from "@/lib/types";
 
-const initialState: ProductFormState = { status: "idle" };
+const initialState: AdminActionState = { status: "idle" };
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
@@ -27,7 +28,9 @@ function FieldError({ message }: { message?: string }) {
 }
 
 export function ProductForm({ product, categories }: { product?: Product; categories: Category[] }) {
-  const [state, formAction, pending] = useActionState(saveProductAction, initialState);
+  const router = useRouter();
+  const [state, setState] = useState<AdminActionState>(initialState);
+  const [pending, setPending] = useState(false);
   const [image, setImage] = useState(product?.image || "");
   const [gallery, setGallery] = useState((product?.gallery || []).join("\n"));
   const [specs, setSpecs] = useState<ProductSpec[]>(
@@ -67,10 +70,10 @@ export function ProductForm({ product, categories }: { product?: Product; catego
       body.append("file", file);
       const response = await fetch("/api/admin/upload", { method: "POST", body });
       const data = (await response.json().catch(() => ({}))) as { url?: string; message?: string };
-      if (!response.ok || !data.url) throw new Error(data.message || "Téléversement impossible.");
+      if (!response.ok || !data.url) throw new Error(data.message || "Caricamento impossibile.");
       setImage(data.url);
     } catch (error) {
-      setUploadError(error instanceof Error ? error.message : "Téléversement impossible.");
+      setUploadError(error instanceof Error ? error.message : "Caricamento impossibile.");
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -79,8 +82,51 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
   const errorFor = (key: string) => (state.status === "error" ? state.fieldErrors?.[key]?.[0] : undefined);
 
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPending(true);
+    setState({ status: "idle" });
+    const fd = new FormData(e.currentTarget);
+    const rawCompare = String(fd.get("compare_price") || "").trim();
+    const payload: any = {
+      id: fd.get("id") ? Number(fd.get("id")) : undefined,
+      name: fd.get("name"),
+      slug: fd.get("slug"),
+      category_id: Number(fd.get("category_id")),
+      short_description: fd.get("short_description"),
+      description: fd.get("description"),
+      price: Number(fd.get("price")),
+      compare_price: rawCompare ? Number(rawCompare) : undefined,
+      image: fd.get("image"),
+      gallery: galleryItems,
+      unit: fd.get("unit"),
+      stock: Number(fd.get("stock")),
+      badge: fd.get("badge") || undefined,
+      rating: Number(fd.get("rating") || 4.8),
+      reviews_count: Number(fd.get("reviews_count") || 0),
+      is_featured: fd.get("is_featured") === "on",
+      is_active: fd.get("is_active") === "on",
+      specs: specs.filter((spec) => spec.label && spec.value),
+    };
+    try {
+      const res = await fetch("/api/admin/products", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const data = (await res.json().catch(() => ({}))) as any;
+      if (!res.ok) {
+        setState({ status: "error", message: data.message || "Errore durante il salvataggio.", fieldErrors: data.fieldErrors });
+      } else {
+        setState({ status: "success", message: data.message || "Salvato." });
+        router.push("/admin/produits?message=" + encodeURIComponent(data.message || "Prodotto salvato."));
+        router.refresh();
+      }
+    } catch {
+      setState({ status: "error", message: "Errore di rete. Riprova." });
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
-    <form action={formAction} className="space-y-5">
+    <form onSubmit={onSubmit} className="space-y-5">
       {product ? <input type="hidden" name="id" value={product.id} /> : null}
       <input type="hidden" name="image" value={image} />
       <input type="hidden" name="gallery" value={galleryItems.join("\n")} />
@@ -90,16 +136,16 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         <div>
           <Link href="/admin/produits" className="inline-flex items-center gap-1 text-[0.68rem] font-bold text-ink-muted transition hover:text-brand-700">
             <ArrowLeft className="size-3.5" />
-            Indietro aux produits
+            Torna ai prodotti
           </Link>
           <p className="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">
-            {product ? "Fiche produit" : "Nuovo prodotto"}
+            {product ? "Scheda prodotto" : "Nuovo prodotto"}
           </p>
           <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
-            {product ? product.name : "Aggiungi au catalogue"}
+            {product ? product.name : "Aggiungi al catalogo"}
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
-            {product ? "Mettez à jour les informations visibles sur la boutique." : "Renseignez les informations essentielles, vous pourrez les modifier à tout moment."}
+            {product ? "Aggiorna le informazioni visibili nel negozio." : "Inserisci le informazioni essenziali: potrai modificarle in qualsiasi momento."}
           </p>
         </div>
         <div className="flex gap-2">
@@ -107,8 +153,8 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             Annulla
           </Link>
           <button type="submit" disabled={pending} className="btn-primary !px-4 !py-2.5 text-xs">
-            {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-            {pending ? "Enregistrement…" : product ? "Salva" : "Créer le produit"}
+            <span className="inline-flex items-center transition">{pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}</span>
+            <span className="transition">{pending ? "Salvataggio..." : product ? "Salva" : "Crea prodotto"}</span>
           </button>
         </div>
       </div>
@@ -116,25 +162,25 @@ export function ProductForm({ product, categories }: { product?: Product; catego
       {state.status === "error" ? (
         <p className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
-          {state.message || "Certains champs doivent être corrigés."}
+          {state.message || "Alcuni campi devono essere corretti."}
         </p>
       ) : null}
 
       <div className="grid gap-5 xl:grid-cols-[1.4fr_0.6fr]">
         <div className="space-y-5">
           <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-            <h3 className="text-sm font-bold text-ink">Informations principales</h3>
+            <h3 className="text-sm font-bold text-ink">Informazioni principali</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="name" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Nom du produit <span className="text-brand-600">*</span>
+                  Nome del prodotto <span className="text-brand-600">*</span>
                 </label>
                 <input
                   id="name"
                   name="name"
                   value={name}
                   onChange={(event) => onNameChange(event.target.value)}
-                  placeholder="Ex. Stère de chêne séché 12 mois"
+                  placeholder="Es. Stero di quercia secca 12 mesi"
                   className="field"
                 />
                 <FieldError message={errorFor("name")} />
@@ -152,16 +198,16 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                     setSlug(event.target.value);
                     setSlugTouched(true);
                   }}
-                  placeholder="stere-chene-seche-12-mois"
+                  placeholder="stero-quercia-secca-12-mesi"
                   className="field font-mono !text-[0.78rem]"
                 />
-                <p className="mt-1 text-[0.62rem] text-ink-muted">/produit/{slug || "votre-produit"}</p>
+                <p className="mt-1 text-[0.62rem] text-ink-muted">/produit/{slug || "il-tuo-prodotto"}</p>
                 <FieldError message={errorFor("slug")} />
               </div>
 
               <div>
                 <label htmlFor="category_id" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Catégorie <span className="text-brand-600">*</span>
+                  Categoria <span className="text-brand-600">*</span>
                 </label>
                 <select
                   id="category_id"
@@ -180,13 +226,13 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
               <div>
                 <label htmlFor="unit" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Unité de vente <span className="text-brand-600">*</span>
+                  UnitÃ  di vendita <span className="text-brand-600">*</span>
                 </label>
                 <input
                   id="unit"
                   name="unit"
-                  defaultValue={product?.unit || "l’unité"}
-                  placeholder="le stère, le sac de 15 kg…"
+                  defaultValue={product?.unit || "all'unitÃ "}
+                  placeholder="lo stero, il sacco da 15 kgâ€¦"
                   className="field"
                 />
                 <FieldError message={errorFor("unit")} />
@@ -194,14 +240,14 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
               <div className="sm:col-span-2">
                 <label htmlFor="short_description" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Descrizione courte <span className="text-brand-600">*</span>
+                  Descrizione breve <span className="text-brand-600">*</span>
                 </label>
                 <textarea
                   id="short_description"
                   name="short_description"
                   rows={2}
                   defaultValue={product?.short_description || ""}
-                  placeholder="Une phrase claire qui résume le produit et son bénéfice principal."
+                  placeholder="Una frase chiara che riassume il prodotto e il suo principale vantaggio."
                   className="field resize-none"
                 />
                 <FieldError message={errorFor("short_description")} />
@@ -209,14 +255,14 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
               <div className="sm:col-span-2">
                 <label htmlFor="description" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Descrizione complète <span className="text-brand-600">*</span>
+                  Descrizione completa <span className="text-brand-600">*</span>
                 </label>
                 <textarea
                   id="description"
                   name="description"
                   rows={8}
                   defaultValue={product?.description || ""}
-                  placeholder="Détaillez l’essence, le séchage, l’usage, les conseils… Séparez les paragraphes par une ligne vide."
+                  placeholder="Descrivi essenza, stagionatura, utilizzo, consigliâ€¦ Separa i paragrafi con una riga vuota."
                   className="field resize-y"
                 />
                 <FieldError message={errorFor("description")} />
@@ -225,11 +271,11 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           </section>
 
           <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-            <h3 className="text-sm font-bold text-ink">Prezzo & stock</h3>
+            <h3 className="text-sm font-bold text-ink">Prezzo e stock</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="price" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Prezzo de vente (EUR) <span className="text-brand-600">*</span>
+                  Prezzo di vendita (EUR) <span className="text-brand-600">*</span>
                 </label>
                 <input
                   id="price"
@@ -245,7 +291,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
               </div>
               <div>
                 <label htmlFor="compare_price" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Prezzo barré <span className="font-normal text-ink-muted">(facultatif)</span>
+                  Prezzo barrato <span className="font-normal text-ink-muted">(facoltativo)</span>
                 </label>
                 <input
                   id="compare_price"
@@ -261,7 +307,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
               </div>
               <div>
                 <label htmlFor="stock" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Stock disponible <span className="text-brand-600">*</span>
+                  Stock disponibile <span className="text-brand-600">*</span>
                 </label>
                 <input
                   id="stock"
@@ -275,13 +321,13 @@ export function ProductForm({ product, categories }: { product?: Product; catego
               </div>
               <div>
                 <label htmlFor="badge" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                  Badge <span className="font-normal text-ink-muted">(facultatif)</span>
+                  Badge <span className="font-normal text-ink-muted">(facoltativo)</span>
                 </label>
                 <input
                   id="badge"
                   name="badge"
                   defaultValue={product?.badge || ""}
-                  placeholder="Best-seller, Nouveau, Éco…"
+                  placeholder="Best-seller, NovitÃ , Ecoâ€¦"
                   className="field"
                 />
                 <FieldError message={errorFor("badge")} />
@@ -293,7 +339,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-ink">Caratteristiche</h3>
-                <p className="mt-0.5 text-[0.65rem] text-ink-muted">Les lignes affichées dans la fiche technique.</p>
+                <p className="mt-0.5 text-[0.65rem] text-ink-muted">Le righe mostrate nella scheda tecnica.</p>
               </div>
               <button
                 type="button"
@@ -310,22 +356,22 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                   <input
                     value={spec.label}
                     onChange={(event) => updateSpec(index, "label", event.target.value)}
-                    placeholder="Essence"
-                    aria-label={`Libellé ${index + 1}`}
+                    placeholder="Essenza"
+                    aria-label={`Etichetta ${index + 1}`}
                     className="field !py-2 !text-[0.75rem]"
                   />
                   <input
                     value={spec.value}
                     onChange={(event) => updateSpec(index, "value", event.target.value)}
-                    placeholder="Chêne"
-                    aria-label={`Valeur ${index + 1}`}
+                    placeholder="Quercia"
+                    aria-label={`Valore ${index + 1}`}
                     className="field !py-2 !text-[0.75rem]"
                   />
                   <button
                     type="button"
                     onClick={() => setSpecs((current) => current.filter((_, i) => i !== index))}
                     className="grid size-9 shrink-0 place-items-center rounded-lg border border-sand text-ink-muted transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-                    aria-label="Elimina cette caractéristique"
+                    aria-label="Elimina questa caratteristica"
                   >
                     <Trash2 className="size-3.5" />
                   </button>
@@ -333,30 +379,30 @@ export function ProductForm({ product, categories }: { product?: Product; catego
               ))}
               {specs.length === 0 ? (
                 <p className="rounded-xl bg-ivory p-3 text-[0.7rem] text-ink-muted">
-                  Aucune caractéristique. Ajoutez-en pour rassurer vos clients.
+                  Nessuna caratteristica. Aggiungine per rassicurare i tuoi clienti.
                 </p>
               ) : null}
             </div>
           </section>
 
           <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-            <h3 className="text-sm font-bold text-ink">Visuels</h3>
-            <p className="mt-0.5 text-[0.65rem] text-ink-muted">JPG, PNG, WebP ou AVIF · 6 Mo maximum.</p>
+            <h3 className="text-sm font-bold text-ink">Immagini</h3>
+            <p className="mt-0.5 text-[0.65rem] text-ink-muted">JPG, PNG, WebP o AVIF â€” massimo 6 MB.</p>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-[9rem_1fr]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-sand bg-cream">
                 {image ? (
-                  <Image src={image} alt="Aperçu du produit" fill sizes="144px" className="object-cover" />
+                  <Image src={image} alt="Anteprima del prodotto" fill sizes="144px" className="object-cover" />
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-1.5 text-ink-muted">
                     <ImagePlus className="size-6" />
-                    <span className="text-[0.6rem] font-semibold">Aucune image</span>
+                    <span className="text-[0.6rem] font-semibold">Nessuna immagine</span>
                   </div>
                 )}
               </div>
               <div className="space-y-2.5">
                 <label htmlFor="image" className="block text-[0.7rem] font-semibold text-ink-soft">
-                  Image principale <span className="text-brand-600">*</span>
+                  Immagine principale <span className="text-brand-600">*</span>
                 </label>
                 <input
                   id="image"
@@ -381,7 +427,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                     className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-2 text-[0.65rem] font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
                   >
                     {uploading ? <Loader2 className="size-3 animate-spin" /> : <Upload className="size-3" />}
-                    {uploading ? "Téléversement…" : "Téléverser une image"}
+                    {uploading ? "Caricamentoâ€¦" : "Carica un'immagine"}
                   </button>
                   {image ? (
                     <button
@@ -390,20 +436,20 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                       className="inline-flex items-center gap-1 rounded-full border border-sand px-3 py-2 text-[0.65rem] font-semibold text-ink-muted transition hover:text-rose-600"
                     >
                       <X className="size-3" />
-                      Retirer
+                      Rimuovi
                     </button>
                   ) : null}
                 </div>
                 {uploadError ? <p className="text-[0.65rem] text-rose-600">{uploadError}</p> : null}
                 <p className="text-[0.6rem] text-ink-muted">
-                  Vous pouvez aussi utiliser une image existante : /images/…
+                  Puoi anche usare un'immagine esistente: /images/â€¦
                 </p>
               </div>
             </div>
 
             <div className="mt-5">
               <label htmlFor="gallery" className="mb-1.5 block text-[0.7rem] font-semibold text-ink-soft">
-                Galerie <span className="font-normal text-ink-muted">(un chemin par ligne)</span>
+                Galleria <span className="font-normal text-ink-muted">(un percorso per riga)</span>
               </label>
               <textarea
                 id="gallery"
@@ -422,7 +468,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                         type="button"
                         onClick={() => setGallery(galleryItems.filter((value) => value !== item).join("\n"))}
                         className="text-ink-muted hover:text-rose-600"
-                        aria-label={`Retirer ${item}`}
+                        aria-label={`Rimuovi ${item}`}
                       >
                         <X className="size-2.5" />
                       </button>
@@ -436,7 +482,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
         <aside className="space-y-5">
           <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-            <h3 className="text-sm font-bold text-ink">Publication</h3>
+            <h3 className="text-sm font-bold text-ink">Pubblicazione</h3>
             <div className="mt-3.5 space-y-3">
               <label className="flex items-start gap-2.5 rounded-xl border border-sand p-3">
                 <input
@@ -446,8 +492,8 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                   className="mt-0.5 size-4 accent-brand-600"
                 />
                 <span>
-                  <span className="block text-[0.72rem] font-bold text-ink">Visible sur la boutique</span>
-                  <span className="block text-[0.6rem] text-ink-muted">Décochez pour masquer sans supprimer.</span>
+                  <span className="block text-[0.72rem] font-bold text-ink">Visibile nel negozio</span>
+                  <span className="block text-[0.6rem] text-ink-muted">Deseleziona per nascondere senza eliminare.</span>
                 </span>
               </label>
               <label className="flex items-start gap-2.5 rounded-xl border border-sand p-3">
@@ -460,9 +506,9 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                 <span>
                   <span className="flex items-center gap-1 text-[0.72rem] font-bold text-ink">
                     <Sparkles className="size-3 text-brand-600" />
-                    Sélection de la maison
+                    Selezione della casa
                   </span>
-                  <span className="block text-[0.6rem] text-ink-muted">Mis en avant sur l’accueil.</span>
+                  <span className="block text-[0.6rem] text-ink-muted">In evidenza nella home.</span>
                 </span>
               </label>
             </div>
@@ -470,7 +516,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="rating" className="mb-1 block text-[0.65rem] font-semibold text-ink-soft">
-                  Note
+                  Valutazione
                 </label>
                 <input
                   id="rating"
@@ -486,7 +532,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
               </div>
               <div>
                 <label htmlFor="reviews_count" className="mb-1 block text-[0.65rem] font-semibold text-ink-soft">
-                  Avis
+                  Recensioni
                 </label>
                 <input
                   id="reviews_count"
@@ -501,20 +547,20 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             </div>
 
             <button type="submit" disabled={pending} className="btn-primary mt-4 w-full !py-3 text-xs">
-              {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-              {pending ? "Enregistrement…" : product ? "Salva les modifications" : "Créer le produit"}
+              <span className="inline-flex items-center transition">{pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}</span>
+              <span className="transition">{pending ? "Salvataggio..." : product ? "Salva le modifiche" : "Crea prodotto"}</span>
             </button>
           </section>
 
           {product ? (
             <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
-              <h3 className="text-sm font-bold text-ink">Aperçu rapide</h3>
+              <h3 className="text-sm font-bold text-ink">Anteprima rapida</h3>
               <div className="mt-3 flex gap-3">
                 <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-cream">
                   {image ? <Image src={image} alt="" fill sizes="56px" className="object-cover" /> : null}
                 </div>
                 <div className="min-w-0">
-                  <p className="line-clamp-2 text-[0.75rem] font-bold text-ink">{name || "Nom du produit"}</p>
+                  <p className="line-clamp-2 text-[0.75rem] font-bold text-ink">{name || "Nome del prodotto"}</p>
                   <p className="mt-0.5 text-[0.62rem] text-ink-muted">/{slug || "slug"}</p>
                 </div>
               </div>
@@ -523,15 +569,15 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                 target="_blank"
                 className="mt-3 inline-flex items-center gap-1 text-[0.65rem] font-bold text-brand-700 hover:text-brand-800"
               >
-                Voir la fiche publique →
+                Vedi la scheda pubblica â†’
               </Link>
             </section>
           ) : (
             <section className="rounded-2xl border border-sand bg-cream/60 p-4">
-              <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-brand-800">Conseil</p>
+              <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-brand-800">Consiglio</p>
               <p className="mt-1.5 text-[0.72rem] leading-relaxed text-ink-soft">
-                Une photo nette, un prix clair et une description honnête font 80 % de la décision
-                d’achat. Prenez le temps de soigner ces trois points.
+                Una foto nitida, un prezzo chiaro e una descrizione onesta fanno l&apos;80% della decisione
+                d&apos;acquisto. Prenditi il tempo di curare questi tre punti.
               </p>
             </section>
           )}
@@ -543,10 +589,10 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           Annulla
         </Link>
         <button type="submit" disabled={pending} className="btn-primary !px-4 !py-2.5 text-xs">
-          {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-          {product ? "Salva" : "Créer"}
+          <span className="transition">{pending ? "Salvataggio..." : product ? "Salva" : "Crea"}</span>
         </button>
       </div>
     </form>
   );
 }
+

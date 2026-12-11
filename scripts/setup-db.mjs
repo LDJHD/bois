@@ -460,6 +460,25 @@ async function main() {
   console.log(`→ Connexion à ${config.host}:${config.port}/${config.database}`);
   const connection = await mysql.createConnection(config);
 
+  // Ensure tables required by the app (idempotent)
+  await connection.execute(`CREATE TABLE IF NOT EXISTS site_settings (
+    k VARCHAR(64) NOT NULL PRIMARY KEY,
+    v TEXT NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+  await connection.execute(`CREATE TABLE IF NOT EXISTS translations (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    target VARCHAR(10) NOT NULL,
+    source_hash CHAR(64) NOT NULL,
+    source_text TEXT NOT NULL,
+    translated_text TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uniq_target_hash (target, source_hash),
+    KEY idx_target (target)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+
   const schema = await fs.readFile(new URL("../sql/schema.sql", import.meta.url), "utf8");
   await connection.query(schema);
 

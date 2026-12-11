@@ -23,15 +23,16 @@ const shopLinks = [
 ];
 
 const houseLinks = [
-  { href: "/a-propos", label: "Notre maison" },
+  { href: "/a-propos", label: "Chi siamo" },
   { href: "/livraison", label: "Consegna e resi" },
   { href: "/faq", label: "Domande frequenti" },
-  { href: "/contact", label: "Nous contacter" },
-  { href: "/suivi", label: "Suivre une commande" },
-  { href: "/admin/login", label: "Espace administrateur" },
+  { href: "/contact", label: "Contattaci" },
+  { href: "/suivi", label: "Traccia un ordine" },
+  { href: "/admin/login", label: "Area amministratore" },
 ];
 
-export function Footer() {
+type FooterProps={contactPhone?:string;contactPhoneHref?:string;contactEmail?:string;whatsapp?:string;address?:string};
+export function Footer({contactPhone=SITE.phone,contactPhoneHref=SITE.phoneHref,contactEmail=SITE.email,whatsapp=SITE.whatsapp,address=SITE.address}:FooterProps) {
   return (
     <footer className="relative overflow-hidden bg-ink text-stone-300">
       <div className="grain absolute inset-0 opacity-40" />
@@ -43,8 +44,8 @@ export function Footer() {
           <div>
             <Logo light />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-stone-400">
-              Des bois sélectionnés avec soin, séchés lentement et livrés rapidement. Pour des
-              flambées généreuses, propres et sans mauvaise surprise.
+              Legna selezionata con cura, stagionata lentamente e consegnata rapidamente. Per fuochi generosi, puliti e senza brutte sorprese.
+
             </p>
             <div className="mt-6 flex gap-2">
               <a
@@ -66,7 +67,7 @@ export function Footer() {
                 <InstagramIcon className="size-4" />
               </a>
               <a
-                href={`https://wa.me/${SITE.whatsapp}`}
+                href={`https://wa.me/${whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
                 className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:border-brand-500/50 hover:bg-brand-600 hover:text-white"
@@ -95,7 +96,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">La maison</h3>
+            <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">La casa</h3>
             <ul className="mt-5 space-y-3">
               {houseLinks.map((link) => (
                 <li key={link.href}>
@@ -112,22 +113,22 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">Parlons feu</h3>
+            <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">Contatti e informazioni</h3>
             <ul className="mt-5 space-y-3 text-sm text-stone-400">
               <li className="flex items-start gap-2.5" translate="no">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand-400" />
-                {SITE.address}
+                {address}
               </li>
               <li className="flex items-start gap-2.5" translate="no">
                 <Phone className="mt-0.5 size-4 shrink-0 text-brand-400" />
                 <a href={`tel:${SITE.phoneHref}`} className="transition hover:text-white">
-                  {SITE.phone}
+                  {contactPhone}
                 </a>
               </li>
               <li className="flex items-start gap-2.5" translate="no">
                 <Mail className="mt-0.5 size-4 shrink-0 text-brand-400" />
-                <a href={`mailto:${SITE.email}`} className="transition hover:text-white">
-                  {SITE.email}
+                <a href={`mailto:${contactEmail}`} className="transition hover:text-white">
+                  {contactEmail}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
@@ -146,20 +147,20 @@ export function Footer() {
               ))}
             </div>
             <p className="mt-3 text-[0.62rem] leading-relaxed text-stone-500">
-              Ordine minimo {MIN_ORDER_TOTAL} € · frais de livraison selon la destination ·
-              livraison offerte da 490 €.
+              Ordine minimo {MIN_ORDER_TOTAL} € - spese di consegna in base alla destinazione -
+              consegna gratuita da 490 €.
             </p>
           </div>
         </div>
 
         <div className="grid gap-6 py-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-14">
           <div>
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">La lettre du feu</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-brand-300">La lettera del fuoco</p>
             <h3 className="mt-2 font-display text-2xl text-white sm:text-3xl">
-              Des offres saisonnières, jamais du spam.
+              Offerte stagionali, mai spam.
             </h3>
             <p className="mt-2 text-sm text-stone-400">
-              Conseils de chauffage, arrivages de bois et ventes privées, une fois par mois.
+              Consigli per il riscaldamento, arrivi di legna e vendite private, una volta al mese.
             </p>
           </div>
           <NewsletterForm />
@@ -167,8 +168,8 @@ export function Footer() {
 
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-stone-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} <span translate="no" className="notranslate">{SITE.name}</span>. Tous
-            droits réservés.
+            &copy; {new Date().getFullYear()} <span translate="no" className="notranslate">{SITE.name}</span>. Tutti i diritti riservati.
+
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="flex items-center gap-1.5">
@@ -177,13 +178,13 @@ export function Footer() {
             </span>
             <LanguageSwitcher tone="dark" />
             <Link href="/faq" className="transition hover:text-stone-300">
-              Mentions légales
+              Note legali
             </Link>
-            <Link href="/faq" className="transition hover:text-stone-300">
-              Confidentialité
+            <Link href="/a-propos" className="transition hover:text-stone-300">
+              Privacy
             </Link>
             <Link href="/credits" className="transition hover:text-stone-300">
-              Crédits photos
+              Crediti fotografici
             </Link>
           </div>
         </div>

@@ -20,9 +20,9 @@ import { DELIVERY_CITIES, FREE_DELIVERY_THRESHOLD, SITE } from "@/lib/constants"
 import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Consegna & retours",
+  title: "Consegna e resi",
   description:
-    "Tarifs et délais de livraison du bois de chauffage en Europe. Paris, Belgique, Suisse et pays voisins, avec livraison offerte da 490 €.",
+    "Tariffe e tempi di consegna della legna da ardere in Europa. Parigi, Belgio, Svizzera e paesi vicini, con consegna gratuita da 490 €.",
 };
 
 export default function DeliveryPage() {
@@ -34,7 +34,7 @@ export default function DeliveryPage() {
             Home
           </Link>
           <ChevronRight className="size-3" />
-          <span className="text-ink">Consegna & retours</span>
+          <span className="text-ink">Consegna e resi</span>
         </div>
       </div>
 
@@ -43,24 +43,24 @@ export default function DeliveryPage() {
         <div className="pointer-events-none absolute -right-24 top-0 size-80 rounded-full bg-brand-100/60 blur-3xl" />
         <div className="container-page relative py-9 lg:py-14">
           <div className="max-w-3xl">
-            <p className="eyebrow">Du stock à votre flambée</p>
+            <p className="eyebrow">Dallo stock alla tua fiammata</p>
             <h1 className="mt-3 text-balance font-display text-[2.6rem] leading-[0.98] tracking-[-0.045em] sm:text-[3.5rem]">
               Consegna
-              <span className="italic text-brand-600"> & retours.</span>
+              <span className="italic text-brand-600"> e resi.</span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
-              Nous livrons le bois nous-mêmes à Paris et travaillons avec des transporteurs de
-              confiance pour toute l’Europe. Un appel avant chaque départ, un emballage propre, et un
-              tarif affiché avant le paiement.
+              Consegniamo la legna noi stessi a Parigi e collaboriamo con trasportatori di
+              fiducia in tutta Europa. Una chiamata prima di ogni partenza, un imballaggio
+              pulito e una tariffa indicata prima del pagamento.
             </p>
           </div>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: Truck, title: "Paris 24 – 48 h", text: "Commande avant 15 h, livraison le lendemain." },
-              { icon: Wallet, title: "Offerta da", text: formatPrice(FREE_DELIVERY_THRESHOLD) + " d’achat." },
-              { icon: ShieldCheck, title: "Transport soigné", text: "Bois couvert, arrimé et livré propre." },
-              { icon: Phone, title: "Appel avant départ", text: "Nous calons le créneau avec vous." },
+              { icon: Truck, title: "Parigi 24 – 48 h", text: "Ordine entro le 15:00, consegna il giorno dopo." },
+              { icon: Wallet, title: "Gratuita da", text: `${formatPrice(FREE_DELIVERY_THRESHOLD)} di acquisto.` },
+              { icon: ShieldCheck, title: "Trasporto curato", text: "Legna coperta, fissata e consegnata pulita." },
+              { icon: Phone, title: "Chiamata prima della partenza", text: "Concordiamo la fascia oraria con te." },
             ].map((item) => (
               <div key={item.title} className="rounded-2xl border border-sand bg-white p-4 shadow-card">
                 <span className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-700">
@@ -77,20 +77,20 @@ export default function DeliveryPage() {
       <section className="container-page py-10 lg:py-14">
         <div className="grid items-start gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
           <div>
-            <p className="eyebrow">Zones & tarifs</p>
+            <p className="eyebrow">Zone e tariffe</p>
             <h2 className="mt-2 font-display text-[1.9rem] leading-tight tracking-[-0.025em] sm:text-[2.4rem]">
-              Où nous livrons.
+              Dove consegniamo.
             </h2>
             <p className="mt-2 max-w-xl text-[0.8rem] leading-relaxed text-ink-soft">
-              Les tarifs ci-dessous s’appliquent par commande, quel que soit le nombre de palettes,
-              hors zones très éloignées nécessitant un transport dédié. La livraison offerte
-              s’applique da {formatPrice(FREE_DELIVERY_THRESHOLD)} d’achat.
+              Le tariffe sotto indicate si applicano per ordine, indipendentemente dal numero di
+              pallet, escluse le zone molto lontane che richiedono un trasporto dedicato. La
+              consegna gratuita si applica da {formatPrice(FREE_DELIVERY_THRESHOLD)} di acquisto.
             </p>
 
             <div className="mt-5 overflow-hidden rounded-2xl border border-sand bg-white shadow-card">
               <div className="hidden grid-cols-[1.2fr_0.8fr_0.8fr] gap-3 border-b border-sand bg-ivory/70 px-5 py-2.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-muted sm:grid">
                 <span>Città</span>
-                <span>Délai</span>
+                <span>Tempi</span>
                 <span className="text-right">Costi</span>
               </div>
               <ul className="divide-y divide-sand/70">
@@ -109,20 +109,20 @@ export default function DeliveryPage() {
                     </span>
                     <span className="text-right">
                       <span className="block text-[0.78rem] font-bold text-ink">{formatPrice(city.fee)}</span>
-                      <span className="block text-[0.56rem] text-ink-muted">offert da {formatPrice(FREE_DELIVERY_THRESHOLD)}</span>
+                      <span className="block text-[0.56rem] text-ink-muted">gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}</span>
                     </span>
                   </li>
                 ))}
               </ul>
               <div className="border-t border-sand bg-forest-50 px-5 py-3 text-[0.68rem] font-semibold text-forest-700">
                 <Check className="mr-1.5 inline size-3.5" />
-                Consegna gratuita automatiquement au-delà de {formatPrice(FREE_DELIVERY_THRESHOLD)}.
+                Consegna gratuita automaticamente oltre {formatPrice(FREE_DELIVERY_THRESHOLD)}.
               </div>
             </div>
 
             <p className="mt-3 text-[0.65rem] leading-relaxed text-ink-muted">
-              Votre ville n’apparaît pas ? Choisissez « Autre ville » au moment de commander ou
-              écrivez-nous : nous étudions chaque demande, y compris pour les gros volumes.
+              La tua città non compare? Scegli « Altra città » al momento dell'ordine oppure
+              scrivici: valutiamo ogni richiesta, anche per grandi volumi.
             </p>
           </div>
 
@@ -130,14 +130,14 @@ export default function DeliveryPage() {
             <div className="rounded-2xl border border-sand bg-white p-5 shadow-card">
               <div className="flex items-center gap-2">
                 <PackageCheck className="size-4 text-brand-600" />
-                <h2 className="text-[0.82rem] font-bold text-ink">Comment ça se passe</h2>
+                <h2 className="text-[0.82rem] font-bold text-ink">Come funziona</h2>
               </div>
               <ol className="mt-4 space-y-3.5">
                 {[
-                  { title: "Ordine confermato", text: "Vous recevez votre référence et le récapitulatif." },
-                  { title: "Préparation & contrôle", text: "Le bois est pesé, contrôlé et emballé." },
-                  { title: "Appel de créneau", text: "Nous vous appelons pour convenir du passage." },
-                  { title: "Consegna & réception", text: "Vous vérifiez les colis avec le livreur." },
+                  { title: "Ordine confermato", text: "Ricevi il riferimento e il riepilogo." },
+                  { title: "Preparazione e controllo", text: "La legna viene pesata, controllata e imballata." },
+                  { title: "Chiamata per la fascia oraria", text: "Ti chiamiamo per concordare il passaggio." },
+                  { title: "Consegna e ricezione", text: "Verifichi i colli insieme al corriere." },
                 ].map((step, index) => (
                   <li key={step.title} className="flex gap-3">
                     <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-[0.6rem] font-extrabold text-brand-700">
@@ -155,13 +155,13 @@ export default function DeliveryPage() {
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
               <div className="flex items-center gap-2">
                 <CalendarClock className="size-4 text-amber-700" />
-                <h2 className="text-[0.8rem] font-bold text-ink">À prévoir</h2>
+                <h2 className="text-[0.8rem] font-bold text-ink">Da prevedere</h2>
               </div>
               <ul className="mt-3 space-y-2 text-[0.68rem] leading-relaxed text-amber-900">
-                <li>• Un accès véhicule ou un point de dépose proche.</li>
-                <li>• Un emplacement abrité et ventilé pour le stockage.</li>
-                <li>• Une personne présente pour vérifier et signer la réception.</li>
-                <li>• Votre référence de commande pour faciliter la remise.</li>
+                <li>• Un accesso per il veicolo o un punto di scarico vicino.</li>
+                <li>• Uno spazio coperto e ventilato per lo stoccaggio.</li>
+                <li>• Una persona presente per verificare e firmare la ricezione.</li>
+                <li>• Il riferimento dell'ordine per agevolare la consegna.</li>
               </ul>
             </div>
 
@@ -169,23 +169,22 @@ export default function DeliveryPage() {
               <div className="grain pointer-events-none absolute inset-0 opacity-30" />
               <div className="relative">
                 <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-300">
-                  Un besoin particulier ?
+                  Hai un'esigenza particolare?
                 </p>
                 <p className="mt-2 font-display text-[1.4rem] leading-tight">
-                  Consegna planifiée ou gros volume.
+                  Consegna pianificata o grandi volumi.
                 </p>
                 <p className="mt-1.5 text-[0.7rem] leading-relaxed text-stone-400">
-                  Pour les restaurants, hôtels et résidences, nous organisons des tournées
-                  régulières à prix négocié.
+                  Per ristoranti, hotel e residenze organizziamo giri regolari a prezzo concordato.
                 </p>
                 <a
-                  href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite un devis livraison pour un volume régulier.")}`}
+                  href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Buongiorno, vorrei un preventivo di consegna per un volume regolare.")}`}
                   target="_blank"
                   rel="noreferrer"
                   className="btn-primary mt-4 !px-4 !py-2.5 text-xs"
                 >
                   <MessageCircle className="size-3.5" />
-                  Demander un devis
+                  Richiedi un preventivo
                 </a>
               </div>
             </div>
@@ -197,22 +196,22 @@ export default function DeliveryPage() {
         <div className="container-page py-10 lg:py-14">
           <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div>
-              <p className="eyebrow">Après la livraison</p>
+              <p className="eyebrow">Dopo la consegna</p>
               <h2 className="mt-2 text-balance font-display text-[1.9rem] leading-[1.03] tracking-[-0.03em] sm:text-[2.5rem]">
-                Indietros, échanges
-                <span className="block italic text-brand-600">& réclamations.</span>
+                Resi, cambi
+                <span className="block italic text-brand-600">e reclami.</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                Nous voulons que chaque commande soit juste. Si quelque chose ne va pas, dites-le
-                nous rapidement : nous cherchons tougiorni une solution simple.
+                Vogliamo che ogni ordine sia corretto. Se qualcosa non va, dillo subito:
+                cerchiamo sempre una soluzione semplice.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <a href={`tel:${SITE.phoneHref}`} className="btn-primary !px-4 !py-2.5 text-xs">
                   <Phone className="size-3.5" />
-                  Nous appeler
+                  Chiamaci
                 </a>
                 <Link href="/contact" className="btn-secondary !px-4 !py-2.5 text-xs">
-                  Formulaire de contact
+                  Modulo di contatto
                   <ArrowRight className="size-3" />
                 </Link>
               </div>
@@ -222,23 +221,23 @@ export default function DeliveryPage() {
               {[
                 {
                   icon: RotateCcw,
-                  title: "Erreur ou produit non conforme",
-                  text: "Prévenez-nous dans les 48 h avec des photos. Nous échangeons ou remboursons sans frais si l’erreur vient de nous.",
+                  title: "Errore o prodotto non conforme",
+                  text: "Avvisaci entro 48 ore con delle foto. Cambiamo o rimborsiamo senza spese se l'errore è nostro.",
                 },
                 {
                   icon: BadgeCheck,
-                  title: "Annulation avant départ",
-                  text: "Annulation gratuite tant que la commande n’a pas quitté l’atelier. Après départ, des frais de transport peuvent s’appliquer.",
+                  title: "Annullamento prima della partenza",
+                  text: "Annullamento gratuito finché l'ordine non ha lasciato il magazzino. Dopo la partenza possono applicarsi spese di trasporto.",
                 },
                 {
                   icon: Wallet,
-                  title: "Remboursement",
-                  text: "Par le même moyen de paiement : carte bancaire ou virement, ou espèces à l’atelier. Sous 3 à 7 giorni lavorativi.",
+                  title: "Rimborso",
+                  text: "Con lo stesso metodo di pagamento: carta bancaria o bonifico, oppure contanti in magazzino. Entro 3–7 giorni lavorativi.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Bois déjà utilisé",
-                  text: "Le bois stocké dehors ou partiellement brûlé ne peut pas être repris pour des raisons d’hygiène et de qualité.",
+                  title: "Legna già utilizzata",
+                  text: "La legna conservata all'esterno o parzialmente bruciata non può essere ripresa per motivi igienici e di qualità.",
                 },
               ].map((item) => (
                 <div key={item.title} className="rounded-2xl border border-sand bg-ivory/55 p-4">
@@ -256,13 +255,12 @@ export default function DeliveryPage() {
         <div className="rounded-2xl border border-sand bg-cream/50 p-6 sm:p-8">
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div>
-              <p className="eyebrow">Prêt à commander ?</p>
+              <p className="eyebrow">Pronto a ordinare?</p>
               <h2 className="mt-1.5 font-display text-[1.7rem] leading-tight text-ink sm:text-[2.1rem]">
-                Votre bois vous attend.
+                La tua legna ti aspetta.
               </h2>
               <p className="mt-1.5 max-w-lg text-[0.8rem] leading-relaxed text-ink-soft">
-                Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}. Pagamento sicuro en
-                ligne.
+                Consegna gratuita da {formatPrice(FREE_DELIVERY_THRESHOLD)}. Pagamento sicuro online.
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
@@ -271,7 +269,7 @@ export default function DeliveryPage() {
                 <ArrowRight className="size-4" />
               </Link>
               <Link href="/suivi" className="btn-secondary !px-5 !py-3">
-                Suivre une commande
+                Segui un ordine
               </Link>
             </div>
           </div>

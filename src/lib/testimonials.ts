@@ -78,7 +78,7 @@ const QUOTES: Record<TestimonialLanguage, string[]> = {
     "Ordine arrivato in tempi rapidi, bancale ordinato e legna di qualità superiore. Il faggio brucia a lungo e scalda davvero bene.",
     "Finalmente un fornitore serio: prezzo corretto, legna secca e comunicazione chiara. Consigliatissimo.",
     "Pellet pulito, senza polvere e con resa ottima. La stufa funziona meglio e la casa resta calda a lungo.",
-    "Servizio eccellente dall’ordine alla consegna. Il corriere è stato preciso e la legna è davvero di prima scelta.",
+    "Servizio eccellente dall'ordine alla consegna. Il corriere è stato preciso e la legna è davvero di prima scelta.",
     "Qualità costante ogni inverno. Accensione facile, poca cenere e un calore piacevole in tutta la casa.",
     "Acquisto semplice, consegna veloce e prodotto conforme. Il rovere dura tantissimo: rapporto qualità-prezzo top.",
     "Sono molto soddisfatta: legna asciutta, taglio preciso e bancale ben imballato. Ordinerò ancora.",
@@ -113,7 +113,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "France",
+    country: "Francia",
     language: "fr",
     clients: [
       ["Camille Laurent", "Paris"],
@@ -145,7 +145,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "Allemagne",
+    country: "Germania",
     language: "de",
     clients: [
       ["Markus Weber", "Berlin"],
@@ -165,7 +165,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "Autriche",
+    country: "Austria",
     language: "de",
     clients: [
       ["Lukas Gruber", "Vienne"],
@@ -181,7 +181,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "Suisse",
+    country: "Svizzera",
     language: "fr",
     clients: [
       ["Céline Rochat", "Genève"],
@@ -193,7 +193,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "Suisse",
+    country: "Svizzera",
     language: "de",
     clients: [
       ["Hans Meier", "Zurich"],
@@ -205,7 +205,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "Royaume-Uni",
+    country: "Regno Unito",
     language: "en",
     clients: [
       ["James Whitfield", "Londres"],
@@ -249,7 +249,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "Chine",
+    country: "Cina",
     language: "zh",
     clients: [
       ["Wei Chen", "Shanghai"],
@@ -267,7 +267,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    country: "Belgique",
+    country: "Belgio",
     language: "fr",
     clients: [
       ["Lucas Peeters", "Anvers"],
@@ -285,7 +285,7 @@ const GROUPS: Group[] = [
 export const TESTIMONIALS: Testimonial[] = GROUPS.flatMap((group) =>
   group.clients.map(([name, city]) => ({ name, city, country: group.country, language: group.language })),
 ).map((client, index) => {
-  const quotes = QUOTES[client.language];
+  const quotes = QUOTES.it;
   return {
     id: index + 1,
     ...client,

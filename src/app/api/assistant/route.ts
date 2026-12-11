@@ -38,7 +38,7 @@ export async function POST(request: Request) {
 
   if (rateLimited(ip)) {
     return NextResponse.json(
-      { message: "Trop de questions envoyées. Patientez une minute avant de réessayer." },
+      { message: "Troppe domande inviate. Attendi un minuto prima di riprovare." },
       { status: 429 },
     );
   }
@@ -47,12 +47,12 @@ export async function POST(request: Request) {
   try {
     payload = await request.json();
   } catch {
-    return NextResponse.json({ message: "Requête invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Richiesta non valida." }, { status: 400 });
   }
 
   const parsed = schema.safeParse(payload);
   if (!parsed.success) {
-    return NextResponse.json({ message: "Message invalide." }, { status: 400 });
+    return NextResponse.json({ message: "Messaggio non valido." }, { status: 400 });
   }
 
   try {
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[assistant] erreur", error);
     return NextResponse.json(
-      { message: "L’assistant est momentanément indisponible. Scrivici à contact@bois-et-flamme.com." },
+      { message: "L’assistente è momentaneamente non disponibile. Scrivici a contact@bois-et-flamme.com." },
       { status: 500 },
     );
   }

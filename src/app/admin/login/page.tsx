@@ -9,8 +9,8 @@ import { getAdminSession } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Espace administrateur",
-  description: "Accesso sécurisée à l’espace de gestion Bois & Flamme.",
+  title: "Area amministratore",
+  description: "Accesso sicuro all'area di gestione Legna & Fiamma.",
   robots: { index: false, follow: false },
 };
 
@@ -23,7 +23,7 @@ export default async function AdminLoginPage() {
       <div className="relative hidden overflow-hidden bg-ink p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <Image
           src="/images/hero-alt.jpg"
-          alt="Intérieur chaleureux avec réserve de bois"
+          alt="Interno accogliente con riserva di legna"
           fill
           priority
           sizes="55vw"
@@ -36,17 +36,17 @@ export default async function AdminLoginPage() {
         </div>
         <div className="relative max-w-md">
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand-300">
-            Espace de gestion
+            Area di gestione
           </p>
           <h1 className="mt-3 font-display text-[2.9rem] leading-[1.02] tracking-[-0.03em]">
-            La maison, côté coulisses.
+            La casa, dietro le quinte.
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-stone-300">
-            Suivez vos commandes, ajustez vos stocks et faites vivre le catalogue. Une interface
-            pensée pour aller vite, sans perdre le fil.
+            Segui gli ordini, aggiorna gli stock e fai vivere il catalogo. Un&apos;interfaccia
+            pensata per andare veloce, senza perdere il filo.
           </p>
           <ul className="mt-6 space-y-2.5 text-[0.78rem] text-stone-200">
-            {["Ordini et paiements centralisés", "Stocks et fiches produits en temps réel", "Accès réservé, session chiffrée"].map((item) => (
+            {["Ordini e pagamenti centralizzati", "Stock e schede prodotto in tempo reale", "Accesso riservato, sessione protetta"].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
                 <span className="grid size-5 place-items-center rounded-full bg-brand-600 text-white">
                   <Check className="size-3" strokeWidth={3} />
@@ -58,7 +58,7 @@ export default async function AdminLoginPage() {
         </div>
         <div className="relative flex items-center gap-2 text-[0.65rem] text-stone-400">
           <ShieldCheck className="size-3.5 text-forest-500" />
-          Accesso protégée · Bois & Flamme © {new Date().getFullYear()}
+          Accesso protetto · Legna & Fiamma · {new Date().getFullYear()}
         </div>
       </div>
 
@@ -68,12 +68,12 @@ export default async function AdminLoginPage() {
           <div className="mb-6 lg:hidden">
             <Logo />
           </div>
-          <p className="eyebrow">Administration</p>
+          <p className="eyebrow">Amministrazione</p>
           <h2 className="mt-2 font-display text-[2.2rem] leading-none tracking-[-0.03em] text-ink">
-            Bon retour.
+            Bentornato.
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
-            Connectez-vous pour gérer la boutique, les commandes et les produits.
+            Accedi per gestire il negozio, gli ordini e i prodotti.
           </p>
           <div className="mt-6 rounded-2xl border border-sand bg-white p-5 shadow-card sm:p-6">
             <LoginForm />

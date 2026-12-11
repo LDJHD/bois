@@ -16,16 +16,16 @@ import type { Order, OrderMessage } from "@/lib/types";
 import { cn, getInitials } from "@/lib/utils";
 
 const QUICK_REPLIES = [
-  "Je souhaite finaliser mon paiement.",
-  "Quel est le délai de livraison ?",
-  "Puis-je modifier mon adresse ?",
-  "Comment suivre ma commande ?",
+  "Vorrei completare il pagamento.",
+  "Qual è il tempo di consegna?",
+  "Posso modificare il mio indirizzo?",
+  "Come posso seguire il mio ordine?",
 ];
 
 function timeLabel(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
@@ -77,7 +77,7 @@ export function OrderChat({
           setMessages(data.messages);
         }
       } catch {
-        // Silencieux : la messagerie reste utilisable avec les messages déjà chargés.
+        // Silenzioso: la messaggistica resta utilizzabile con i messaggi già caricati.
       } finally {
         if (!cancelled) setRefreshing(false);
       }
@@ -114,14 +114,14 @@ export function OrderChat({
       });
       const data = (await response.json().catch(() => ({}))) as { message?: OrderMessage | string };
       if (!response.ok) {
-        throw new Error(typeof data.message === "string" ? data.message : "Impossible d’envoyer le message.");
+        throw new Error(typeof data.message === "string" ? data.message : "Impossibile inviare il messaggio.");
       }
       const saved = data.message as OrderMessage;
       setMessages((current) => current.map((item) => (item.id === tempId ? saved : item)));
     } catch (caught) {
       setMessages((current) => current.filter((item) => item.id !== tempId));
       setText(value);
-      setError(caught instanceof Error ? caught.message : "Impossible d’envoyer le message.");
+      setError(caught instanceof Error ? caught.message : "Impossibile inviare il messaggio.");
     } finally {
       setSending(false);
     }
@@ -136,21 +136,21 @@ export function OrderChat({
     ? {
         tone: "border-amber-200 bg-amber-50 text-amber-900",
         icon: AlertCircle,
-        title: "Paiement en cours de finalisation",
-        text: "Il tuo ordine est bien enregistrée. Un conseiller suit votre dossier et vous répond ici avec la procédure sécurisée.",
+        title: "Pagamento in fase di completamento",
+        text: "Il tuo ordine è stato registrato. Un consulente segue la tua pratica e ti risponde qui con la procedura sicura.",
       }
     : order.payment_status === "paid"
       ? {
           tone: "border-forest-500/20 bg-forest-50 text-forest-700",
           icon: ShieldCheck,
-          title: "Paiement confirmé",
-          text: "Grazie ! Il tuo ordine est en préparation. Cette messagerie reste ouverte pour toute question.",
+          title: "Pagamento confermato",
+          text: "Grazie! Il tuo ordine è in preparazione. Questa messaggistica resta aperta per qualsiasi domanda.",
         }
       : {
           tone: "border-sky-200 bg-sky-50 text-sky-900",
           icon: MessageSquareText,
           title: "Ordine registrato",
-          text: "Notre équipe peut répondre à vos questions sur la livraison, le paiement ou le contenu de votre commande.",
+          text: "Il nostro team può rispondere alle tue domande su consegna, pagamento o contenuto dell'ordine.",
         };
 
   const StatusIcon = statusBanner.icon;
@@ -166,7 +166,7 @@ export function OrderChat({
           <p className="text-[0.82rem] font-bold text-ink">Messaggi Bois &amp; Flamme</p>
           <p className="flex items-center gap-1 text-[0.62rem] text-ink-muted">
             <LockKeyhole className="size-2.5" />
-            Échange sécurisé · réponse sous 24 h ouvrées
+            Scambio sicuro · risposta entro 24 ore lavorative
           </p>
         </div>
         <span className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[0.58rem] font-bold text-ink-muted ring-1 ring-sand">
@@ -175,7 +175,7 @@ export function OrderChat({
           ) : (
             <span className="size-1.5 rounded-full bg-forest-500" />
           )}
-          En ligne
+          Online
         </span>
       </div>
 
@@ -192,9 +192,9 @@ export function OrderChat({
             <span className="grid size-12 place-items-center rounded-full bg-brand-50 text-brand-700">
               <Sparkles className="size-5" />
             </span>
-            <p className="mt-3 text-[0.85rem] font-bold text-ink">Dites-nous comment nous pouvons vous aider.</p>
+            <p className="mt-3 text-[0.85rem] font-bold text-ink">Dicci come possiamo aiutarti.</p>
             <p className="mt-1 max-w-sm text-[0.7rem] leading-relaxed text-ink-muted">
-              Un membre de l’équipe lit chaque message. Vous pouvez aussi choisir une question rapide ci-dessous.
+              Un membro del team legge ogni messaggio. Puoi anche scegliere una domanda rapida qui sotto.
             </p>
           </div>
         ) : null}
@@ -208,7 +208,7 @@ export function OrderChat({
               >
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber-700" />
                 <div>
-                  <p className="font-bold">{message.author_name || "Service Bois & Flamme"}</p>
+                  <p className="font-bold">{message.author_name || "Servizio Legna & Fiamma"}</p>
                   <p className="mt-1 whitespace-pre-line">{message.body}</p>
                   <p className="mt-1.5 text-[0.58rem] text-amber-700/80">{timeLabel(message.created_at)}</p>
                 </div>
@@ -239,7 +239,7 @@ export function OrderChat({
                 >
                   {!mine ? (
                     <p className="mb-0.5 text-[0.58rem] font-bold uppercase tracking-wide text-brand-700">
-                      {message.author_name || "Équipe Bois & Flamme"}
+                      {message.author_name || "Team Legna & Fiamma"}
                     </p>
                   ) : null}
                   <p className="whitespace-pre-line">{message.body}</p>
@@ -292,20 +292,20 @@ export function OrderChat({
                 void send(text);
               }
             }}
-            placeholder="Écrivez votre message…"
+            placeholder="Scrivi il tuo messaggio…"
             className="field min-h-[2.85rem] max-h-32 flex-1 resize-none !py-2.5 text-[0.8rem]"
           />
           <button
             type="submit"
             disabled={sending || !text.trim()}
             className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-40"
-            aria-label="Invia le message"
+            aria-label="Invia messaggio"
           >
             {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
           </button>
         </form>
         <p className="mt-2 text-center text-[0.56rem] text-ink-muted">
-          Ne partagez jamais vos coordonnées bancaires dans la messagerie. Notre équipe ne les demande jamais.
+          Non condividere mai i tuoi dati bancari nella messaggistica. Il nostro team non li chiede mai.
         </p>
       </div>
     </div>

@@ -32,13 +32,13 @@ function normalizeLocale(value: string | undefined | null): Locale {
 
 function readLocale(): Locale {
   if (typeof document === "undefined") return "it";
-  const match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
   const friendly = document.cookie.match(/(?:^|;\s*)bf_locale=([^;]+)/);
-  if (match) {
-    const raw = decodeURIComponent(match[1]);
+  if (friendly) return normalizeLocale(decodeURIComponent(friendly[1]));
+  const legacy = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+  if (legacy) {
+    const raw = decodeURIComponent(legacy[1]);
     return normalizeLocale(raw.split("/").filter(Boolean).pop());
   }
-  if (friendly) return normalizeLocale(decodeURIComponent(friendly[1]));
   return "it";
 }
 
@@ -181,7 +181,7 @@ export function LanguageSwitcher({
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // La langue est stockée dans un cookie : lecture après montage pour éviter un mismatch d’hydratation.
+    // La lingua è salvata in un cookie: lettura dopo il mount per evitare un mismatch di hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocale(readLocale());
   }, []);
@@ -203,11 +203,7 @@ export function LanguageSwitcher({
   }, [open]);
 
   function change(next: Locale) {
-    if (next === "fr") {
-      clearCookie("googtrans");
-    } else {
-      writeCookie("googtrans", `/fr/${next}`, 31536000);
-    }
+    clearCookie("googtrans");
     writeCookie("bf_locale", next, 31536000);
     window.location.reload();
   }
@@ -221,10 +217,10 @@ export function LanguageSwitcher({
     de: { choose: "Sprache wählen", title: "Seite übersetzen", note: "Automatische Übersetzung · Ihre Auswahl wird gespeichert.", aria: "Verfügbare Sprachen" },
     es: { choose: "Elegir un idioma", title: "Traducir la página", note: "Traducción automática · tu elección se guarda.", aria: "Idiomas disponibles" },
     nl: { choose: "Kies een taal", title: "Pagina vertalen", note: "Automatische vertaling · uw keuze wordt onthouden.", aria: "Beschikbare talen" },
-    "zh-CN": { choose: "选择语言", title: "翻译此页面", note: "自动翻译 · 将记住您的选择。", aria: "可用语言" },
-    ru: { choose: "Выберите язык", title: "Перевести страницу", note: "Автоматический перевод · выбор сохраняется.", aria: "Доступные языки" },
-    ar: { choose: "اختر لغة", title: "ترجمة الصفحة", note: "ترجمة تلقائية · سيتم حفظ اختيارك.", aria: "اللغات المتاحة" },
-    he: { choose: "בחר שפה", title: "תרגם את הדף", note: "תרגום אוטומטי · הבחירה נשמרת.", aria: "שפות זמינות" },
+    "zh-CN": { choose: "选择语言", title: "翻译此页面", note: "自动翻译 · 将保存您的选择。", aria: "可用语言" },
+    ru: { choose: "Выбрать язык", title: "Перевести страницу", note: "Автоматический перевод · выбор сохраняется.", aria: "Доступные языки" },
+    ar: { choose: "اختر لغة", title: "ترجمة الصفحة", note: "ترجمة تلقائية · يتم حفظ اختيارك.", aria: "اللغات المتاحة" },
+    he: { choose: "בחרו שפה", title: "תרגום הדף", note: "תרגום אוטומטי · הבחירה נשמרת.", aria: "שפות זמינות" },
   };
   const ui = labels[locale] ?? labels.it;
 

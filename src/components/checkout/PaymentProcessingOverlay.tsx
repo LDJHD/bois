@@ -29,7 +29,7 @@ export function PaymentProcessingOverlay({
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-brand-700">
                 Pagamento sicuro
               </p>
-              <p className="font-display text-xl leading-tight text-ink">Accesso au serveur…</p>
+              <p className="font-display text-xl leading-tight text-ink">Connessione al server…</p>
             </div>
           </div>
 
@@ -37,7 +37,7 @@ export function PaymentProcessingOverlay({
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                  Commande
+                  Ordine
                 </p>
                 <p className="mt-0.5 font-mono text-sm font-bold text-ink">{reference}</p>
               </div>
@@ -53,7 +53,7 @@ export function PaymentProcessingOverlay({
               <div className="flex items-center justify-between text-[0.66rem] font-semibold text-ink-soft">
                 <span className="flex items-center gap-1.5">
                   <Loader2 className="size-3.5 animate-spin text-brand-600" />
-                  Vérification de la passerelle bancaire
+                  Verifica del gateway bancario
                 </span>
                 <span className="tabular-nums text-brand-700">{Math.round(progress)} %</span>
               </div>
@@ -64,9 +64,9 @@ export function PaymentProcessingOverlay({
                 />
               </div>
               <p className="mt-2 flex items-center justify-between text-[0.62rem] text-ink-muted">
-                <span>Grazie de ne pas fermer cette page.</span>
+                <span>Ti preghiamo di non chiudere questa pagina.</span>
                 <span className="tabular-nums">
-                  {secondsLeft > 0 ? `${secondsLeft} s restantes` : "Dernières vérifications…"}
+                  {secondsLeft > 0 ? `${secondsLeft} s rimanenti` : "Ultimi controlli…"}
                 </span>
               </p>
             </div>
@@ -74,18 +74,18 @@ export function PaymentProcessingOverlay({
 
           <ol className="mt-6 space-y-3">
             {[
-              { icon: Check, label: "Ordine registrato", text: "Il tuo carrello est réservé.", done: true },
+              { icon: Check, label: "Ordine registrato", text: "Il tuo carrello è riservato.", done: true },
               {
                 icon: CreditCard,
-                label: "Accesso au serveur de paiement",
-                text: "Établissement d’une session chiffrée.",
+                label: "Connessione al server di pagamento",
+                text: "Apertura di una sessione cifrata.",
                 done: false,
                 active: true,
               },
               {
                 icon: ShieldCheck,
-                label: "Confirmation sécurisée",
-                text: "Nous vérifions la transaction côté serveur.",
+                label: "Conferma sicura",
+                text: "Stiamo verificando la transazione lato server.",
                 done: false,
               },
             ].map((step) => (
@@ -117,8 +117,8 @@ export function PaymentProcessingOverlay({
 
           <p className="mt-6 flex items-start gap-2 rounded-xl bg-cream/70 p-3 text-[0.64rem] leading-relaxed text-ink-soft">
             <LockKeyhole className="mt-0.5 size-3.5 shrink-0 text-forest-700" />
-            Si le serveur de paiement ne répond pas, votre commande reste enregistrée et notre équipe
-            vous contacte automatiquement avec la marche à suivre.
+            Se il server di pagamento non risponde, il tuo ordine resta registrato e il nostro team
+            ti contatta automaticamente con la procedura da seguire.
           </p>
         </div>
       </div>

@@ -52,7 +52,7 @@ export function AddToCartButton({
         type="button"
         onClick={handleAdd}
         disabled={outOfStock}
-        aria-label={outOfStock ? "Produit épuisé" : `Aggiungi ${product.name} au panier`}
+        aria-label={outOfStock ? "Prodotto esaurito" : `Aggiungi ${product.name} al carrello`}
         className={cn(
           "grid size-10 place-items-center rounded-full border border-sand-dark bg-white text-ink shadow-sm transition hover:border-brand-400 hover:bg-brand-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40",
           added && "border-forest-500 bg-forest-500 text-white",
@@ -76,7 +76,7 @@ export function AddToCartButton({
         )}
       >
         {added ? <Check className="size-3.5" /> : <Plus className="size-3.5" />}
-        {outOfStock ? "Épuisé" : added ? "Ajouté" : "Aggiungi"}
+        {outOfStock ? "Esaurito" : added ? "Aggiunto" : "Aggiungi"}
       </button>
     );
   }
@@ -90,11 +90,11 @@ export function AddToCartButton({
     >
       {outOfStock ? (
         <>
-          <ShoppingBag className="size-4" /> Momentanément épuisé
+          <ShoppingBag className="size-4" /> Momentaneamente esaurito
         </>
       ) : added ? (
         <>
-          <Check className="size-4" /> Ajouté au panier
+          <Check className="size-4" /> Aggiunto al carrello
         </>
       ) : (
         <>

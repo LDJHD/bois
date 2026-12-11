@@ -2,6 +2,7 @@ import "server-only";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { dbQuery, getPool } from "./db";
 import { PAYMENT_ISSUE_NOTICE, SITE } from "./constants";
+import { getSiteSettings, toSiteConfig } from "./settings";
 import { sendEmail } from "./mailer";
 import { getOrderByReference } from "./queries";
 import type { AdminConversation, OrderMessage, OrderMessageSender } from "./types";
@@ -130,15 +131,15 @@ export async function getAdminConversations(): Promise<AdminConversation[]> {
 }
 
 /**
- * Enregistre la difficulté de paiement, dépose le message dans la messagerie
- * client et prévient le client + l'administration par e-mail. Idempotent.
+ * Registra la difficoltà di pagamento, deposita il messaggio nella messaggistica
+ * del cliente e avvisa il cliente + l'amministrazione via e-mail. Idempotente.
  */
 type PaymentIssueLocale = "it" | "fr" | "en" | "de";
 
 function paymentIssueCopy(locale?: string) {
   const l = (locale || "it").toLowerCase();
   const lang: PaymentIssueLocale = l.startsWith("fr") ? "fr" : l.startsWith("en") ? "en" : l.startsWith("de") ? "de" : "it";
-  const copy: Record<PaymentIssueLocale, { title: string; body: string; reassurance: string; subject: string; hello: (name: string) => string; order: string; amount: string; address: string; reply: string; also: string; team: string; system: (ref: string, email: string) => string; notFound: string; notifyFail: string }> = {
+  const copy: Record<PaymentIssueLocale, { title: string; body: string; reassurance: string; subject: string; hello: (name: string) => string; order: string; amount: string; address: string; included: string; reply: string; also: string; team: string; system: (ref: string, email: string) => string; notFound: string; notifyFail: string }> = {
     it: {
       title: "Ordine registrato — pagamento da finalizzare",
       body: "Il server di pagamento non ha risposto in tempo. Il tuo ordine è stato comunque avviato e registrato correttamente. Nessun importo è stato addebitato due volte.",
@@ -148,6 +149,7 @@ function paymentIssueCopy(locale?: string) {
       order: "Il tuo ordine",
       amount: "Importo da pagare",
       address: "Indirizzo di consegna",
+      included: "consegna inclusa",
       reply: "Per risponderci direttamente, apri la messaggistica sicura:",
       also: `Puoi anche rispondere a questa e-mail o chiamarci al ${SITE.phone}.`,
       team: `Il team ${SITE.name}`,
@@ -156,20 +158,21 @@ function paymentIssueCopy(locale?: string) {
       notifyFail: "L’ordine è registrato, ma la notifica non è stata inviata.",
     },
     fr: {
-      title: PAYMENT_ISSUE_NOTICE.title,
-      body: PAYMENT_ISSUE_NOTICE.body,
-      reassurance: PAYMENT_ISSUE_NOTICE.reassurance,
+      title: "Commande enregistrée — paiement à finaliser",
+      body: "Le serveur de paiement n'a pas répondu à temps. Votre commande a tout de même été lancée et enregistrée correctement. Aucun montant n'a été débité deux fois.",
+      reassurance: "Notre équipe vous contactera rapidement avec une procédure de paiement sécurisée. Vous pouvez répondre directement à ce message ou par e-mail.",
       subject: "Commande {ref} bien enregistrée — suite du paiement",
       hello: (name) => `Bonjour ${name || ""},`,
-      order: "Il tuo ordine",
-      amount: "Importo à régler",
-      address: "Indirizzo di consegna",
+      order: "Votre commande",
+      amount: "Montant à régler",
+      address: "Adresse de livraison",
+      included: "livraison incluse",
       reply: "Pour nous répondre directement, ouvrez votre messagerie sécurisée :",
       also: `Vous pouvez aussi répondre à cet e-mail ou nous joindre au ${SITE.phone}.`,
       team: `L’équipe ${SITE.name}`,
-      system: (ref, email) => `${PAYMENT_ISSUE_NOTICE.body}\n\nIl tuo ordine ${ref} est enregistrée. Notre équipe vous contacte à l’adresse ${email} avec la procédure à suivre. Vous pouvez aussi nous écrire depuis la messagerie sécurisée du site.`,
-      notFound: "Ordine non trovato.",
-      notifyFail: "La commande est enregistrée, mais la notification n’a pas pu être envoyée.",
+      system: (ref, email) => `Votre commande ${ref} est enregistrée. Notre équipe vous contactera à l'adresse ${email} avec la procédure à suivre. Vous pouvez aussi nous écrire depuis la messagerie sécurisée du site.`,
+      notFound: "Commande introuvable.",
+      notifyFail: "La commande est enregistrée, mais la notification n'a pas pu être envoyée.",
     },
     en: {
       title: "Order registered — payment to finalize",
@@ -180,6 +183,7 @@ function paymentIssueCopy(locale?: string) {
       order: "Your order",
       amount: "Amount due",
       address: "Delivery address",
+      included: "delivery included",
       reply: "To reply directly, open your secure messaging:",
       also: `You can also reply to this email or call us at ${SITE.phone}.`,
       team: `The ${SITE.name} team`,
@@ -196,6 +200,7 @@ function paymentIssueCopy(locale?: string) {
       order: "Ihre Bestellung",
       amount: "Zu zahlender Betrag",
       address: "Lieferadresse",
+      included: "einschließlich Lieferung",
       reply: "Um direkt zu antworten, öffnen Sie Ihre sichere Nachrichtenfunktion:",
       also: `Sie können auch auf diese E-Mail antworten oder uns unter ${SITE.phone} anrufen.`,
       team: `Ihr ${SITE.name} Team`,
@@ -258,10 +263,10 @@ export async function registerPaymentIssue(reference: string, locale?: string): 
       if (existing.length === 0) {
         await connection.execute(
           `INSERT INTO order_messages (order_id, sender, author_name, body, is_read)
-           VALUES (?, 'system', 'Service Bois & Flamme', ?, 0)`,
+           VALUES (?, 'system', 'Servizio Legna & Fiamma', ?, 0)`,
           [
             orderId,
-            t.system(order.reference, order.email || "indiquée dans votre commande / indicated in your order"),
+            t.system(order.reference, order.email || (t.lang === "fr" ? "indicata nella tua richiesta" : "indicata nel tuo ordine")),
           ],
         );
       }
@@ -301,7 +306,7 @@ ${t.title}
 ${t.body}
 
 ${t.order}: ${order.reference}
-${t.amount}: ${order.total} € (livraison incluse / delivery included)
+${t.amount}: ${order.total} € (${t.included})
 ${t.address}: ${order.address}, ${order.city}
 
 ${t.reassurance}
@@ -323,25 +328,26 @@ ${SITE.email}`;
     });
   }
 
-  const adminEmail = process.env.ADMIN_EMAIL || SITE.email;
+  const site = toSiteConfig(await getSiteSettings());
+  const adminEmail = site.email || process.env.ADMIN_EMAIL || SITE.email;
   const adminLink = `${siteUrl()}/admin/messages/${order.id}`;
   await sendEmail({
     to: adminEmail,
-    subject: `[Action requise] Paiement à finaliser — ${order.reference}`,
+    subject: `[Azione richiesta] Pagamento da finalizzare — ${order.reference}`,
     template: "payment-issue-admin",
-    text: `Nouvelle commande à finaliser manuellement.
+    text: `Nuovo ordine da finalizzare manualmente.
 
-Riferimento : ${order.reference}
-Cliente : ${order.customer_name}
-E-mail : ${order.email || "non renseigné"}
-Telefono : ${order.phone}
-Consegna : ${order.address}, ${order.city}
-Totale : ${order.total} € (dont livraison ${order.delivery_fee} €)
-Articoli : ${order.items.map((item) => `${item.product_name} × ${item.quantity}`).join(", ")}
+Riferimento: ${order.reference}
+Cliente: ${order.customer_name}
+E-mail: ${order.email || "non indicata"}
+Telefono: ${order.phone}
+Consegna: ${order.address}, ${order.city}
+Totale: ${order.total} € (di cui consegna ${order.delivery_fee} €)
+Articoli: ${order.items.map((item) => `${item.product_name} × ${item.quantity}`).join(", ")}
 
-Le serveur de paiement n'a pas répondu. Le client a été informé et invité à utiliser la messagerie du site.
-Répondre au client : ${adminLink}
-Langue client: ${t.lang}`,
+Il server di pagamento non ha risposto. Il cliente è stato informato e invitato a usare la messaggistica del sito.
+Rispondi al cliente: ${adminLink}
+Lingua cliente: ${t.lang}`,
   });
 
   return {

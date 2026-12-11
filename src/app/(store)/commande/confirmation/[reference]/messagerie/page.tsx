@@ -25,8 +25,8 @@ type Params = { reference: string };
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { reference } = await params;
   return {
-    title: `Messaggi · Commande ${reference}`,
-    description: "Échangez avec l’équipe Bois & Flamme au sujet de votre commande.",
+    title: `Messaggi · Ordine ${reference}`,
+    description: "Scambia messaggi con il team Legna & Fiamma sul tuo ordine.",
     robots: { index: false, follow: false },
   };
 }
@@ -48,7 +48,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
           </Link>
           <ChevronRight className="size-3" />
           <Link href={`/commande/confirmation/${order.reference}`} className="transition hover:text-brand-700">
-            Commande {order.reference}
+            Ordine {order.reference}
           </Link>
           <ChevronRight className="size-3" />
           <span className="text-ink">Messaggi</span>
@@ -60,13 +60,13 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
           <div>
             <p className="eyebrow">Assistenza clienti</p>
             <h1 className="mt-2 text-balance font-display text-[2.2rem] leading-[1.02] tracking-[-0.035em] sm:text-[3rem]">
-              Parlons de votre
-              <span className="italic text-brand-600"> commande.</span>
+              Parliamo del tuo
+              <span className="italic text-brand-600"> ordine.</span>
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-              Bonjour {order.customer_name.split(" ")[0] || ""}, cet espace est réservé à votre commande{" "}
-              <strong className="text-ink">{order.reference}</strong>. Notre équipe vous répond ici, par
-              e-mail et par téléphone si besoin.
+              Ciao {order.customer_name.split(" ")[0] || ""}, questo spazio è riservato al tuo ordine{" "}
+              <strong className="text-ink">{order.reference}</strong>. Il nostro team ti risponde qui, via
+              e-mail e per telefono se necessario.
             </p>
           </div>
           <Link
@@ -74,7 +74,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
             className="btn-secondary shrink-0 !px-4 !py-2.5 text-xs"
           >
             <ArrowLeft className="size-3.5" />
-            Voir ma commande
+            Vedi il mio ordine
           </Link>
         </div>
 
@@ -95,7 +95,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
           <aside className="space-y-4 lg:sticky lg:top-[9.5rem]">
             <section className="rounded-2xl border border-sand bg-white p-5 shadow-card">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-[1.3rem] leading-tight text-ink">Votre dossier</h2>
+                <h2 className="font-display text-[1.3rem] leading-tight text-ink">La tua pratica</h2>
                 <span
                   className={`rounded-full px-2.5 py-1 text-[0.56rem] font-bold ring-1 ${PAYMENT_STATUS[order.payment_status].badge}`}
                 >
@@ -121,7 +121,7 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
                 <div className="flex items-start justify-between gap-3">
                   <dt className="flex items-center gap-1.5 text-ink-muted">
                     <Clock className="size-3.5" />
-                    Commande
+                    Ordine
                   </dt>
                   <dd className="text-right font-semibold text-ink">{formatDateTime(order.created_at)}</dd>
                 </div>
@@ -144,27 +144,27 @@ export default async function OrderMessagingPage({ params }: { params: Promise<P
             <section className="rounded-2xl border border-forest-500/20 bg-forest-50 p-5">
               <div className="flex items-center gap-2 text-forest-700">
                 <ShieldCheck className="size-4" />
-                <h2 className="text-[0.78rem] font-bold">Un échange protégé</h2>
+                <h2 className="text-[0.78rem] font-bold">Uno scambio protetto</h2>
               </div>
               <ul className="mt-3 space-y-2 text-[0.66rem] leading-relaxed text-forest-700/90">
                 <li className="flex items-start gap-2">
                   <LockKeyhole className="mt-0.5 size-3 shrink-0" />
-                  L’accès se fait uniquement avec le lien de votre commande.
+                  L'accesso avviene solo con il link del tuo ordine.
                 </li>
                 <li className="flex items-start gap-2">
                   <Headset className="mt-0.5 size-3 shrink-0" />
-                  Un conseiller humain lit et répond à chaque message.
+                  Una persona del team legge e risponde a ogni messaggio.
                 </li>
                 <li className="flex items-start gap-2">
                   <ShieldCheck className="mt-0.5 size-3 shrink-0" />
-                  Nous ne demandons jamais vos données bancaires ici.
+                  Non chiediamo mai i tuoi dati bancari qui.
                 </li>
               </ul>
             </section>
 
             <div className="rounded-2xl bg-ink p-5 text-white">
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-300">Besoin immédiat</p>
-              <p className="mt-2 font-display text-[1.2rem] leading-tight">Notre équipe est joignable.</p>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-300">Hai bisogno subito?</p>
+              <p className="mt-2 font-display text-[1.2rem] leading-tight">Il nostro team è raggiungibile.</p>
               <p className="mt-1.5 text-[0.66rem] leading-relaxed text-stone-400">{SITE.hours}</p>
               <a
                 href={`tel:${SITE.phoneHref}`}

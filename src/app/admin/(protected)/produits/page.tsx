@@ -46,17 +46,17 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
     <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Catalogue</p>
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-700">Catalogo</p>
           <h2 className="mt-1 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.5rem]">
-            Vos produits
+            I tuoi prodotti
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
-            Gérez les fiches, les prix et les stocks de la boutique.
+            Gestisci le schede, i prezzi e gli stock del negozio.
           </p>
         </div>
         <Link href="/admin/produits/nouveau" className="btn-primary !px-4 !py-3 text-xs">
           <Plus className="size-4" />
-          Aggiungi un produit
+          Aggiungi un prodotto
         </Link>
       </div>
 
@@ -69,10 +69,10 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: "Prodotti au total", value: allProducts.length, tone: "text-ink" },
-          { label: "Publiés", value: activeCount, tone: "text-forest-700" },
-          { label: "Sélection maison", value: featuredCount, tone: "text-brand-700" },
-          { label: "Stocks faibles", value: lowStockCount, tone: "text-amber-700" },
+          { label: "Prodotti totali", value: allProducts.length, tone: "text-ink" },
+          { label: "Pubblicati", value: activeCount, tone: "text-forest-700" },
+          { label: "Selezione della casa", value: featuredCount, tone: "text-brand-700" },
+          { label: "Stock bassi", value: lowStockCount, tone: "text-amber-700" },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl border border-sand bg-white px-4 py-3 shadow-card">
             <p className={`font-display text-2xl leading-none ${stat.tone}`}>{stat.value}</p>
@@ -89,13 +89,13 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
               type="search"
               name="q"
               defaultValue={params.q || ""}
-              placeholder="Cerca un produit…"
+              placeholder="Cerca un prodotto…"
               className="h-9 w-full rounded-full border border-sand-dark bg-white pl-8.5 pr-3 text-[0.72rem] outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10"
-              aria-label="Cerca un produit"
+              aria-label="Cerca un prodotto"
             />
           </form>
           <p className="text-[0.65rem] text-ink-muted">
-            {products.length} produit{products.length > 1 ? "s" : ""} affiché{products.length > 1 ? "s" : ""}
+            {products.length} prodott{products.length === 1 ? "o" : "i"} visualizzat{products.length === 1 ? "o" : "i"}
           </p>
         </div>
 
@@ -103,12 +103,12 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
           <table className="w-full min-w-[54rem] text-left text-[0.72rem]">
             <thead className="bg-ivory/70 text-[0.58rem] uppercase tracking-[0.12em] text-ink-muted">
               <tr>
-                <th className="px-4 py-2.5 font-bold sm:px-5">Produit</th>
-                <th className="px-3 py-2.5 font-bold">Catégorie</th>
+                <th className="px-4 py-2.5 font-bold sm:px-5">Prodotto</th>
+                <th className="px-3 py-2.5 font-bold">Categoria</th>
                 <th className="px-3 py-2.5 font-bold">Prezzo</th>
                 <th className="px-3 py-2.5 font-bold">Stock</th>
-                <th className="px-3 py-2.5 font-bold">État</th>
-                <th className="px-4 py-2.5 text-right font-bold sm:px-5">Actions</th>
+                <th className="px-3 py-2.5 font-bold">Stato</th>
+                <th className="px-4 py-2.5 text-right font-bold sm:px-5">Azioni</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-sand/70">
@@ -126,7 +126,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                         <p className="mt-0.5 flex items-center gap-1.5 text-[0.6rem] text-ink-muted">
                           {product.is_featured ? (
                             <span className="inline-flex items-center gap-0.5 text-brand-700">
-                              <Star className="size-2.5 fill-current" /> Sélection
+                              <Star className="size-2.5 fill-current" /> Selezione
                             </span>
                           ) : (
                             <span>#{product.id}</span>
@@ -159,7 +159,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                           : "bg-stone-100 text-stone-600 ring-stone-200"
                       }`}
                     >
-                      {product.is_active ? "En ligne" : "Masqué"}
+                      {product.is_active ? "Online" : "Nascosto"}
                     </span>
                   </td>
                   <td className="px-4 py-3 sm:px-5">
@@ -168,8 +168,8 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                         href={`/produit/${product.slug}`}
                         target="_blank"
                         className="grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-ivory hover:text-ink"
-                        title="Voir sur le site"
-                        aria-label="Voir sur le site"
+                        title="Vedi sul sito"
+                        aria-label="Vedi sul sito"
                       >
                         <Eye className="size-3.5" />
                       </Link>
@@ -187,8 +187,8 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                         <button
                           type="submit"
                           className="grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-ivory hover:text-amber-700"
-                          title={product.is_active ? "Masquer" : "Publier"}
-                          aria-label={product.is_active ? "Masquer" : "Publier"}
+                          title={product.is_active ? "Nascondi" : "Pubblica"}
+                          aria-label={product.is_active ? "Nascondi" : "Pubblica"}
                         >
                           {product.is_active ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
                         </button>
@@ -196,7 +196,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                       <form action={deleteProductAction}>
                         <input type="hidden" name="id" value={product.id} />
                         <ConfirmSubmit
-                          message={`Elimina définitivement « ${product.name} » ? Cette action est irréversible.`}
+                          message={`Eliminare definitivamente “${product.name}”? Questa azione è irreversibile.`}
                           className="grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-rose-50 hover:text-rose-600"
                           title="Elimina"
                           ariaLabel="Elimina"
@@ -211,11 +211,11 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
               {products.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-5 py-12 text-center">
-                    <p className="text-sm font-semibold text-ink">Aucun produit trouvé.</p>
-                    <p className="mt-1 text-[0.7rem] text-ink-muted">Modifiez votre recherche ou créez un nouveau produit.</p>
+                    <p className="text-sm font-semibold text-ink">Nessun prodotto trovato.</p>
+                    <p className="mt-1 text-[0.7rem] text-ink-muted">Modifica la ricerca o crea un nuovo prodotto.</p>
                     <Link href="/admin/produits/nouveau" className="btn-primary mt-4 !px-4 !py-2.5 text-xs">
                       <Plus className="size-3.5" />
-                      Créer un produit
+                      Crea un prodotto
                     </Link>
                   </td>
                 </tr>

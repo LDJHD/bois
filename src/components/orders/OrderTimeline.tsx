@@ -6,26 +6,26 @@ import { cn, formatDateTime } from "@/lib/utils";
 const STEPS = [
   {
     key: "pending",
-    label: "Commande reçue",
-    text: "Nous avons bien enregistré votre commande.",
+    label: "Ordine ricevuto",
+    text: "Abbiamo registrato correttamente il tuo ordine.",
     icon: ClipboardList,
   },
   {
     key: "processing",
-    label: "En préparation",
-    text: "Votre bois est contrôlé, pesé et emballé.",
+    label: "In preparazione",
+    text: "La tua legna viene controllata, pesata e imballata.",
     icon: PackageCheck,
   },
   {
     key: "shipped",
-    label: "Expédiée",
-    text: "Il tuo ordine est en route vers vous.",
+    label: "Spedito",
+    text: "Il tuo ordine è in viaggio verso di te.",
     icon: Truck,
   },
   {
     key: "delivered",
-    label: "Livrée",
-    text: "Il tuo ordine est arrivée. Bonne flambée !",
+    label: "Consegnato",
+    text: "Il tuo ordine è arrivato. Buona fiammata!",
     icon: BadgeCheck,
   },
 ] as const;
@@ -53,10 +53,10 @@ export function OrderTimeline({ order, compact = false }: { order: Order; compac
             <span className={cn("inline-flex rounded-full px-2.5 py-1 text-[0.62rem] font-bold ring-1", status.badge)}>
               {status.label}
             </span>
-            <p className="mt-2 text-sm font-bold text-ink">Cette commande a été annulée.</p>
+            <p className="mt-2 text-sm font-bold text-ink">Questo ordine è stato annullato.</p>
             <p className="mt-1 text-[0.72rem] leading-relaxed text-ink-soft">
-              Si vous n’êtes pas à l’origine de cette annulation, contactez-nous : nous vérifions la
-              situation et pouvons recréer votre commande en quelques minutes.
+              Se non sei stato tu ad annullare, contattaci: verifichiamo la
+              situazione e possiamo ricreare il tuo ordine in pochi minuti.
             </p>
           </div>
         </div>
@@ -71,7 +71,7 @@ export function OrderTimeline({ order, compact = false }: { order: Order; compac
           <span className={cn("size-1.5 rounded-full", status.dot)} />
           {status.label}
         </span>
-        <p className="text-[0.64rem] text-ink-muted">Mise à jour le {formatDateTime(order.updated_at)}</p>
+        <p className="text-[0.64rem] text-ink-muted">Aggiornato il {formatDateTime(order.updated_at)}</p>
       </div>
 
       <ol className="relative mt-4 space-y-4 before:absolute before:bottom-3 before:left-[0.95rem] before:top-3 before:w-px before:bg-sand">
@@ -100,7 +100,7 @@ export function OrderTimeline({ order, compact = false }: { order: Order; compac
                   </p>
                   {active ? (
                     <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-brand-700">
-                      En cours
+                      In corso
                     </span>
                   ) : null}
                 </div>

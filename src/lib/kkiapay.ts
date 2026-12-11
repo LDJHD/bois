@@ -20,8 +20,8 @@ export function isKkiapayConfigured(): boolean {
 }
 
 /**
- * Vérifie une transaction côté serveur (obligatoire pour éviter la fraude).
- * Documentation : POST /api/v1/transactions/status
+ * Verifica una transazione lato server (obbligatorio per evitare la frode).
+ * Documentazione : POST /api/v1/transactions/status
  */
 export async function verifyKkiapayTransaction(transactionId: string): Promise<KkiapayVerification> {
   if (!isKkiapayLive()) {
@@ -30,7 +30,7 @@ export async function verifyKkiapayTransaction(transactionId: string): Promise<K
       amount: null,
       status: "SUCCESS",
       demo: true,
-      message: "Paiement simulé en mode démonstration.",
+      message: "Pagamento simulato in modalità dimostrazione.",
     };
   }
 
@@ -40,7 +40,7 @@ export async function verifyKkiapayTransaction(transactionId: string): Promise<K
       amount: null,
       status: "NOT_CONFIGURED",
       demo: false,
-      message: "Les clés Kkiapay ne sont pas configurées.",
+      message: "Le chiavi Kkiapay non sono configurate.",
     };
   }
 

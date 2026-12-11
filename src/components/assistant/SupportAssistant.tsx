@@ -13,54 +13,58 @@ type ChatMessage = {
 
 type Locale = "it" | "fr" | "en" | "pt" | "de" | "es" | "nl" | "zh-CN" | "ru" | "ar" | "he";
 
-const UI: Record<Locale, { welcome: string; suggestions: string[]; title: string; online: string; open: string; close: string; placeholder: string; send: string; note: string; fallbackError: string; rateError: string }> = {
+const UI: Record<Locale, { welcome: string; suggestions: string[]; title: string; online: string; open: string; openShort: string; close: string; placeholder: string; send: string; note: string; fallbackError: string; rateError: string }> = {
   it: {
-    welcome: "Ciao! Sono l’assistente Bois & Flamme. Posso aiutarti a scegliere la legna, capire consegna e pagamento o seguire un ordine. Cosa ti serve?",
-    suggestions: ["Quale legna per una stufa?", "Quali sono i tempi di consegna?", "Qual è l’ordine minimo?", "Seguire il mio ordine"],
-    title: "Assistente Bois & Flamme",
+    welcome: "Ciao! Sono l'assistente di Legna & Fiamma. Posso aiutarti a scegliere la legna, capire consegna e pagamento o seguire un ordine. Di cosa hai bisogno?",
+    suggestions: ["Quale legna per una stufa?", "Quali sono i tempi di consegna?", "Qual è l'ordine minimo?", "Seguire il mio ordine"],
+    title: "Assistente Legna & Fiamma",
     online: "Online · risposta immediata",
-    open: "Apri l’assistente Bois & Flamme",
-    close: "Chiudi l’assistente",
-    placeholder: "Fai la tua domanda…",
+    open: "Apri l'assistente Legna & Fiamma",
+    openShort: "Assistente",
+    close: "Chiudi l'assistente",
+    placeholder: "Scrivi la tua domanda...",
     send: "Invia la domanda",
     note: "Assistente IA · per un caso specifico usa la messaggistica del tuo ordine.",
-    fallbackError: "L’assistente non è disponibile al momento. Riprova tra poco.",
+    fallbackError: "L'assistente non è disponibile al momento. Riprova tra poco.",
     rateError: "Troppe domande inviate. Attendi un minuto prima di riprovare.",
   },
   fr: {
-    welcome: "Bonjour ! Je suis l’assistant Bois & Flamme. Je peux vous aider à choisir votre bois, comprendre la livraison et le paiement, ou suivre une commande. Que souhaitez-vous savoir ?",
-    suggestions: ["Quel bois choisir pour un poêle ?", "Quels sont les délais de livraison ?", "Quel est le minimum de commande ?", "Traccia il mio ordine"],
-    title: "Assistant Bois & Flamme",
+    welcome: "Bonjour ! Je suis l'assistant Legna & Fiamma. Je peux vous aider à choisir votre bois, comprendre la livraison et le paiement, ou suivre une commande. Que souhaitez-vous savoir ?",
+    suggestions: ["Quel bois choisir pour un poêle ?", "Quels sont les délais de livraison ?", "Quel est le minimum de commande ?", "Suivre ma commande"],
+    title: "Assistant Legna & Fiamma",
     online: "En ligne · réponse immédiate",
-    open: "Ouvrir l’assistant Bois & Flamme",
-    close: "Chiudi l’assistant",
-    placeholder: "Posez votre question…",
-    send: "Invia la question",
+    open: "Ouvrir l'assistant Legna & Fiamma",
+    openShort: "Assistant",
+    close: "Fermer l'assistant",
+    placeholder: "Posez votre question...",
+    send: "Envoyer la question",
     note: "Assistant IA · pour un dossier précis, utilisez la messagerie de votre commande.",
-    fallbackError: "L’assistant est momentanément indisponible. Réessayez dans un instant.",
+    fallbackError: "L'assistant est momentanément indisponible. Réessayez dans un instant.",
     rateError: "Trop de questions envoyées. Patientez une minute avant de réessayer.",
   },
   en: {
-    welcome: "Hello! I’m the Bois & Flamme assistant. I can help you choose wood, understand delivery and payment, or track an order. What would you like to know?",
+    welcome: "Hello! I'm the Legna & Fiamma assistant. I can help you choose wood, understand delivery and payment, or track an order. What would you like to know?",
     suggestions: ["Which wood for a stove?", "What are the delivery times?", "What is the minimum order?", "Track my order"],
-    title: "Bois & Flamme Assistant",
+    title: "Legna & Fiamma Assistant",
     online: "Online · instant reply",
-    open: "Open Bois & Flamme assistant",
+    open: "Open Legna & Fiamma assistant",
+    openShort: "Assistant",
     close: "Close assistant",
-    placeholder: "Ask your question…",
+    placeholder: "Ask your question...",
     send: "Send question",
     note: "AI assistant · for a specific case, use your order messaging.",
     fallbackError: "The assistant is temporarily unavailable. Please try again shortly.",
     rateError: "Too many questions sent. Please wait a minute before trying again.",
   },
   pt: {
-    welcome: "Olá! Sou o assistente da Bois & Flamme. Posso ajudar a escolher a lenha, entender entrega e pagamento ou acompanhar um pedido. O que precisa?",
+    welcome: "Olá! Sou o assistente da Legna & Fiamma. Posso ajudar a escolher a lenha, entender entrega e pagamento ou acompanhar um pedido. Do que precisa?",
     suggestions: ["Que lenha para um fogão?", "Quais são os prazos de entrega?", "Qual é o pedido mínimo?", "Acompanhar meu pedido"],
-    title: "Assistente Bois & Flamme",
+    title: "Assistente Legna & Fiamma",
     online: "Online · resposta imediata",
-    open: "Abrir assistente Bois & Flamme",
+    open: "Abrir assistente Legna & Fiamma",
+    openShort: "Assistente",
     close: "Fechar assistente",
-    placeholder: "Faça a sua pergunta…",
+    placeholder: "Faça a sua pergunta...",
     send: "Enviar pergunta",
     note: "Assistente IA · para um caso específico, use a mensagem do seu pedido.",
     fallbackError: "O assistente está temporariamente indisponível. Tente novamente em instantes.",
@@ -69,93 +73,100 @@ const UI: Record<Locale, { welcome: string; suggestions: string[]; title: string
   de: {
     welcome: "Guten Tag! Ich bin der Bois-&-Flamme-Assistent. Ich helfe Ihnen bei der Holzauswahl, Lieferung, Zahlung oder bei der Sendungsverfolgung. Wobei kann ich helfen?",
     suggestions: ["Welches Holz für einen Ofen?", "Wie sind die Lieferzeiten?", "Was ist der Mindestbestellwert?", "Meine Bestellung verfolgen"],
-    title: "Bois & Flamme Assistent",
+    title: "Legna & Fiamma Assistent",
     online: "Online · sofortige Antwort",
-    open: "Bois & Flamme Assistent öffnen",
+    open: "Legna & Fiamma Assistent öffnen",
+    openShort: "Assistent",
     close: "Assistent schließen",
-    placeholder: "Ihre Frage stellen…",
+    placeholder: "Ihre Frage stellen...",
     send: "Frage senden",
     note: "KI-Assistent · für einen konkreten Fall nutzen Sie die Bestellnachrichten.",
     fallbackError: "Der Assistent ist vorübergehend nicht verfügbar. Bitte versuchen Sie es gleich erneut.",
     rateError: "Zu viele Fragen gesendet. Bitte warten Sie eine Minute.",
   },
   es: {
-    welcome: "¡Hola! Soy el asistente de Bois & Flamme. Puedo ayudarte a elegir la leña, entender la entrega y el pago, o seguir un pedido. ¿Qué necesitas?",
+    welcome: "¡Hola! Soy el asistente de Legna & Fiamma. Puedo ayudarte a elegir la leña, entender la entrega y el pago, o seguir un pedido. ¿Qué necesitas?",
     suggestions: ["¿Qué leña para una estufa?", "¿Cuáles son los plazos de entrega?", "¿Cuál es el pedido mínimo?", "Seguir mi pedido"],
-    title: "Asistente Bois & Flamme",
+    title: "Asistente Legna & Fiamma",
     online: "En línea · respuesta inmediata",
-    open: "Abrir asistente Bois & Flamme",
+    open: "Abrir asistente Legna & Fiamma",
+    openShort: "Asistente",
     close: "Cerrar asistente",
-    placeholder: "Haz tu pregunta…",
+    placeholder: "Haz tu pregunta...",
     send: "Enviar pregunta",
     note: "Asistente IA · para un caso concreto, usa la mensajería de tu pedido.",
     fallbackError: "El asistente no está disponible temporalmente. Inténtalo de nuevo en un momento.",
     rateError: "Demasiadas preguntas enviadas. Espera un minuto antes de intentarlo de nuevo.",
   },
   nl: {
-    welcome: "Hallo! Ik ben de assistent van Bois & Flamme. Ik help u bij het kiezen van hout, levering, betaling of het volgen van een bestelling. Wat wilt u weten?",
+    welcome: "Hallo! Ik ben de assistent van Legna & Fiamma. Ik help u bij het kiezen van hout, levering, betaling of het volgen van een bestelling. Wat wilt u weten?",
     suggestions: ["Welk hout voor een kachel?", "Wat zijn de levertijden?", "Wat is de minimum bestelling?", "Mijn bestelling volgen"],
-    title: "Bois & Flamme Assistent",
+    title: "Legna & Fiamma Assistent",
     online: "Online · direct antwoord",
-    open: "Bois & Flamme assistent openen",
+    open: "Legna & Fiamma assistent openen",
+    openShort: "Assistent",
     close: "Assistent sluiten",
-    placeholder: "Stel uw vraag…",
+    placeholder: "Stel uw vraag...",
     send: "Vraag verzenden",
     note: "AI-assistent · voor een specifiek dossier gebruikt u de berichten van uw bestelling.",
     fallbackError: "De assistent is tijdelijk niet beschikbaar. Probeer het zo opnieuw.",
     rateError: "Te veel vragen verzonden. Wacht even voordat u het opnieuw probeert.",
   },
   "zh-CN": {
-    welcome: "您好！我是 Bois & Flamme 助手。我可以帮您选择木柴、了解配送和付款，或查询订单。请问有什么可以帮您？",
-    suggestions: ["壁炉用什么木柴好？", "配送需要多久？", "最低订单金额是多少？", "查询我的订单"],
-    title: "Bois & Flamme 助手",
+    welcome: "您好！我是 Legna & Fiamma 助手。我可以帮您选择木柴、了解配送和付款，或跟踪订单。请问有什么可以帮您？",
+    suggestions: ["壁炉适合哪种木柴？", "配送需要多长时间？", "最低订单金额是多少？", "跟踪我的订单"],
+    title: "Legna & Fiamma 助手",
     online: "在线 · 即时回复",
-    open: "打开 Bois & Flamme 助手",
+    open: "打开 Legna & Fiamma 助手",
+    openShort: "助手",
     close: "关闭助手",
-    placeholder: "请输入您的问题…",
+    placeholder: "请输入您的问题...",
     send: "发送问题",
-    note: "AI 助手 · 如需处理具体订单，请使用订单消息。",
+    note: "AI 助手 · 如需处理具体订单问题，请使用订单消息。",
     fallbackError: "助手暂时不可用，请稍后再试。",
     rateError: "发送的问题过多，请稍等一分钟后再试。",
   },
   ru: {
-    welcome: "Здравствуйте! Я помощник Bois & Flamme. Помогу выбрать дрова, разобраться с доставкой и оплатой или отследить заказ. Чем могу помочь?",
-    suggestions: ["Какие дрова для печи?", "Сроки доставки?", "Какой минимальный заказ?", "Отследить мой заказ"],
-    title: "Помощник Bois & Flamme",
+    welcome: "Здравствуйте! Я помощник Legna & Fiamma. Помогу выбрать дрова, разобраться с доставкой и оплатой или отследить заказ. Чем могу помочь?",
+    suggestions: ["Какие дрова подойдут для печи?", "Какие сроки доставки?", "Какой минимальный заказ?", "Отследить мой заказ"],
+    title: "Помощник Legna & Fiamma",
     online: "Онлайн · быстрый ответ",
-    open: "Открыть помощник Bois & Flamme",
+    open: "Открыть помощника Legna & Fiamma",
+    openShort: "Ассистент",
     close: "Закрыть помощника",
-    placeholder: "Задайте вопрос…",
+    placeholder: "Задайте ваш вопрос...",
     send: "Отправить вопрос",
-    note: "ИИ-помощник · для конкретного заказа используйте сообщения заказа.",
-    fallbackError: "Помощник временно недоступен. Попробуйте чуть позже.",
+    note: "ИИ-помощник · по конкретному заказу используйте сообщения заказа.",
+    fallbackError: "Помощник временно недоступен. Попробуйте ещё раз чуть позже.",
     rateError: "Слишком много вопросов. Подождите минуту и попробуйте снова.",
   },
   ar: {
-    welcome: "مرحبًا! أنا مساعد Bois & Flamme. يمكنني مساعدتك في اختيار الحطب وفهم التوصيل والدفع أو تتبع الطلب. كيف أساعدك؟",
-    suggestions: ["ما الحطب المناسب للموقد؟", "ما هي مدة التوصيل؟", "ما هو الحد الأدنى للطلب؟", "تتبع طلبي"],
-    title: "مساعد Bois & Flamme",
+    welcome: "مرحبًا! أنا مساعد Legna & Fiamma. يمكنني مساعدتك في اختيار الحطب، وفهم التوصيل والدفع، أو تتبع طلبك. كيف أستطيع مساعدتك؟",
+    suggestions: ["ما نوع الحطب المناسب للموقد؟", "ما هي مواعيد التسليم؟", "ما هو الحد الأدنى للطلب؟", "تتبع طلبي"],
+    title: "مساعد Legna & Fiamma",
     online: "متصل · رد فوري",
-    open: "فتح مساعد Bois & Flamme",
+    open: "افتح مساعد Legna & Fiamma",
+    openShort: "مساعد",
     close: "إغلاق المساعد",
-    placeholder: "اكتب سؤالك…",
+    placeholder: "اكتب سؤالك...",
     send: "إرسال السؤال",
-    note: "مساعد ذكي · للحالات الخاصة استخدم رسائل الطلب.",
-    fallbackError: "المساعد غير متاح مؤقتًا. يرجى المحاولة بعد قليل.",
-    rateError: "تم إرسال أسئلة كثيرة. يرجى الانتظار دقيقة ثم المحاولة مجددًا.",
+    note: "مساعد ذكاء اصطناعي · لحالة محددة، استخدم رسائل الطلب.",
+    fallbackError: "المساعد غير متاح مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل.",
+    rateError: "تم إرسال أسئلة كثيرة. يرجى الانتظار دقيقة قبل المحاولة مرة أخرى.",
   },
   he: {
-    welcome: "שלום! אני העוזר של Bois & Flamme. אוכל לעזור לבחור עצי הסקה, להבין משלוח ותשלום או לעקוב אחרי הזמנה. במה אוכל לעזור?",
-    suggestions: ["איזו עצה מתאימה לתנור?", "מהם זמני המשלוח?", "מה ההזמנה המינימלית?", "מעקב אחר ההזמנה שלי"],
-    title: "העוזר של Bois & Flamme",
-    online: "מקוון · תשובה מיידית",
-    open: "פתח את העוזר של Bois & Flamme",
+    welcome: "שלום! אני העוזר של Legna & Fiamma. אני יכול לעזור לכם לבחור עצי הסקה, להבין משלוח ותשלום, או לעקוב אחר הזמנה. במה אפשר לעזור?",
+    suggestions: ["איזו עץ מתאימה לתנור?", "מהם זמני המשלוח?", "מהו מינימום ההזמנה?", "מעקב אחר ההזמנה שלי"],
+    title: "העוזר של Legna & Fiamma",
+    online: "מקוון · מענה מיידי",
+    open: "פתח את העוזר של Legna & Fiamma",
+    openShort: "אסיסטנט",
     close: "סגור את העוזר",
-    placeholder: "כתוב את השאלה שלך…",
+    placeholder: "כתבו את השאלה שלכם...",
     send: "שלח שאלה",
-    note: "עוזר AI · לטיפול אישי השתמש בהודעות ההזמנה.",
-    fallbackError: "העוזר אינו זמין כרגע. נסה שוב בעוד רגע.",
-    rateError: "נשלחו יותר מדי שאלות. המתן דקה ונסה שוב.",
+    note: "עוזר AI · לטיפול במקרה מסוים, השתמשו בהודעות ההזמנה.",
+    fallbackError: "העוזר אינו זמין כרגע. נסו שוב בעוד רגע.",
+    rateError: "נשלחו יותר מדי שאלות. המתינו דקה ונסו שוב.",
   },
 };
 
@@ -270,6 +281,7 @@ export function SupportAssistant() {
         <button
           type="button"
           onClick={() => setOpen(true)}
+          translate="no"
           className="group fixed bottom-[5.4rem] right-4 z-50 flex items-center gap-2 rounded-full border border-brand-400/30 bg-ink px-3.5 py-3 text-white shadow-[0_16px_40px_-12px_rgba(27,25,23,0.6)] transition hover:-translate-y-0.5 hover:bg-brand-700 sm:bottom-[6.8rem] sm:right-7"
           aria-label={ui.open}
           aria-expanded={open}
@@ -280,7 +292,7 @@ export function SupportAssistant() {
               <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-ink bg-brand-300" />
             ) : null}
           </span>
-          <span className="hidden text-[0.72rem] font-bold sm:inline">{ui.open.replace("Apri l’assistente Bois & Flamme", "Hai bisogno di aiuto?").replace("Ouvrir l’assistant Bois & Flamme", "Besoin d’aide ?").replace("Open Bois & Flamme assistant", "Need help?").replace("Abrir assistente Bois & Flamme", "Precisa de ajuda?").replace("Bois & Flamme Assistent öffnen", "Brauchen Sie Hilfe?").replace("Abrir asistente Bois & Flamme", "¿Necesitas ayuda?").replace("Bois & Flamme assistent openen", "Hulp nodig?").replace("打开 Bois & Flamme 助手", "需要帮助？").replace("Открыть помощник Bois & Flamme", "Нужна помощь?").replace("فتح مساعد Bois & Flamme", "هل تحتاج مساعدة؟").replace("פתח את העוזר של Bois & Flamme", "צריך עזרה?")}</span>
+          <span className="hidden text-[0.72rem] font-bold sm:inline">{ui.openShort}</span>
         </button>
       ) : null}
 
@@ -294,6 +306,7 @@ export function SupportAssistant() {
           />
           <section
             id="support-assistant"
+            translate="no"
             className="fixed inset-x-3 bottom-3 z-[70] flex max-h-[82vh] flex-col overflow-hidden rounded-[1.6rem] border border-sand bg-ivory shadow-[0_30px_80px_-20px_rgba(27,25,23,0.55)] sm:inset-x-auto sm:bottom-24 sm:right-7 sm:max-h-[36rem] sm:w-[24.5rem]"
             aria-label={ui.title}
           >
@@ -360,7 +373,7 @@ export function SupportAssistant() {
                 </div>
               ) : null}
 
-              {messages.length === 1 ? (
+              {true ? (
                 <div className="space-y-1.5 pt-1">
                   {ui.suggestions.map((suggestion) => (
                     <button

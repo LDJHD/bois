@@ -19,30 +19,30 @@ export function NotFoundContent({ standalone = false }: { standalone?: boolean }
             <Flame className="size-6" />
           </span>
           <h1 className="mt-5 text-balance font-display text-[2.1rem] leading-[1.02] tracking-[-0.035em] sm:text-[2.8rem]">
-            Cette page est partie
-            <span className="italic text-brand-600"> en fumée.</span>
+            Questa pagina è andata
+            <span className="italic text-brand-600"> in fumo.</span>
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-            Le lien est peut-être ancien, ou la page a été déplacée. Retrouvez votre bois, votre
-            commande ou notre maison depuis les raccourcis ci-dessous.
+            Il link potrebbe essere vecchio oppure la pagina è stata spostata. Ritrova la tua legna,
+            il tuo ordine o la nostra casa dai collegamenti qui sotto.
           </p>
 
           <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
             <Link href="/" className="btn-primary !px-5 !py-3">
-              Indietro à l’accueil
+              Torna alla home
               <ArrowRight className="size-4" />
             </Link>
             <Link href="/boutique" className="btn-secondary !px-5 !py-3">
               <Search className="size-4 text-brand-600" />
-              Explorer la boutique
+              Esplora il negozio
             </Link>
           </div>
 
           <div className="mt-8 grid gap-2 sm:grid-cols-3">
             {[
-              { href: "/boutique", label: "Catalogue", text: "14 références" },
-              { href: "/suivi", label: "Suivi", text: "Ma commande" },
-              { href: "/contact", label: "Contatto", text: "Parler à un humain" },
+              { href: "/boutique", label: "Catalogo", text: "Tutti i prodotti" },
+              { href: "/suivi", label: "Tracciamento", text: "Il mio ordine" },
+              { href: "/contact", label: "Contatti", text: "Parla con una persona" },
             ].map((link) => (
               <Link
                 key={link.href}

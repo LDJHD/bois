@@ -42,10 +42,10 @@ export function LoginForm() {
       <div>
         <div className="mb-1.5 flex items-center justify-between">
           <label htmlFor="password" className="text-[0.72rem] font-semibold text-ink-soft">
-            Mot de passe
+            Password
           </label>
           <Link href="/contact" className="text-[0.65rem] font-semibold text-brand-700 hover:text-brand-800">
-            Besoin d’aide ?
+            Serve aiuto?
           </Link>
         </div>
         <div className="relative">
@@ -63,7 +63,7 @@ export function LoginForm() {
             type="button"
             onClick={() => setShowPassword((value) => !value)}
             className="absolute right-2.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-ink-muted transition hover:bg-ivory hover:text-ink"
-            aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+            aria-label={showPassword ? "Nascondi password" : "Mostra password"}
           >
             {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
           </button>
@@ -71,16 +71,16 @@ export function LoginForm() {
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full !py-3.5">
-        {pending ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
-        {pending ? "Accesso…" : "Accéder au tableau de bord"}
+        <span className="inline-flex items-center">{pending ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}</span>
+        <span>{pending ? "Accesso..." : "Accedi alla dashboard"}</span>
       </button>
 
       <div className="rounded-xl border border-sand bg-ivory p-3 text-[0.66rem] leading-relaxed text-ink-muted">
-        <p className="font-bold uppercase tracking-[0.1em] text-ink-soft">Compte de démonstration</p>
+        <p className="font-bold uppercase tracking-[0.1em] text-ink-soft">Account di dimostrazione</p>
         <p className="mt-1">
-          E-mail : <span className="font-semibold text-ink">admin@bois-et-flamme.com</span>
+          E-mail: <span className="font-semibold text-ink">admin@bois-et-flamme.com</span>
           <br />
-          Mot de passe : <span className="font-semibold text-ink">Admin@2026!</span>
+          Password: <span className="font-semibold text-ink">Admin@2026!</span>
         </p>
       </div>
 
