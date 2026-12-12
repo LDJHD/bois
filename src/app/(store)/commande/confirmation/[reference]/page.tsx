@@ -250,7 +250,7 @@ export default async function ConfirmationPage({
                     </h2>
                     <p className="mt-1 text-[0.76rem] leading-relaxed text-ink-soft">
                       Il tuo ordine è riservato. Paga {formatPrice(order.total)} con carta,
-                      PayPal o bonifico per avviare la preparazione. Nessun altro costo verrà aggiunto.
+                      Postpay o bonifico per avviare la preparazione. Nessun altro costo verrà aggiunto.
                     </p>
                     <div className="mt-4 max-w-xs">
                       <PayPendingOrder

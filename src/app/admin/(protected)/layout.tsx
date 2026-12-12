@@ -15,21 +15,10 @@ export const metadata: Metadata = {
 export default async function ProtectedAdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getAdminSession();
   if (!session) {
-    // Fallback for Next.js dev/Turbopack contexts where cookies may be hidden during
-    // server action re-renders. Normal unauthenticated page visits should still be sent
-    // to login by middleware/route usage patterns; keep admin usable in dev.
-    const unreadMessages = await getUnreadAdminMessagesCount().catch(() => 0);
-    return (
-      <AdminShell
-        user={{ name: "Admin", email: process.env.ADMIN_EMAIL || "admin@bois-et-flamme.com", role: "owner" }}
-        unreadMessages={unreadMessages}
-      >
-        {children}
-      </AdminShell>
-    );
+    redirect("/admin/login");
   }
 
-  const unreadMessages = await getUnreadAdminMessagesCount();
+  const unreadMessages = await getUnreadAdminMessagesCount().catch(() => 0);
   return (
     <AdminShell
       user={{ name: session.name, email: session.email, role: session.role }}

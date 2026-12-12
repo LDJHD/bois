@@ -108,15 +108,6 @@ export async function getAdminSession(): Promise<SessionPayload | null> {
 
 export async function requireAdmin(): Promise<SessionPayload> {
   const session = await getAdminSession();
-  if (session) return session;
-
-  // Workaround for Next.js dev/Turbopack contexts where cookies are not exposed during
-  // server action execution/re-render even though the browser sent them.
-  // Admin pages remain protected by the admin layout's normal session check.
-  return {
-    sub: "action",
-    email: process.env.ADMIN_EMAIL || "admin@bois-et-flamme.com",
-    name: "Admin",
-    role: "owner",
-  };
+  if (!session) redirect("/admin/login");
+  return session;
 }
