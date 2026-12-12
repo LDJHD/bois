@@ -319,7 +319,7 @@ const COPY: Copy = {
       `Je ne peux pas communiquer d’informations internes (administration, base de données, autres clients, marges). ` +
       `Pour une demande professionnelle ou un partenariat, écrivez à ${SUPPORT_EMAIL} : l’équipe vous répondra directement.`,
     payment:
-      `Le paiement se fait en ligne par carte, PayPal ou virement, sur la page de confirmation de votre commande. ` +
+      `Le paiement se fait en ligne par carte, Postepay ou virement, sur la page de confirmation de votre commande. ` +
       `Si le serveur de paiement ne répond pas, votre commande reste enregistrée : ouvrez la messagerie sécurisée de la commande, notre équipe vous envoie la procédure à suivre.\n\n` +
       `Aucun double débit n’est effectué. Le montant minimum d’une commande est de ${MIN_ORDER_TOTAL} €, livraison calculée selon la destination.`,
     delivery:
@@ -354,7 +354,7 @@ const COPY: Copy = {
       `Interne Informationen (Verwaltung, Datanbank, andere Kunden, Margen) kann ich nicht weitergeben. ` +
       `Für geschäftliche Anfragen schreiben Sie bitte an ${SUPPORT_EMAIL}; das Team antwortet Ihnen direkt.`,
     payment:
-      `Die Zahlung erfolgt online per Karte, PayPal oder Überweisung auf der Bestätigungsseite Ihrer Bestellung. ` +
+      `Die Zahlung erfolgt online per Karte, Postepay oder Überweisung auf der Bestätigungsseite Ihrer Bestellung. ` +
       `Antwortet der Zahlungsserver nicht, bleibt Ihre Bestellung gespeichert: Öffnen Sie den sicheren Nachrichtenbereich der Bestellung, unser Team sendet Ihnen das weitere Vorgehen.\n\n` +
       `Es erfolgt keine doppelte Abbuchung. Der Mindestbestellwert beträgt ${MIN_ORDER_TOTAL} €, die Lieferkosten richten sich nach dem Zielort.`,
     delivery:
@@ -388,7 +388,7 @@ const COPY: Copy = {
       `I can’t share internal information (administration, database, other customers, margins). ` +
       `For business or partnership requests, please email ${SUPPORT_EMAIL} and the team will reply directly.`,
     payment:
-      `Payment is made online by card, PayPal or bank transfer on your order confirmation page. ` +
+      `Payment is made online by card, Postepay or bank transfer on your order confirmation page. ` +
       `If the payment server does not respond, your order stays registered: open the order’s secure messaging and our team will send you the next steps.\n\n` +
       `You will never be charged twice. The minimum order value is €${MIN_ORDER_TOTAL}, and delivery is calculated by destination.`,
     delivery:
@@ -422,7 +422,7 @@ const COPY: Copy = {
       `Sono l’assistente clienti di ${SITE.name}. Posso aiutarti solo con prodotti, consegna, pagamento e ordini. ` +
       `Per l’amministrazione o questioni interne, contatta ${SUPPORT_EMAIL}.`,
     payment:
-      `Il pagamento con carta viene confermato dopo la verifica bancaria. Puoi anche pagare con PayPal o bonifico. ` +
+      `Il pagamento con carta viene confermato dopo la verifica bancaria. Puoi anche pagare con Postepay o bonifico. ` +
       `Se il server di pagamento non risponde, l’ordine viene comunque registrato e ti mostriamo la procedura sicura da seguire (nessun doppio addebito).\n\n` +
       `Importo minimo ordine: ${MIN_ORDER_TOTAL} €. Alcuni prodotti partono da 3 o 4 unità.`,
     delivery:
@@ -457,7 +457,7 @@ const COPY: Copy = {
       `我无法提供内部信息（后台管理、数据库、其他客户、利润等）。` +
       `如有商务合作或特殊需求，请发送邮件至 ${SUPPORT_EMAIL}，团队会直接回复您。`,
     payment:
-      `您可以在订单确认页面通过银行卡、PayPal 或银行转账在线付款。` +
+      `您可以在订单确认页面通过银行卡、Postepay 或银行转账在线付款。` +
       `如果支付服务器没有响应，您的订单仍会被保留：请打开订单的安全消息中心，团队会告知您后续安全付款步骤。\n\n` +
       `不会重复扣款。最低订单金额为 ${MIN_ORDER_TOTAL} 欧元，运费根据目的地计算。`,
     delivery:

@@ -141,7 +141,7 @@ export const PAYMENT_STATUS: Record<PaymentStatus, { label: string; badge: strin
 };
 
 export const PAYMENT_METHOD_LABELS = {
-  kkiapay: "Pagamento online (carta, PayPal, bonifico)",
+  kkiapay: "Pagamento online (carta, Postepay, bonifico)",
   cod: "Pagamento alla consegna",
 } as const;
 
